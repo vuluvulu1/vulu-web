@@ -39,7 +39,7 @@ export default {
       <div style="flex: 1.5 1 480px; min-width: 0">
         <div class="egik" style="position: relative">
           <div class="giris-gorsel" style="position: relative; box-shadow: 0 0 0 1px rgba(156,195,222,.6), 0 0 0 8px rgba(11,26,46,.6), 0 0 0 9px rgba(156,195,222,.25), 30px 40px 80px rgba(0,0,0,.55)">
-            <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+            <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
           </div>
           <div style="position: absolute; left: 3%; top: 24%; display: flex; align-items: center; gap: 0; ; pointer-events: none">
           <span style="width: 12px; height: 12px; flex: none; border-radius: 50%; border: 1.5px solid #ffd58a; background: rgba(255,213,138,.25); box-shadow: 0 0 10px rgba(255,213,138,.6); transform: translateX(-50%)"></span>

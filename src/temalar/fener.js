@@ -26,7 +26,7 @@ export default {
     <!-- Huzmenin düştüğü launcher: pirinç çerçeve, sol yanı aydınlık -->
     <div style="position: relative; width: min(820px, 82%); margin: clamp(28px, 4.6vw, 56px) auto 0">
       <div class="giris-gorsel" style="position: relative; padding: clamp(6px, .8vw, 10px); background: linear-gradient(110deg, #f2d9a0 0%, #b98d4a 30%, #5a4426 65%, #2a2a30 100%); box-shadow: 0 0 0 1px rgba(10,15,25,.9), -30px 0 80px rgba(255,214,140,.30), 0 40px 80px rgba(0,0,0,.6)">
-        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
         <div aria-hidden="true" style="position: absolute; inset: clamp(6px, .8vw, 10px); background: linear-gradient(100deg, rgba(255,226,170,.18), transparent 45%, rgba(10,20,40,.25)); pointer-events: none"></div>
       </div>
     </div>

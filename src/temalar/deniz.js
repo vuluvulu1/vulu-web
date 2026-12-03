@@ -19,7 +19,7 @@ export default {
 
     <div style="position: relative; width: min(900px, 86%); margin: clamp(28px, 5vw, 64px) auto 0">
       <div class="giris-gorsel" style="position: relative; padding: clamp(6px, .8vw, 10px); background: linear-gradient(135deg, #e7d39a 0%, #5a8a7a 30%, #d9c38a 55%, #3a6a6a 80%, #e7d39a 100%); box-shadow: 0 0 0 1px rgba(0,10,20,.8), 0 0 80px rgba(127,224,224,.3), 0 40px 80px rgba(0,0,0,.6)">
-        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
       </div>
     </div>
     <div style="display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 3vw, 32px); text-align: center; padding: clamp(28px, 4vw, 48px) 16px clamp(80px, 11vw, 150px)">

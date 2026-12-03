@@ -51,7 +51,7 @@ export default {
     <div style="position: relative; z-index: 2; width: min(1160px, 80%); margin: clamp(24px, 3.4vw, 44px) auto 0">
       <div aria-hidden="true" style="position: absolute; left: -6%; right: -6%; top: -8%; bottom: -8%; background: radial-gradient(ellipse at 50% 50%, rgba(170,210,255,.16), transparent 70%); filter: blur(20px)"></div>
       <div class="giris-gorsel" style="position: relative; padding: clamp(4px, .5vw, 6px); background: #0a0606; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 120px rgba(170,210,255,.18), 0 40px 80px rgba(0,0,0,.7)">
-        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
       </div>
     </div>
 

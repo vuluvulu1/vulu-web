@@ -34,7 +34,7 @@ export default {
     <!-- Bazalt sütunların tepesinde launcher -->
     <div style="position: relative; width: min(840px, 84%); margin: clamp(28px, 4.6vw, 56px) auto 0">
       <div class="giris-gorsel" style="position: relative; padding: clamp(6px, .8vw, 10px); background: linear-gradient(160deg, #3a3532 0%, #1d1a18 45%, #4a2a18 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.8), inset 0 -2px 0 rgba(255,140,60,.6), 0 30px 60px rgba(0,0,0,.6), 0 40px 90px rgba(255,90,20,.35)">
-        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
       </div>
       <!-- Altıgen bazalt sütunlar; düğme önlerinde -->
       <div style="position: relative; width: 116%; margin-left: -8%">

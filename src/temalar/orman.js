@@ -29,7 +29,7 @@ export default {
       </div>
       <div style="flex: 1.5 1 480px; min-width: 0">
         <div class="giris-gorsel" style="position: relative; padding: clamp(6px, .8vw, 10px); background: linear-gradient(135deg, #6b5a2a 0%, #2a3a1a 30%, #8a7a3a 55%, #24361a 80%, #6b5a2a 100%); box-shadow: 0 0 0 1px rgba(0,0,0,.8), 0 0 70px rgba(200,232,106,.22), 0 40px 80px rgba(0,0,0,.6)">
-          <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+          <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
         </div>
       </div>
     </div>

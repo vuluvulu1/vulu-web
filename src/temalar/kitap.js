@@ -35,7 +35,7 @@ export default {
           <svg aria-hidden="true" viewBox="0 0 60 60" style="position: absolute; width: clamp(26px, 4vw, 48px); height: auto; left: 14px; bottom: 14px; transform: scaleY(-1)"><path d="M4 56 V20 Q4 4 20 4 H56" fill="none" stroke="#7a4a1c" stroke-width="2"></path><path d="M12 56 V24 Q12 12 24 12 H56" fill="none" stroke="#7a4a1c" stroke-width="1"></path><circle cx="20" cy="20" r="4" fill="#b8862e"></circle></svg>
           <figure style="margin: 0">
             <div class="giris-gorsel" style="padding: clamp(6px, .8vw, 10px); box-shadow: inset 0 0 0 2px #7a4a1c, inset 0 0 0 5px #eadbb9, inset 0 0 0 6px #b8862e">
-              <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto; filter: sepia(.12) contrast(1.02)">
+              <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto; filter: sepia(.12) contrast(1.02)">
             </div>
             <figcaption style="margin-top: 12px; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(15px, 1.4vw, 18px); color: #5a3a1c">levha I</figcaption>
           </figure>

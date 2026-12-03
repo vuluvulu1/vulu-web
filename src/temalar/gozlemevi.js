@@ -33,7 +33,7 @@ export default {
       <div aria-hidden="true" style="position: absolute; left: -12%; top: 22%; width: clamp(8px, 1.2vw, 14px); aspect-ratio: 1; border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 14px 4px rgba(255,200,120,.6)"></div>
       <div aria-hidden="true" style="position: absolute; right: -6%; bottom: -4%; width: clamp(6px, .9vw, 10px); aspect-ratio: 1; border-radius: 50%; background: #c9a6ff; box-shadow: 0 0 12px 4px rgba(201,166,255,.5)"></div>
       <div class="giris-gorsel" style="position: relative; padding: clamp(5px, .7vw, 8px); background: linear-gradient(135deg, #f2cd85, #8a5a22 40%, #c9a6ff 100%); box-shadow: 0 0 0 1px rgba(10,8,20,.9), 0 0 80px rgba(201,166,255,.25), 0 0 40px rgba(255,190,110,.25), 0 40px 80px rgba(0,0,0,.6)">
-        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto">
+        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto">
       </div>
     </div>
     <div style="display: flex; justify-content: center; padding: clamp(40px, 6vw, 72px) 16px clamp(72px, 10vw, 140px)">

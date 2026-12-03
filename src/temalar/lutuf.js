@@ -46,7 +46,7 @@ export default {
         <div style="position: absolute; left: 50%; top: 65.5%; width: 64%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255,226,170,.38), inset 0 0 90px rgba(255,200,120,.18)"></div>
       </div>
       <div class="giris-gorsel" style="position: relative; padding: clamp(6px, .9vw, 11px); background: linear-gradient(135deg, #6e4718 0%, #f5d18a 18%, #a8732c 34%, #ffe8b0 50%, #9a6526 66%, #f0c46e 82%, #6e4718 100%); box-shadow: 0 0 0 1px rgba(40,22,6,.8), 0 0 70px rgba(255,190,100,.45), 0 50px 90px rgba(0,0,0,.7)">
-        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" style="display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px rgba(40,22,6,.9)">
+        <img src="${B}img/launcher-shot.webp" alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" style="display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px rgba(40,22,6,.9)">
       </div>
 
       <!-- Sunak -->
