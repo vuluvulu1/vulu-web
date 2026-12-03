@@ -1,0 +1,120 @@
+/* Harita teması: eskimiş koyu bir arazi haritası. Eş yükselti çizgileri, Minecraft'ın 16'lık parsel ızgarası,
+   logodan ekran görüntüsüne kesik çizgili bir rota ve görüntünün köşesinde bir konum iğnesi. Ortak iskelet styles.css'te. */
+
+html[data-tema="harita"] {
+    --t-zemin: #15120d; --t-kart: #1d1912; --t-kenar: inset 0 0 0 1px rgba(232, 196, 124, .18);
+    --t-vurgu: #e8862a; --t-soluk: #b0a48c; --t-etiket: #e8c47c;
+    --t-kagit: #ebdfc4; --t-murekkep: #1d160c; --t-cizgi: rgba(232, 196, 124, .18);
+    --h-cizgi: rgba(232, 196, 124, .13);
+}
+
+html[data-tema="harita"] {
+    .tema-arka {
+        background:
+            repeating-radial-gradient(ellipse 120% 80% at 18% 78%, transparent 0 26px, var(--h-cizgi) 26px 27px),
+            radial-gradient(ellipse 50% 45% at 18% 78%, rgba(232, 196, 124, .05), transparent 70%),
+            #15120d;
+    }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    /* ikinci tepe: sağ üstte, başka aralıkla */
+    .tema-arka .s1 {
+        display: block; right: -10vw; top: -20%; width: 70vw; aspect-ratio: 1.3; border-radius: 50%;
+        background: repeating-radial-gradient(ellipse at 50% 50%, transparent 0 18px, var(--h-cizgi) 18px 19px);
+        -webkit-mask: radial-gradient(ellipse, #000 45%, transparent 70%); mask: radial-gradient(ellipse, #000 45%, transparent 70%);
+    }
+    /* parsel ızgarası */
+    .tema-arka .s2 { display: block; inset: 0; background: linear-gradient(90deg, rgba(232, 196, 124, .05) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(rgba(232, 196, 124, .05) 1px, transparent 1px) 0 0 / 64px 64px; }
+    /* rota: logodan görüntüye kesik çizgi */
+    .tema-arka .s3 {
+        display: block; left: 24%; top: 18%; width: 34%; height: 46%;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M10 290 C 80 200, 60 110, 170 120 S 300 40, 390 30' stroke='%23e8862a' stroke-width='3' stroke-dasharray='10 9' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        opacity: .75;
+    }
+    /* pusula: sol altta */
+    .tema-arka .s4 {
+        display: block; left: clamp(16px, 3vw, 44px); bottom: 70px; width: 86px; aspect-ratio: 1; opacity: .45;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23e8c47c' stroke-width='1.5'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Ccircle cx='50' cy='50' r='40' stroke-dasharray='2 4'/%3E%3Cpath d='M50 4 58 50 50 96 42 50Z' fill='%23e8c47c' fill-opacity='.35'/%3E%3Cpath d='M4 50 50 44 96 50 50 56Z'/%3E%3Cpath d='M50 4 58 50 42 50Z' fill='%23e8862a' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .tema-arka .kagit { opacity: .3; mix-blend-mode: overlay; }
+
+    .afis-dev { filter: drop-shadow(5px 5px 0 #000); }
+    .afis-baslik .wm-launcher { filter: drop-shadow(3px 3px 0 #000); }
+
+    /* görüntü: haritanın içine yapıştırılmış bir pafta; kenarında ölçek çentikleri, köşede iğne */
+    .foto {
+        rotate: -1deg; padding: 12px 12px 40px; background: var(--t-kagit);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, .3), 0 24px 50px rgba(0, 0, 0, .5);
+        background-image: repeating-linear-gradient(90deg, var(--t-murekkep) 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, var(--t-murekkep) 0 1px, transparent 1px 16px);
+        background-size: 100% 5px, 100% 5px; background-position: 0 0, 0 100%; background-repeat: no-repeat;
+    }
+    .foto:hover { rotate: 0deg; }
+    .foto::before {
+        top: -26px; left: -12px; width: 34px; height: 34px; rotate: -45deg; border-radius: 50% 50% 50% 0; z-index: 2;
+        background: radial-gradient(circle at 50% 50%, var(--t-murekkep) 0 5px, var(--t-vurgu) 5.5px); box-shadow: -3px 3px 0 rgba(0, 0, 0, .45);
+    }
+    .foto figcaption { font: 500 12.5px var(--font-mono); color: #5a4126; bottom: 14px; }
+    .foto figcaption::before { content: "⌖ "; color: var(--t-vurgu); }
+
+    .btn-afis, .btn-altin { background: var(--t-vurgu); color: #1a0e02; box-shadow: 4px 4px 0 #000; }
+    .btn-afis:hover, .btn-altin:hover { color: #1a0e02; box-shadow: 6px 6px 0 #000; }
+    .btn-afis:active, .btn-altin:active { box-shadow: 1px 1px 0 #000; }
+
+    /* şerit: harita lejantı */
+    .serit { background: rgba(21, 18, 13, .9); color: var(--t-kagit); box-shadow: inset 0 1px 0 var(--t-etiket), inset 0 -1px 0 var(--t-etiket); }
+    .serit b { color: var(--t-vurgu); }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "△"; color: var(--t-etiket); font-size: 11px; }
+
+    .t-sira-no { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--t-etiket); }
+    .t-sira-no::before { content: "⌖ "; color: var(--t-vurgu); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tema-arka .s3 { animation: t-harita-rota 1.6s cubic-bezier(.5, 0, .2, 1) .5s backwards; }
+        .foto::before { animation: t-harita-igne .6s cubic-bezier(.3, 0, .2, 1.6) 1.4s backwards; }
+    }
+}
+@keyframes t-harita-rota { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes t-harita-igne { from { opacity: 0; transform: translate(14px, -40px); } }
+
+@media (max-width: 760px) {
+    html[data-tema="harita"] .tema-arka .s3 { left: 10%; top: 30%; width: 70%; height: 30%; }
+    html[data-tema="harita"] .tema-arka .s4 { display: none; }
+    html[data-tema="harita"] .foto::before { left: -4px; }
+}
+
+html[data-tema="harita"] .topbar.saydam:not(:has(.topnav-member)) {
+    .topnav a.active::after { height: 0; bottom: 14px; rotate: none; background: none; border-top: 2px dashed var(--t-vurgu); z-index: 0; }
+    .btn-katil { background: var(--t-vurgu); color: #1a0e02; box-shadow: 3px 3px 0 #000; }
+    .btn-katil:hover { color: #1a0e02; box-shadow: 4px 4px 0 #000; }
+}
+html[data-tema="harita"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 1px 0 var(--t-etiket); }
+
+/* Yerleşim: ortada geniş bir harita (fotoğraf); "vulu" üstüne bölge adı gibi basılmış, lejant kutusu sağ alt köşeye biner */
+html[data-tema="harita"] {
+    --h-bin: clamp(40px, 6vw, 100px);
+    .afis-ic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; }
+    .afis-dev { grid-area: 1 / 1; justify-self: start; align-self: end; width: min(640px, 44vw, 72svh); margin: clamp(10px, 2vw, 30px) 0 calc(-1 * var(--h-bin)) clamp(0px, 4vw, 60px); rotate: -6deg; z-index: 5; }
+    .afis-baslik { grid-area: 1 / 2; align-self: end; margin: 0 0 calc(-1 * var(--h-bin) + 30px) clamp(0px, 1vw, 16px); z-index: 5; rotate: -6deg; }
+    .afis-foto { grid-area: 2 / 1 / 3 / 3; justify-self: center; width: min(840px, 62%); margin: 0; z-index: 3; }
+    .afis-yazi {
+        grid-area: 3 / 2; justify-self: end; z-index: 5; width: min(440px, 100%); margin: calc(-1 * clamp(70px, 9vw, 150px)) 0 0; padding: 18px 24px 22px;
+        background: #15130e; box-shadow: inset 0 0 0 1px rgba(232, 196, 124, .45), inset 0 0 0 5px #15130e, inset 0 0 0 6px rgba(232, 196, 124, .2), 0 20px 40px rgba(0, 0, 0, .55);
+    }
+    .afis-yazi::before { content: "Lejant"; display: block; padding-bottom: 8px; border-bottom: 1px solid var(--t-cizgi); font: 600 11.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--t-etiket); }
+    .afis-giris { margin: 14px 0 18px; }
+}
+@media (max-width: 760px) {
+    html[data-tema="harita"] .afis-ic > * { grid-area: auto; }
+    html[data-tema="harita"] .afis-dev { width: 90vw; margin: 10px 0 -10vw 2vw; }
+    html[data-tema="harita"] .afis-baslik { justify-self: end; margin: 0 0 -6vw; }
+    html[data-tema="harita"] .afis-foto { width: 100%; }
+    html[data-tema="harita"] .afis-yazi { width: auto; margin: -24px 10px 0; }
+}
+@media (max-width: 760px) {
+    html[data-tema="harita"] .afis-ic { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+}
+@media (max-width: 760px) {
+    html[data-tema="harita"] .afis-dev { margin-bottom: 0; }
+    html[data-tema="harita"] .afis-baslik { margin: -9vw 0 0; }
+    html[data-tema="harita"] .afis-yazi { margin: 22px 0 0; }
+    html[data-tema="harita"] .afis-foto { margin-top: 30px; }
+}

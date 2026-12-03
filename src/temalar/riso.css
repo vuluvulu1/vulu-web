@@ -1,0 +1,92 @@
+/* Riso teması: risograf baskı. İki mürekkep (fosforlu turuncu ve altın sarısı) üst üste, biraz kaymış basılır;
+   mürekkep kumlu, yarım ton daireler sayfada güneş gibi durur. Ortak iskelet styles.css'te. */
+
+html[data-tema="riso"] {
+    --t-zemin: #1a1411; --t-kart: #221a15; --t-kenar: inset 0 0 0 1px rgba(255, 108, 47, .25);
+    --t-vurgu: #ff6c2f; --t-soluk: #b9a898; --t-etiket: #ffb547;
+    --t-kagit: #f4e9d8; --t-murekkep: #1a1411; --t-cizgi: rgba(255, 181, 71, .2);
+    --r-turuncu: #ff6c2f; --r-sari: #ffb547;
+    /* risograf mürekkebinin kumlu dokusu: gürültünün saydamlığı maske olur */
+    --r-kum: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23k)'/%3E%3C/svg%3E");
+}
+
+html[data-tema="riso"] {
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    /* iki yarım ton güneş: noktalar merkeze doğru büyür, ikinci mürekkep kayık */
+    .tema-arka .s1, .tema-arka .s2 {
+        display: block; right: -16vw; top: -34%; width: min(72vw, 1040px); aspect-ratio: 1; border-radius: 50%;
+        background: radial-gradient(circle, var(--r-turuncu) 2.6px, transparent 3px) 0 0 / 10px 10px;
+        -webkit-mask: radial-gradient(circle, #000 34%, rgba(0, 0, 0, .35) 52%, transparent 70%); mask: radial-gradient(circle, #000 34%, rgba(0, 0, 0, .35) 52%, transparent 70%);
+        mix-blend-mode: screen;
+    }
+    .tema-arka .s2 { background-image: radial-gradient(circle, var(--r-sari) 2.2px, transparent 2.6px); background-position: 5px 5px; translate: -26px 18px; opacity: .8; }
+    /* kâğıdın kenarındaki renk deneme kareleri */
+    .tema-arka .s3 {
+        display: block; left: clamp(16px, 4.5vw, 64px); bottom: 18px; width: 120px; height: 14px;
+        background: linear-gradient(90deg, var(--r-turuncu) 0 25%, var(--r-sari) 25% 50%, color-mix(in srgb, var(--r-turuncu) 50%, var(--r-sari)) 50% 75%, transparent 75%);
+        opacity: .8;
+    }
+    .tema-arka .kagit { opacity: .3; }
+
+    /* dev "vulu": turuncu mürekkep, sarı mürekkep kayık basılmış, ikisi de kumlu */
+    .afis-dev, .t-logo .wordmark { --wm: var(--r-turuncu); filter: drop-shadow(11px 8px 0 color-mix(in srgb, var(--r-sari) 85%, transparent)); -webkit-mask: var(--r-kum) 0 0 / 180px; mask: var(--r-kum) 0 0 / 180px; }
+    .afis-baslik .wm-launcher { --wm: var(--t-kagit); filter: drop-shadow(4px 3px 0 var(--r-turuncu)); }
+    .t-baslik { color: var(--r-turuncu); text-shadow: 6px 4px 0 color-mix(in srgb, var(--r-sari) 85%, transparent); }
+
+    .foto { rotate: -1.6deg; padding: 0 0 36px; background: none; box-shadow: none; }
+    .foto:hover { rotate: -.4deg; }
+    .foto img { box-shadow: 12px 10px 0 var(--r-turuncu), -7px -6px 0 color-mix(in srgb, var(--r-sari) 80%, transparent); }
+    .foto::before { display: none; }
+    .foto figcaption { left: 0; bottom: 0; font: 500 13px var(--font-mono); color: var(--r-sari); }
+
+    .btn-afis, .btn-altin { background: var(--r-turuncu); color: var(--t-murekkep); box-shadow: 5px 4px 0 var(--r-sari); }
+    .btn-afis:hover, .btn-altin:hover { color: var(--t-murekkep); box-shadow: 7px 6px 0 var(--r-sari); }
+    .btn-afis:active, .btn-altin:active { box-shadow: 1px 1px 0 var(--r-sari); }
+
+    .serit { background: var(--r-turuncu); color: var(--t-murekkep); }
+    .serit b { color: var(--t-murekkep); text-decoration: underline 2px var(--r-sari); text-underline-offset: 3px; }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { color: var(--t-murekkep); content: "●"; font-size: 8px; }
+
+    .t-blok, .t-liste > h2, .t-araclar-govde { border-top-color: var(--r-turuncu); }
+    .t-liste > h2 { border-bottom-color: var(--r-turuncu); }
+    .t-arac:hover img { box-shadow: 6px 6px 0 var(--r-sari); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tema-arka .s1 { animation: t-belir .9s ease backwards; }
+        .tema-arka .s2 { animation: t-riso-kay 1.4s cubic-bezier(.4, 0, .2, 1) .2s backwards; }
+        .afis-dev { animation: t-riso-bas .9s cubic-bezier(.3, 0, .2, 1) .1s backwards; }
+        .foto img { animation: t-riso-foto 1.1s cubic-bezier(.3, 0, .2, 1) .4s backwards; }
+    }
+}
+@keyframes t-riso-kay { from { opacity: 0; translate: 90px -60px; } }
+@keyframes t-riso-bas { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes t-riso-foto { from { box-shadow: 40px 30px 0 transparent, -30px -24px 0 transparent; } }
+
+html[data-tema="riso"] .topbar.saydam:not(:has(.topnav-member)) {
+    .topnav a.active { color: var(--r-turuncu); text-shadow: 2px 1px 0 color-mix(in srgb, var(--r-sari) 80%, transparent); }
+    .topnav a.active::after { height: 3px; bottom: 14px; rotate: none; background: var(--r-sari); }
+    .btn-katil { background: var(--r-turuncu); box-shadow: 3px 2px 0 var(--r-sari); }
+    .btn-katil:hover { box-shadow: 4px 3px 0 var(--r-sari); }
+}
+html[data-tema="riso"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 3px 0 var(--r-turuncu); }
+
+/* Yerleşim: önce fotoğraf ve yazı, dev "vulu" en altta bütün genişlikte basılı; fotoğrafın alt kenarına biner */
+html[data-tema="riso"] {
+    .afis-ic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; }
+    /* güneşler bu düzende alttaki dev yazının arkasında doğar */
+    .afis .tema-arka .s1, .afis .tema-arka .s2 { right: auto; left: 12vw; top: 26%; width: min(66vw, 940px); }
+    .afis-foto { grid-area: 1 / 1; align-self: start; margin: clamp(20px, 3vw, 44px) 0 0; z-index: 2; }
+    .afis-yazi { grid-area: 1 / 2; align-self: center; padding: 0 0 clamp(40px, 5vw, 80px) clamp(0px, 2vw, 30px); }
+    .afis-dev { grid-area: 2 / 1 / 3 / 3; justify-self: center; width: min(860px, 60vw, 96svh); margin: calc(-1 * clamp(60px, 8vw, 130px)) 0 0; z-index: 4; }
+    .afis-baslik { grid-area: 3 / 1 / 4 / 3; justify-self: end; margin: calc(-1 * clamp(36px, 5vw, 84px)) clamp(0px, 5vw, 80px) 0 0; z-index: 5; }
+}
+@media (max-width: 760px) {
+    html[data-tema="riso"] .afis-ic > * { grid-area: auto; }
+    html[data-tema="riso"] .afis-foto { order: -1; margin: 16px 0 0; }
+    html[data-tema="riso"] .afis-dev { justify-self: start; width: 104vw; margin: -14vw 0 0 -4vw; }
+    html[data-tema="riso"] .afis-baslik { margin: -10vw 0 0; justify-self: end; }
+    html[data-tema="riso"] .afis-yazi { padding: 0; }
+}
+@media (max-width: 760px) {
+    html[data-tema="riso"] .afis-ic { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+}

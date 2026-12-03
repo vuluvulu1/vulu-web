@@ -1,15 +1,20 @@
 // Herkese açık sayfaların teması. Her sayfa yüklenişinde temalardan biri rastgele seçilir (bir önceki ziyarettekinden
 // farklı); site içinde gezinirken değişmez. Temalar aynı "afiş" iskeletini (ana sayfadaki Afis, uygulama sayfalarındaki
-// TemaKahraman) farklı basılı işler gibi giydirir:
-//   serigrafi: turuncu baskı bloğu, bantla yapıştırılmış fotoğraf (varsayılan; sunucuda hazırlanan HTML de bunu gösterir)
-//   gazete:    mürekkep rengi logo, çift çizgiler, sütunlar
-//   duvar:     beton duvara yapıştırılmış, kenarları yırtık afişler
+// TemaKahraman) farklı basılı işler ve malzemeler gibi giydirir. Serigrafi varsayılandır (sunucuda hazırlanan HTML de
+// onu gösterir); her temanın biçimi src/temalar/<ad>.css'te, ortak iskelet styles.css'te:
+//   serigrafi: turuncu baskı bloğu, bantla yapıştırılmış fotoğraf   gazete: mürekkep logo, çift çizgiler, sütunlar
+//   duvar:     beton duvarda yırtık afişler                          riso:   kaymış iki renk mürekkep, kumlu baskı
+//   bilet:     delikli, koçanlı bilet                                plak:   kapaktan çıkan, dönen plak
+//   pul:       zarf, posta pulu, damga                               varak:  siyah karton üstünde altın yaldız
+//   harita:    eş yükselti çizgileri, rota, iğne                    vhs:    kaset kapağı şeritleri, ekran çizgileri
+//   fanzin:    fotokopi, fosforlu kalem, zımba                       emaye:  vidalı emaye tabela
+//   vitrin:    camda altın varak yazı, yansıma
 //
 // Seçim index.html'deki küçük betikte, sayfa çizilmeden önce yapılır ve kökteki data-tema'ya yazılır; temaların bütün
-// biçimi (renkler dahil) styles.css'te html[data-tema=...] altındadır. Böylece sunucunun hazırladığı HTML bile ilk
-// karede doğru temayla görünür, tema için ayrıca dosya yüklenmez. Bu listeyi değiştirirsen index.html'dekini de değiştir.
+// biçimi (renkler dahil) html[data-tema=...] altındadır ve tek CSS paketinde gelir. Böylece sunucunun hazırladığı HTML
+// bile ilk karede doğru temayla görünür. Bu listeyi değiştirirsen index.html'dekini de değiştir.
 // Denemek için: ?tema=gazete
-export const TEMALAR = ['serigrafi', 'gazete', 'duvar'];
+export const TEMALAR = ['serigrafi', 'gazete', 'duvar', 'riso', 'bilet', 'plak', 'pul', 'varak', 'harita', 'vhs', 'fanzin', 'emaye', 'vitrin'];
 const SON = 'vulu.tema.son';
 
 /** index.html'deki betik çalışmadıysa (ör. engellendiyse) seçimi burada yapar. */
@@ -30,13 +35,13 @@ export function temaDegiskenleri() {
 }
 
 /**
- * Temanın arka planı. Her temada aynı süs öğeleri vardır; neye dönüşecekleri (baskı bloğu, gazete çizgisi, eski afiş
+ * Temanın arka planı. Her temada aynı süs öğeleri vardır (s1–s5 ve kâğıt dokusu); neye dönüşecekleri (baskı bloğu, gazete çizgisi, eski afiş
  * parçası...) temanın CSS'inden gelir.
  */
 export function TemaArkaPlan({ karartma = true }) {
     return (
         <>
-            <div className="tema-arka" aria-hidden="true"><i className="s1" /><i className="s2" /><i className="s3" /><i className="kagit" /></div>
+            <div className="tema-arka" aria-hidden="true"><i className="s1" /><i className="s2" /><i className="s3" /><i className="s4" /><i className="s5" /><i className="kagit" /></div>
             {karartma && <div className="tema-karartma" aria-hidden="true" />}
         </>
     );
