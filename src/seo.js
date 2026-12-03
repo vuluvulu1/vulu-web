@@ -21,12 +21,12 @@ export const PUBLIC_PAGES = {
     },
     '/launcher': {
         title: 'vulu Launcher',
-        description: 'vulu\'nun Minecraft launcher\'ı. Windows için.',
+        description: 'vulu\'nun Minecraft launcher\'ı. Windows ve Linux için.',
         jsonLd: app({
             name: 'vulu Launcher',
             url: `${SITE_URL}/launcher`,
             category: 'GameApplication',
-            os: 'Windows 10, Windows 11',
+            os: 'Windows 10, Windows 11, Linux',
             download: `${SITE_URL}/releases/vulu-launcher-setup.exe`,
             image: `${SITE_URL}/img/logo-512.png`,
             screenshot: `${SITE_URL}/img/launcher-shot.webp`,

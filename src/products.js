@@ -9,7 +9,7 @@ export const PRODUCTS = [
         logo: 'img/logo.svg',
         summary: 'Minecraft launcher\'ı.',
         shot: ['img/launcher-shot.webp', 'vulu Launcher\'ın Oyna ekranı'],
-        platforms: 'Beta · Windows',
+        platforms: 'Beta · Windows ve Linux',
     },
     {
         slug: 'server-panel',

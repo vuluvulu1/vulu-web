@@ -12,6 +12,19 @@ export const asset = path => import.meta.env.BASE_URL + path;
 export const DOWNLOAD_URL = `${API_URL}/download/windows`;
 // Yedek: her sürüm GitHub'a da yüklenir; vulu sunucusundan indirme takılırsa oradan indirilir
 export const GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher/releases/latest/download/vulu-launcher-setup.exe';
+// Linux: tek dosyalık kurulum programı (AppImage). Çalıştırınca launcher'ı ~/.local/share altına kurar.
+export const LINUX_DOWNLOAD_URL = `${API_URL}/download/linux`;
+export const LINUX_GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher/releases/latest/download/vulu-launcher-setup-x86_64.AppImage';
+export const LINUX_SETUP_FILE = 'vulu-launcher-setup-x86_64.AppImage';
+
+/** Ziyaretçi Linux masaüstünden mi geliyor? (Android de Linux der; o sayılmaz.) */
+export function isLinuxDesktop() {
+    if (typeof navigator === 'undefined') return false;
+    const platform = navigator.userAgentData?.platform || navigator.platform || '';
+    const agent = navigator.userAgent || '';
+    if (/android/i.test(agent) || /android/i.test(platform)) return false;
+    return /linux/i.test(platform) || (/linux|x11/i.test(agent) && !/windows|mac os|cros/i.test(agent));
+}
 
 
 const TOKEN_KEY = 'vulu.token';

@@ -25,7 +25,7 @@ export default {
         <p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: .06em; color: #9cc3de">çizim no. VL-01 · ölçek 1:1</p>
         <h1 class="giris-ad" style="margin: 0; line-height: 0"><img src="${B}img/wordmark-full.svg" alt="vulu Launcher" width="4401" height="1182" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 0 22px rgba(255,190,100,.35))"></h1>
         <dl style="margin: clamp(26px, 3vw, 36px) 0 clamp(26px, 3vw, 36px); display: grid; grid-template-columns: auto 1fr; font-family: 'IBM Plex Mono', monospace; font-size: 13px; box-shadow: inset 0 0 0 1px rgba(156,195,222,.45)">
-          <dt style="padding: 9px 14px; color: #9cc3de; border-bottom: 1px solid rgba(156,195,222,.3); border-right: 1px solid rgba(156,195,222,.3)">platform</dt><dd style="margin: 0; padding: 9px 14px; color: #e6eef6; border-bottom: 1px solid rgba(156,195,222,.3)">Windows 10 ve 11</dd>
+          <dt style="padding: 9px 14px; color: #9cc3de; border-bottom: 1px solid rgba(156,195,222,.3); border-right: 1px solid rgba(156,195,222,.3)">platform</dt><dd style="margin: 0; padding: 9px 14px; color: #e6eef6; border-bottom: 1px solid rgba(156,195,222,.3)">Windows ve Linux</dd>
           <dt style="padding: 9px 14px; color: #9cc3de; border-bottom: 1px solid rgba(156,195,222,.3); border-right: 1px solid rgba(156,195,222,.3)">sürüm</dt><dd style="margin: 0; padding: 9px 14px; color: #e6eef6; border-bottom: 1px solid rgba(156,195,222,.3)">beta</dd>
           <dt style="padding: 9px 14px; color: #9cc3de; border-right: 1px solid rgba(156,195,222,.3)">lisans</dt><dd style="margin: 0; padding: 9px 14px; color: #e6eef6">AGPL-3.0</dd>
         </dl>

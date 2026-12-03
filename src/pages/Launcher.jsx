@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DOWNLOAD_URL, GITHUB_DOWNLOAD_URL, asset, latestRelease } from '../api.js';
+import { DOWNLOAD_URL, GITHUB_DOWNLOAD_URL, LINUX_DOWNLOAD_URL, LINUX_GITHUB_DOWNLOAD_URL, LINUX_SETUP_FILE, asset, isLinuxDesktop, latestRelease } from '../api.js';
 import { ReleaseNotes, formatDate } from '../components.jsx';
 import Icon from '../icons.jsx';
 import { PRODUCTS } from '../products.js';
@@ -10,6 +10,10 @@ import { AracKarti } from './Hub.jsx';
 export default function Launcher() {
     const [release, setRelease] = useState(null);
     useEffect(() => { latestRelease().then(setRelease); }, []);
+    // Önce Windows gösterilir (sayfa sunucuda da aynı çıksın), tarayıcı Linux derse düğme değişir
+    const [linux, setLinux] = useState(false);
+    useEffect(() => { setLinux(isLinuxDesktop()); }, []);
+    const tag = release ? <span>{release.tag}</span> : 'Beta';
 
     return (
         <>
@@ -17,9 +21,16 @@ export default function Launcher() {
                 sol={<>
                     <h1 className="t-logo"><img src={asset('img/wordmark-full.svg')} alt="vulu Launcher" width="4401" height="1182" /></h1>
                     <p className="t-giris">Minecraft'ı modlu ya da modsuz oynamak için.</p>
-                    <a className="btn-altin" href={DOWNLOAD_URL}><Icon name="windows" size={20} /> Windows için indir</a>
-                    <p className="t-meta">{release ? <span>{release.tag}</span> : 'Beta'} · Windows 10 ve 11</p>
-                    <p className="t-not">SmartScreen uyarırsa Ek bilgi → Yine de çalıştır · İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a></p>
+                    {linux ? <>
+                        <a className="btn-altin" href={LINUX_DOWNLOAD_URL}><Icon name="download" size={20} /> Linux için indir</a>
+                        <p className="t-meta">{tag} · Linux (x86_64)</p>
+                        <p className="t-not">İndirilen dosyayı çalıştır, launcher'ı bilgisayarına kurar. Açılmazsa dosyanın özelliklerinden çalıştırılabilir yap ya da terminalde: <code>chmod +x {LINUX_SETUP_FILE}</code></p>
+                        <p className="t-not">İndirme takılırsa <a href={LINUX_GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={DOWNLOAD_URL}>Windows için indir</a></p>
+                    </> : <>
+                        <a className="btn-altin" href={DOWNLOAD_URL}><Icon name="windows" size={20} /> Windows için indir</a>
+                        <p className="t-meta">{tag} · Windows 10 ve 11</p>
+                        <p className="t-not">SmartScreen uyarırsa Ek bilgi → Yine de çalıştır · İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={LINUX_DOWNLOAD_URL}>Linux için indir</a></p>
+                    </>}
                 </>}
                 sag={<TemaGorsel src={asset('img/launcher-shot.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1860" height="1140" />}
             />
