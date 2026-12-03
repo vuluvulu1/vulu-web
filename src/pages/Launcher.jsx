@@ -5,6 +5,7 @@ import Icon from '../icons.jsx';
 import { PRODUCTS } from '../products.js';
 import { TemaGorsel, TemaKahraman } from '../tema.jsx';
 import { AracKarti } from './Hub.jsx';
+import Wordmark from '../Wordmark.jsx';
 
 /** Launcher sayfası: indirme, son sürüm notları ve diğer araçlar. Arka plan o an açık olan temadan gelir. */
 export default function Launcher() {
@@ -19,7 +20,7 @@ export default function Launcher() {
         <>
             <TemaKahraman
                 sol={<>
-                    <h1 className="t-logo"><img src={asset('img/wordmark-full.svg')} alt="vulu Launcher" width="4401" height="1182" /></h1>
+                    <h1 className="t-logo"><Wordmark parca="tam" /><span className="sr-only">vulu Launcher</span></h1>
                     <p className="t-giris">Minecraft'ı modlu ya da modsuz oynamak için.</p>
                     {linux ? <>
                         <a className="btn-altin" href={LINUX_DOWNLOAD_URL}><Icon name="download" size={20} /> Linux için indir</a>
@@ -32,7 +33,7 @@ export default function Launcher() {
                         <p className="t-not">SmartScreen uyarırsa Ek bilgi → Yine de çalıştır · İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={LINUX_DOWNLOAD_URL}>Linux için indir</a></p>
                     </>}
                 </>}
-                sag={<TemaGorsel src={asset('img/launcher-shot.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" />}
+                sag={<TemaGorsel src={asset('img/launcher-shot.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1584" height="984" yazi={release ? `Oyna ekranı, ${release.tag}` : 'Oyna ekranı'} />}
             />
             <div className="t-govde">
                 {release?.notes && (

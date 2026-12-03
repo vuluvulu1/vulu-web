@@ -35,7 +35,7 @@ export default function Product({ product: p }) {
                             : p.platforms}
                     </p>
                 </>}
-                sag={<TemaGorsel src={asset(p.shot[0])} alt={p.shot[1]} width="2400" height="1500" />}
+                sag={<TemaGorsel src={asset(p.shot[0])} alt={p.shot[1]} width="2400" height="1500" yazi={p.shot[1]} />}
             />
             <div className="t-govde">
                 <section className="t-blok">

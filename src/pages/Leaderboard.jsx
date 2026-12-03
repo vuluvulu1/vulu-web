@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Avatar, Empty, timeAgo, useLoad } from '../components.jsx';
-import { TemaArkaPlan, temaDegiskenleri } from '../tema.jsx';
+import { TemaArkaPlan } from '../tema.jsx';
 
 const PERIODS = [['week', 'Bu hafta'], ['season', 'Sezon'], ['all', 'Tüm zamanlar']];
 
@@ -29,7 +29,7 @@ export default function Leaderboard() {
     const Name = ({ r }) => (status === 'in' ? <Link to={`/u/${r.username}`}>{r.username}</Link> : <span>{r.username}</span>);
 
     return (
-        <section className="tema-kahraman lb" style={temaDegiskenleri()}>
+        <section className="tema-kahraman lb">
             <TemaArkaPlan karartma={false} />
             <div className="tema-ust" aria-hidden="true" />
             <div className="lb-ic">

@@ -1,89 +1,42 @@
 // Herkese açık sayfaların teması. Her sayfa yüklenişinde temalardan biri rastgele seçilir (bir önceki ziyarettekinden
-// farklı); site içinde gezinirken değişmez. Üst çubuk ve alt bilgi her temada aynıdır; sahne, arka plan ve renkler
-// temadan gelir. Temalar src/temalar/ altında: Lütuf baştan pakettedir (sunucuda hazırlanan HTML de onu kullanır),
-// diğerleri yalnızca seçildiklerinde yüklenir.
+// farklı); site içinde gezinirken değişmez. Temalar aynı "afiş" iskeletini (ana sayfadaki Afis, uygulama sayfalarındaki
+// TemaKahraman) farklı basılı işler gibi giydirir:
+//   serigrafi: turuncu baskı bloğu, bantla yapıştırılmış fotoğraf (varsayılan; sunucuda hazırlanan HTML de bunu gösterir)
+//   gazete:    mürekkep rengi logo, çift çizgiler, sütunlar
+//   duvar:     beton duvara yapıştırılmış, kenarları yırtık afişler
 //
-// Sahne ve arka planlar derlemeyle gelen sabit HTML'dir, kullanıcı verisi içermez; bu yüzden innerHTML ile basılır.
-// Hareketli katmanlar ayrı öğelerdir ve yalnızca transform/opacity ile oynar: ağır bulanıklık filtreli arka plan bir
-// kez çizilir, her karede yeniden hesaplanmaz.
-import { useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
-import lutuf from './temalar/lutuf.js';
-
-const YUKLE = {
-    derinlik: () => import('./temalar/derinlik.js'),
-    fener: () => import('./temalar/fener.js'),
-    gozlemevi: () => import('./temalar/gozlemevi.js'),
-    atolye: () => import('./temalar/atolye.js'),
-    sinema: () => import('./temalar/sinema.js'),
-    kitap: () => import('./temalar/kitap.js'),
-    kutup: () => import('./temalar/kutup.js'),
-    orman: () => import('./temalar/orman.js'),
-    deniz: () => import('./temalar/deniz.js'),
-};
-export const TEMALAR = ['lutuf', ...Object.keys(YUKLE)];
+// Seçim index.html'deki küçük betikte, sayfa çizilmeden önce yapılır ve kökteki data-tema'ya yazılır; temaların bütün
+// biçimi (renkler dahil) styles.css'te html[data-tema=...] altındadır. Böylece sunucunun hazırladığı HTML bile ilk
+// karede doğru temayla görünür, tema için ayrıca dosya yüklenmez. Bu listeyi değiştirirsen index.html'dekini de değiştir.
+// Denemek için: ?tema=gazete
+export const TEMALAR = ['serigrafi', 'gazete', 'duvar'];
 const SON = 'vulu.tema.son';
 
-let aktif = lutuf;
-export const useTema = () => aktif;
-
-/** Bu yükleniş için bir tema seçer; bir önceki ziyarettekini tekrar seçmez. */
-export function temaSec() {
+/** index.html'deki betik çalışmadıysa (ör. engellendiyse) seçimi burada yapar. */
+export function temaHazirla() {
+    const kok = document.documentElement;
+    if (TEMALAR.includes(kok.dataset.tema)) return;
     let son = null;
     try { son = localStorage.getItem(SON); } catch { /* gizli pencere */ }
     const adaylar = TEMALAR.filter(t => t !== son);
     const secim = adaylar[Math.floor(Math.random() * adaylar.length)];
     try { localStorage.setItem(SON, secim); } catch { /* gizli pencere */ }
-    return secim;
+    kok.dataset.tema = secim;
 }
 
-/** Seçilen temayı yükler, kökteki data-tema'yı ve temanın CSS'ini ayarlar. Yüklenemezse Lütuf kalır. */
-export async function temaYukle(anahtar) {
-    if (YUKLE[anahtar]) {
-        try { aktif = (await YUKLE[anahtar]()).default; } catch { aktif = lutuf; }
-    }
-    const kok = document.documentElement;
-    kok.dataset.tema = aktif.anahtar;
-    kok.style.setProperty('--sayfa-zemin', aktif.renk.zemin);
-    const stil = document.createElement('style');
-    stil.textContent = aktif.css;
-    document.head.appendChild(stil);
-    return aktif;
+/** Eski çağrılar için: renkler artık CSS'te (html[data-tema]) tanımlı, satır içi değişken gerekmez. */
+export function temaDegiskenleri() {
+    return undefined;
 }
 
-/** Sahne çizildikten sonra görünür olur; sunucunun hazırladığı (varsayılan) sahne bir an bile yanlış temayla görünmez. */
-export function useTemaHazir() {
-    useEffect(() => { document.documentElement.classList.add('tema-hazir'); }, []);
-}
-
-/** Temanın renkleri, alt bölümlerin kullandığı CSS değişkenleri olarak. */
-export function temaDegiskenleri(t = aktif) {
-    const r = t.renk;
-    return { '--t-zemin': r.zemin, '--t-kart': r.kart, '--t-kenar': r.kenar, '--t-vurgu': r.vurgu, '--t-soluk': r.soluk, '--t-etiket': r.etiket, '--t-cerceve': r.cerceve };
-}
-
-/** Sabit HTML'i basar; içindeki site içi bağlantılar (data-to) sayfayı yeniden yüklemeden açılır. */
-export function SabitHtml({ html, className }) {
-    const navigate = useNavigate();
-    const icerik = useMemo(() => ({ __html: html }), [html]);
-    function tikla(e) {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const a = e.target.closest('a[data-to]');
-        const hedef = a?.dataset.to;
-        // Yalnızca site içi yollar: "/" ile başlar, "//" (başka alan adı) ile başlamaz
-        if (!hedef || !hedef.startsWith('/') || hedef.startsWith('//')) return;
-        e.preventDefault();
-        navigate(hedef);
-    }
-    return <div className={className} onClick={tikla} dangerouslySetInnerHTML={icerik} />;
-}
-
-/** Temanın arka planı (sahnesiz) ve yazının okunması için soldan hafif bir karartma. */
+/**
+ * Temanın arka planı. Her temada aynı süs öğeleri vardır; neye dönüşecekleri (baskı bloğu, gazete çizgisi, eski afiş
+ * parçası...) temanın CSS'inden gelir.
+ */
 export function TemaArkaPlan({ karartma = true }) {
-    const t = useTema();
     return (
         <>
-            <SabitHtml html={t.arkaPlan} className="tema-arka" />
+            <div className="tema-arka" aria-hidden="true"><i className="s1" /><i className="s2" /><i className="s3" /><i className="kagit" /></div>
             {karartma && <div className="tema-karartma" aria-hidden="true" />}
         </>
     );
@@ -92,7 +45,7 @@ export function TemaArkaPlan({ karartma = true }) {
 /** Uygulama sayfalarının üst bölümü: arka plan temadan, solda başlık ve indirme, sağda görsel. */
 export function TemaKahraman({ sol, sag }) {
     return (
-        <section className="tema-kahraman" style={temaDegiskenleri()}>
+        <section className="tema-kahraman">
             <TemaArkaPlan />
             <div className="tema-ust" aria-hidden="true" />
             <div className="tema-kahraman-ic">
@@ -106,7 +59,7 @@ export function TemaKahraman({ sol, sag }) {
 /** Giriş, kayıt, doğrulama ve 404: temanın arka planı üstünde ortalanmış bir kart. */
 export function TemaKutu({ children }) {
     return (
-        <section className="tema-kutu" style={temaDegiskenleri()}>
+        <section className="tema-kutu">
             <TemaArkaPlan karartma={false} />
             <div className="tema-ust" aria-hidden="true" />
             <div className="wrap auth">{children}</div>
@@ -114,11 +67,12 @@ export function TemaKutu({ children }) {
     );
 }
 
-/** Temanın çerçevesinde bir ekran görüntüsü. */
-export function TemaGorsel({ src, alt, width, height }) {
+/** Temanın çerçevesinde (fotoğraf, baskı, afiş) bir ekran görüntüsü; yazi verilirse altına not düşülür. */
+export function TemaGorsel({ src, alt, width, height, yazi }) {
     return (
-        <div className="tema-gorsel">
+        <figure className="tema-gorsel foto">
             <img src={src} alt={alt} width={width} height={height} />
-        </div>
+            {yazi && <figcaption>{yazi}</figcaption>}
+        </figure>
     );
 }

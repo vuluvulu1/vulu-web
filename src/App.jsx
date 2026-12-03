@@ -24,12 +24,10 @@ import Leaderboard from './pages/Leaderboard.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Verify from './pages/Verify.jsx';
 import { pageMeta } from './seo.js';
-import { useTemaHazir } from './tema.jsx';
 
 export default function App() {
     const { pathname } = useLocation();
     const { status } = useAuth();
-    useTemaHazir();
     // Hesap sayfaları ve profiller dışındaki her sayfa temalıdır: üst çubuk sahnenin üstünde şeffaf durur
     const temali = !pathname.startsWith('/hesap') && !pathname.startsWith('/u/');
 
