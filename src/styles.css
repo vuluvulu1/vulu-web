@@ -1013,6 +1013,46 @@ html[data-tema="duvar"] {
 @keyframes t-sprey { from { opacity: 0; filter: blur(6px); } }
 @keyframes t-bant { from { transform: scaleX(0); transform-origin: 0 50%; } }
 
+/* ── Ziyaretçinin üst çubuğu, temaya göre (üyenin çubuğu olduğu gibi kalır) ── */
+/* Serigrafi: etkin sayfanın altında kalın turuncu baskı şeridi, Katıl düğmesi afişteki düğmenin küçüğü */
+.topbar.saydam:not(:has(.topnav-member)) {
+    .brand .wordmark { filter: drop-shadow(2px 2px 0 #000); }
+    .topnav a { color: var(--t-kagit); opacity: .78; font-weight: 500; }
+    .topnav a:hover { opacity: 1; color: var(--t-kagit); }
+    .topnav a.active { opacity: 1; color: var(--t-kagit); background: none; }
+    .topnav a.active::after { left: 8px; right: 8px; bottom: 12px; height: 6px; z-index: -1; background: var(--t-vurgu); box-shadow: none; rotate: -1.5deg; }
+    .topbar-giris { color: var(--t-kagit); }
+    .btn-katil { border: 0; background: var(--t-kagit); color: var(--t-murekkep); font-weight: 700; box-shadow: 3px 3px 0 var(--t-vurgu); transition: translate .15s ease, box-shadow .15s ease; }
+    .btn-katil:hover { color: var(--t-murekkep); translate: -1px -1px; box-shadow: 4px 4px 0 var(--t-vurgu); }
+    .btn-katil.active { box-shadow: 1px 1px 0 var(--t-vurgu); translate: 2px 2px; }
+}
+.topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 2px 0 var(--t-kagit); }
+
+/* Gazete: mürekkep rengi logo, büyük harfli bağlantılar arasında ince dikey çizgiler, altta çift çizgi */
+html[data-tema="gazete"] .topbar.saydam:not(:has(.topnav-member)) {
+    .brand .wordmark { --wm: var(--t-kagit); filter: none; }
+    .topnav { gap: 0; margin-left: 8px; }
+    .topnav a { padding: 0 16px; font: 500 12.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+    .topnav a + a::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 1px; background: var(--t-cizgi); }
+    .topnav a.active::after { left: 16px; right: 16px; bottom: 16px; height: 1px; rotate: none; background: var(--t-vurgu); z-index: 0; }
+    .topbar-giris { font: 500 12.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .btn-katil { background: var(--t-vurgu); color: #1a0e02; box-shadow: none; font: 600 12.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .btn-katil:hover { background: #f29a3e; color: #1a0e02; translate: none; box-shadow: none; }
+}
+html[data-tema="gazete"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 1px 0 var(--t-kagit), 0 4px 0 -1px var(--t-zemin), 0 5px 0 -1px var(--t-kagit); }
+
+/* Duvar: çubuk duvara yapıştırılmış, alt kenarı yırtık siyah bir kâğıt şerit; etkin sayfa turuncu bantla işaretli */
+html[data-tema="duvar"] .topbar.saydam:not(:has(.topnav-member)) {
+    background: none;
+    &::before { content: ""; position: absolute; z-index: -1; left: -1%; right: -1%; top: 0; height: calc(var(--topbar-h) + 8px); background: var(--t-murekkep); clip-path: var(--yirtik-3); rotate: -.4deg; box-shadow: 0 0 0 1px #000; }
+    .topnav a { text-transform: uppercase; letter-spacing: .06em; font-size: 13.5px; font-weight: 600; }
+    .topnav a.active { color: #1a0e02; }
+    .topnav a.active::after { left: 4px; right: 4px; top: 16px; bottom: 16px; height: auto; rotate: -2deg; background: var(--t-vurgu); clip-path: var(--yirtik-2); }
+    .btn-katil { background: var(--t-vurgu); color: #1a0e02; box-shadow: 3px 3px 0 #000; }
+    .btn-katil:hover { background: #ffb24e; color: #1a0e02; box-shadow: 4px 4px 0 #000; }
+}
+html[data-tema="duvar"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { background: none; box-shadow: none; }
+
 /* ── Telefon ── */
 @media (max-width: 760px) {
     .afis-ic { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-bottom: 44px; }
