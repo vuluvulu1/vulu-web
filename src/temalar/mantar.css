@@ -1,0 +1,69 @@
+/* Mantar teması: duvardaki mantar pano. Fotoğraf raptiyeyle tutturulmuş bir polaroid, başlığın arkasında sarı bir
+   yapışkan not, köşelerden geçen kırmızı bir ip; düğmeler küçük kâğıt etiketler. Ortak iskelet styles.css'te. */
+
+html[data-tema="mantar"] {
+    --t-zemin: #2a1d12; --t-kart: #33241a; --t-kenar: inset 0 0 0 1px rgba(255, 236, 200, .16);
+    --t-vurgu: #d9342b; --t-soluk: #c9b393; --t-etiket: #ffd97a;
+    --t-kagit: #fffaf0; --t-murekkep: #2a1d12; --t-cizgi: rgba(255, 236, 200, .18);
+    --m-mantar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 1.6 -.6'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    --m-raptiye: radial-gradient(circle at 38% 32%, #ff9a8a, #d9342b 55%, #7a1410);
+}
+
+html[data-tema="mantar"] {
+    .tema-arka { background: var(--m-mantar) 0 0 / 220px, radial-gradient(ellipse 80% 70% at 50% 40%, #b78a58, #8a6236); box-shadow: inset 0 0 0 clamp(8px, 1vw, 14px) #4a3020, inset 0 0 60px rgba(0, 0, 0, .45); }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { opacity: .2; }
+    /* kırmızı ip */
+    .tema-arka .s1 { display: block; left: 6%; top: 18%; width: 60%; height: 2px; background: #c0281f; rotate: 9deg; transform-origin: 0 0; box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+    .tema-arka .s2 { display: block; left: 6%; top: 18%; width: 14px; height: 14px; border-radius: 50%; translate: -7px -7px; background: var(--m-raptiye); box-shadow: 0 3px 4px rgba(0, 0, 0, .4); }
+    /* köşede iliştirilmiş bir bilet koçanı */
+    .tema-arka .s3 { display: block; right: 4vw; top: calc(var(--topbar-h) + 16px); width: 120px; height: 56px; background: #f2e3c2; rotate: 7deg; box-shadow: 0 6px 10px rgba(0, 0, 0, .3); font: 600 11px var(--font-mono); color: #7a5a30; display: grid; place-items: center; }
+    .tema-arka .s3::before { content: "SUNUCU · AÇIK"; }
+
+    /* yapışkan not: başlığın arkasında */
+    .afis-yazi { padding: 22px 24px 26px; background: #ffe680; rotate: -1.5deg; box-shadow: 0 14px 22px rgba(0, 0, 0, .35); max-width: 30em; }
+    .afis-yazi::before { content: ""; position: absolute; left: 50%; top: -9px; width: 18px; height: 18px; translate: -50% 0; border-radius: 50%; background: var(--m-raptiye); box-shadow: 0 3px 4px rgba(0, 0, 0, .45); }
+    .afis-giris { color: #3a2a12; margin-top: 0; }
+    .afis-meta, .afis-meta b { color: #6a4f22; }
+    .tema-kahraman-sol { padding: 26px 28px; background: #ffe680; rotate: -1.2deg; box-shadow: 0 14px 22px rgba(0, 0, 0, .35); }
+    .tema-kahraman-sol, .tema-kahraman-sol .t-giris, .tema-kahraman-sol .t-baslik { color: #2a1d12; }
+    .tema-kahraman-sol .t-meta, .tema-kahraman-sol .t-meta span, .tema-kahraman-sol .t-not, .tema-kahraman-sol .t-etiket { color: #6a4f22; }
+    .tema-kahraman-sol .t-not a { color: #8a2010; }
+    .tema-kahraman-sol .t-logo .wordmark { --wm: #2a1d12; filter: none; }
+    .tema-kahraman-sol .t-baslik { text-shadow: none; }
+    .tema-kahraman-sol .btn-cizgi { color: #2a1d12; box-shadow: inset 0 0 0 2px rgba(42, 29, 18, .4); }
+
+    .afis-dev { --wm: var(--t-kagit); filter: drop-shadow(5px 6px 0 rgba(42, 29, 18, .55)); }
+    .afis-baslik .wm-launcher { --wm: #fff; filter: drop-shadow(3px 3px 0 rgba(42, 29, 18, .6)); }
+
+    /* polaroid + raptiye */
+    .foto { padding: 12px 12px 54px; background: #fbfaf6; rotate: 2.6deg; box-shadow: 0 2px 0 rgba(0, 0, 0, .12), 0 22px 36px rgba(0, 0, 0, .45); }
+    .foto::before { top: -10px; left: calc(50% - 13px); width: 26px; height: 26px; border-radius: 50%; rotate: none; background: var(--m-raptiye); box-shadow: 0 5px 6px rgba(0, 0, 0, .45); }
+    .foto figcaption { bottom: 14px; font: 600 clamp(19px, 1.7vw, 24px) "Segoe Script", "Comic Sans MS", var(--font-display); font-style: normal; color: #2a3a7a; }
+
+    .btn-afis, .btn-altin { background: var(--t-kagit); color: var(--t-murekkep); rotate: -1deg; box-shadow: 0 6px 10px rgba(0, 0, 0, .3), inset 0 -3px 0 rgba(0, 0, 0, .08); }
+    .btn-afis:hover, .btn-altin:hover { translate: 0 -2px; rotate: 0deg; box-shadow: 0 9px 14px rgba(0, 0, 0, .3); }
+    .btn-afis:active, .btn-altin:active { translate: 0 2px; box-shadow: 0 3px 5px rgba(0, 0, 0, .3); }
+    .afis-yazi .btn-afis { background: #2a1d12; color: #ffe680; }
+
+    .serit { background: #f2e3c2; color: var(--t-murekkep); box-shadow: 0 -4px 10px rgba(0, 0, 0, .25), inset 0 3px 0 var(--t-vurgu); }
+    .serit b { color: #8a2010; }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "●"; color: var(--t-vurgu); font-size: 9px; }
+
+    .t-blok > h2, .t-liste > h2 { color: var(--t-etiket); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
+    .t-sira-no, .t-adimlar li::before { color: var(--t-etiket); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
+    .t-kart, .tema-kutu .auth-card { background: #f6eedd; color: var(--t-murekkep); box-shadow: 0 16px 28px rgba(0, 0, 0, .4); }
+    .t-arac img { box-shadow: 0 0 0 6px #fbfaf6, 0 10px 18px rgba(0, 0, 0, .4); rotate: -1deg; }
+    .t-arac:hover img { translate: 0 -2px; box-shadow: 0 0 0 6px #fbfaf6, 0 14px 22px rgba(0, 0, 0, .45); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .afis-yazi, .tema-kahraman-sol { animation: t-yapis .8s cubic-bezier(.2, .9, .3, 1.15) .45s backwards; }
+    }
+}
+
+html[data-tema="mantar"] .topbar.saydam:not(:has(.topnav-member)) {
+    .topnav a.active::after { left: 10px; right: 10px; height: 4px; bottom: 13px; rotate: -1deg; background: var(--t-vurgu); }
+    .btn-katil { background: #ffe680; color: var(--t-murekkep); rotate: -2deg; box-shadow: 0 4px 6px rgba(0, 0, 0, .3); }
+    .btn-katil:hover { translate: 0 -1px; rotate: 0deg; box-shadow: 0 6px 9px rgba(0, 0, 0, .3); }
+}
+html[data-tema="mantar"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { background: color-mix(in srgb, #4a3020 96%, transparent); box-shadow: 0 3px 0 #2a1d12; }

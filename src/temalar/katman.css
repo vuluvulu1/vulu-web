@@ -1,0 +1,70 @@
+/* Katman teması: kat kat kesilmiş renkli kâğıtlardan bir alacakaranlık manzarası. Arkada sıcak gökyüzü ve yuvarlak
+   bir ay, önde gölgeli tepe sıraları; her katman bir öncekinin üstüne gölge düşürür. Fotoğraf da kalın kâğıt bir
+   paspartunun içinde. Ortak iskelet styles.css'te. */
+
+html[data-tema="katman"] {
+    --t-zemin: #1d1530; --t-kart: #261c3d; --t-kenar: inset 0 0 0 1px rgba(255, 220, 200, .16);
+    --t-vurgu: #ff8a5b; --t-soluk: #b9a9c9; --t-etiket: #ffc58a;
+    --t-kagit: #fff1e6; --t-murekkep: #1d1530; --t-cizgi: rgba(255, 220, 200, .16);
+}
+
+html[data-tema="katman"] {
+    .tema-arka { background: linear-gradient(180deg, #2a1d45 0%, #5a2f5e 38%, #b4566a 62%, #f08a6a 80%); }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { opacity: .2; mix-blend-mode: multiply; }
+    /* ay */
+    .tema-arka .s5 { display: block; right: 22%; top: 18%; width: clamp(80px, 9vw, 140px); aspect-ratio: 1; border-radius: 50%; background: #ffe7c4; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+    /* tepe katmanları: uzaktan yakına koyulaşır */
+    .tema-arka .s1, .tema-arka .s2, .tema-arka .s3, .tema-arka .s4 { display: block; left: -2%; right: -2%; bottom: 0; }
+    .tema-arka .s1 { height: 52%; background: #8a3f6a; filter: drop-shadow(0 -6px 10px rgba(0, 0, 0, .25)); clip-path: polygon(0 40%, 10% 30%, 22% 42%, 34% 24%, 48% 36%, 60% 18%, 74% 34%, 86% 22%, 100% 32%, 100% 100%, 0 100%); }
+    .tema-arka .s2 { height: 40%; background: #5e2d5c; clip-path: polygon(0 30%, 14% 46%, 28% 26%, 42% 44%, 56% 30%, 70% 48%, 84% 28%, 100% 42%, 100% 100%, 0 100%); }
+    .tema-arka .s3 { height: 28%; background: #3d2148; clip-path: polygon(0 50%, 12% 30%, 26% 52%, 40% 34%, 54% 56%, 68% 30%, 82% 50%, 100% 36%, 100% 100%, 0 100%); }
+    .tema-arka .s4 { height: 16%; background: #241634; clip-path: polygon(0 40%, 16% 60%, 30% 34%, 46% 58%, 62% 40%, 78% 62%, 92% 44%, 100% 56%, 100% 100%, 0 100%); }
+    /* kesilmiş kâğıt kenarlarına gölge */
+    .tema-arka .s2, .tema-arka .s3, .tema-arka .s4 { box-shadow: none; }
+    .tema-arka { --kg: drop-shadow(0 -4px 6px rgba(0, 0, 0, .35)); }
+    .tema-arka .s2, .tema-arka .s3, .tema-arka .s4 { filter: var(--kg); }
+
+    .afis-dev, .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(0 3px 0 #e0c8b8) drop-shadow(0 6px 0 #c4a898) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
+    .afis-baslik .wm-launcher { --wm: var(--t-etiket); filter: drop-shadow(0 3px 0 #b86a3a) drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
+    .t-baslik { text-shadow: 0 3px 0 #e0c8b8, 0 6px 0 #c4a898, 0 14px 18px rgba(0, 0, 0, .4); }
+
+    /* paspartu: kalın krem kâğıt, kesik kenarlı pencere */
+    .foto { rotate: none; padding: clamp(14px, 1.4vw, 22px); border-radius: 4px; background: var(--t-kagit); box-shadow: 0 2px 0 #d8c2b0, 0 6px 0 #bfa694, 0 24px 40px rgba(0, 0, 0, .45); }
+    .foto:hover { rotate: none; translate: 0 -3px; }
+    .foto { transition: translate .3s ease; }
+    .foto::before { display: none; }
+    .foto img { box-shadow: inset 0 0 0 1px #000, 0 0 0 1px rgba(0, 0, 0, .25), 0 -3px 6px rgba(0, 0, 0, .25); }
+    .foto figcaption { position: static; display: block; padding-top: 12px; font: italic 600 clamp(16px, 1.5vw, 20px) var(--font-display); color: #6a3a4a; }
+
+    .btn-afis, .btn-altin { border-radius: 10px; background: var(--t-kagit); color: var(--t-murekkep); box-shadow: 0 3px 0 #e0c8b8, 0 6px 0 #c4a898, 0 12px 18px rgba(0, 0, 0, .35); }
+    .btn-afis:hover, .btn-altin:hover { translate: 0 -2px; box-shadow: 0 3px 0 #e0c8b8, 0 8px 0 #c4a898, 0 16px 22px rgba(0, 0, 0, .35); }
+    .btn-afis:active, .btn-altin:active { translate: 0 5px; box-shadow: 0 1px 0 #c4a898, 0 3px 6px rgba(0, 0, 0, .35); }
+    .btn-cizgi { border-radius: 10px; box-shadow: inset 0 0 0 2px rgba(255, 241, 230, .45); }
+
+    .serit { background: #241634; color: var(--t-kagit); box-shadow: 0 -6px 12px rgba(0, 0, 0, .35); }
+    .serit b { color: var(--t-etiket); }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "▲"; color: var(--t-vurgu); font-size: 9px; }
+
+    .t-sira-no, .t-adimlar li::before { color: var(--t-vurgu); text-shadow: 0 3px 0 #5e2d5c; }
+    .t-kart, .tema-kutu .auth-card { border-radius: 12px; box-shadow: var(--t-kenar), 0 4px 0 #120c1e, 0 18px 30px rgba(0, 0, 0, .4); }
+    .t-arac img { border-radius: 6px; box-shadow: 0 3px 0 #120c1e, 0 10px 16px rgba(0, 0, 0, .4); }
+    .t-arac:hover img { translate: 0 -3px; box-shadow: 0 6px 0 #120c1e, 0 14px 20px rgba(0, 0, 0, .4); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tema-arka .s1 { animation: t-katman-yuksel 1s cubic-bezier(.2, .8, .2, 1) .05s backwards; }
+        .tema-arka .s2 { animation: t-katman-yuksel 1s cubic-bezier(.2, .8, .2, 1) .15s backwards; }
+        .tema-arka .s3 { animation: t-katman-yuksel 1s cubic-bezier(.2, .8, .2, 1) .25s backwards; }
+        .tema-arka .s4 { animation: t-katman-yuksel 1s cubic-bezier(.2, .8, .2, 1) .35s backwards; }
+        .tema-arka .s5 { animation: t-katman-ay 1.6s cubic-bezier(.2, .8, .2, 1) backwards; }
+    }
+}
+@keyframes t-katman-yuksel { from { transform: translateY(60%); } }
+@keyframes t-katman-ay { from { transform: translateY(80px); opacity: 0; } }
+
+html[data-tema="katman"] .topbar.saydam:not(:has(.topnav-member)) {
+    .topnav a.active::after { left: 10px; right: 10px; height: 4px; bottom: 13px; rotate: none; border-radius: 4px; background: var(--t-vurgu); box-shadow: 0 2px 0 #5e2d5c; }
+    .btn-katil { border-radius: 8px; background: var(--t-kagit); color: var(--t-murekkep); box-shadow: 0 3px 0 #c4a898; }
+    .btn-katil:hover { translate: 0 -1px; box-shadow: 0 4px 0 #c4a898; }
+}
+html[data-tema="katman"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 4px 0 #120c1e; }

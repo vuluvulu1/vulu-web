@@ -1,0 +1,82 @@
+/* Defter teması: açık renkli, çizgili bir okul defteri. Solda kırmızı kenar çizgisi ve spiral delikleri; logo mavi
+   tükenmez kalemle, "Launcher" fosforlu kalemle altı çizilmiş. Fotoğraf bantla yapıştırılmış, kenarına kurşun kalemle
+   not düşülmüş. Açık zeminli tek tema. Ortak iskelet styles.css'te. */
+
+html[data-tema="defter"] {
+    --t-zemin: #f7f4ea; --t-kart: #fffdf6; --t-kenar: inset 0 0 0 1px rgba(40, 60, 120, .18);
+    --t-vurgu: #2349a8; --t-soluk: #6a6f80; --t-etiket: #c0392b;
+    --t-kagit: #1f2a4a; --t-murekkep: #fffdf6; --t-cizgi: rgba(40, 80, 160, .18);
+    --text: #232838; --sayfa-zemin: #f7f4ea;
+    --d-fosfor: rgba(255, 236, 80, .75);
+}
+
+html[data-tema="defter"] {
+    .tema-arka {
+        background:
+            linear-gradient(90deg, transparent clamp(46px, 7vw, 100px), rgba(210, 60, 60, .55) clamp(46px, 7vw, 100px) calc(clamp(46px, 7vw, 100px) + 2px), transparent 0),
+            repeating-linear-gradient(180deg, transparent 0 31px, rgba(60, 110, 200, .22) 31px 32px),
+            #f7f4ea;
+    }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { opacity: .25; mix-blend-mode: multiply; }
+    /* spiral delikleri */
+    .tema-arka .s1 { display: block; left: clamp(12px, 2vw, 28px); top: 0; bottom: 0; width: 16px; background: radial-gradient(circle, #d8d3c4 0 6px, rgba(0, 0, 0, .12) 6.5px 7.5px, transparent 8px) 0 0 / 16px 64px; }
+    /* köşede karalama: yıldız ve ok */
+    .tema-arka .s3 { display: block; right: 6vw; top: calc(var(--topbar-h) + 26px); font: 600 30px var(--font-display); color: rgba(35, 73, 168, .4); rotate: 8deg; }
+    .tema-arka .s3::before { content: "★ ↘"; }
+
+    .afis-dev, .t-logo .wordmark { --wm: var(--t-vurgu); filter: none; }
+    .afis-baslik .wm-launcher { --wm: var(--t-kagit); filter: none; background: linear-gradient(transparent 55%, var(--d-fosfor) 55% 92%, transparent 92%); }
+    .afis-giris, .t-giris { color: var(--text); }
+    .afis-meta, .t-meta, .t-not { color: var(--t-soluk); }
+    .afis-meta b, .t-meta span { color: var(--t-vurgu); }
+    .t-baslik { color: var(--t-kagit); text-shadow: none; background: linear-gradient(transparent 60%, var(--d-fosfor) 60% 94%, transparent 94%); display: inline; }
+    .t-etiket { color: var(--t-etiket); }
+    .t-blok > h2, .t-liste > h2, .lb-kart h2 { color: var(--t-etiket); }
+    .t-blok, .t-liste > h2, .t-araclar-govde { border-color: var(--t-vurgu); }
+    .t-sira-ad b, .t-arac-ad b { color: var(--t-kagit); }
+
+    /* bantla yapıştırılmış fotoğraf, kurşun kalem not */
+    .foto { padding: 0; background: transparent; rotate: -1.4deg; box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 16px 30px rgba(40, 50, 80, .22); }
+    .foto:hover { rotate: -.4deg; }
+    .foto::before { top: -14px; left: -16px; width: clamp(80px, 9vw, 120px); height: 30px; rotate: -32deg; background: rgba(255, 245, 200, .7); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+    .foto::after { content: ""; position: absolute; right: -16px; bottom: -12px; width: clamp(80px, 9vw, 120px); height: 30px; rotate: -32deg; background: rgba(255, 245, 200, .7); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+    .foto img { box-shadow: none; }
+    .foto figcaption { left: 4px; right: auto; bottom: -42px; font: 600 clamp(19px, 1.7vw, 23px) "Segoe Script", "Comic Sans MS", var(--font-display); font-style: normal; color: #5a5a5a; }
+    .afis-foto { margin-bottom: 40px; }
+
+    .btn-afis, .btn-altin { background: var(--t-vurgu); color: #fffdf6; box-shadow: 4px 4px 0 var(--t-kagit); }
+    .btn-afis:hover, .btn-altin:hover { color: #fffdf6; box-shadow: 6px 6px 0 var(--t-kagit); }
+    .btn-afis:active, .btn-altin:active { box-shadow: 1px 1px 0 var(--t-kagit); }
+    .btn-cizgi { color: var(--t-kagit); box-shadow: inset 0 0 0 2px var(--t-kagit); }
+    .btn-cizgi:hover { color: var(--t-kagit); background: var(--d-fosfor); }
+    .btn-afis:focus-visible, .btn-altin:focus-visible, .btn-cizgi:focus-visible { outline-color: var(--t-etiket); }
+
+    .serit { background: #fffdf6; color: var(--text); box-shadow: inset 0 1px 0 rgba(40, 80, 160, .3), inset 0 -1px 0 rgba(40, 80, 160, .3); }
+    .serit b { color: var(--t-vurgu); }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "✓"; color: var(--t-etiket); }
+
+    .t-sira-no, .t-adimlar li::before { color: var(--t-etiket); }
+    .t-sira-deger { color: var(--t-vurgu); }
+    .t-kart, .tema-kutu .auth-card { background: #fffdf6; color: var(--text); box-shadow: var(--t-kenar), 0 12px 24px rgba(40, 50, 80, .15); }
+    .lb-donem button { color: var(--t-kagit); }
+    .tema-kutu :is(input, textarea, select) { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px rgba(40, 60, 120, .3); }
+    .tema-kutu label, .tema-kutu .field-label { color: var(--t-soluk); }
+    .lb-rows a, .t-arac { color: var(--text); }
+    .t-arac img { box-shadow: 0 6px 14px rgba(40, 50, 80, .2); }
+    .t-arac:hover img { box-shadow: 4px 4px 0 var(--t-vurgu); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .afis-dev { animation: t-yaz 1.8s cubic-bezier(.5, .1, .3, 1) .1s backwards; }
+    }
+}
+
+html[data-tema="defter"] .topbar.saydam:not(:has(.topnav-member)) {
+    .brand .wordmark { filter: none; }
+    .topnav a, .topnav a:hover, .topnav a.active, .topbar-giris { color: var(--t-kagit); }
+    .topnav a.active::after { left: 6px; right: 6px; height: 12px; bottom: 12px; rotate: -1deg; background: var(--d-fosfor); }
+    .btn-katil { background: var(--t-vurgu); color: #fffdf6; box-shadow: 3px 3px 0 var(--t-kagit); }
+    .btn-katil:hover { color: #fffdf6; box-shadow: 4px 4px 0 var(--t-kagit); }
+    .mobil-menu summary { color: var(--t-kagit); }
+}
+html[data-tema="defter"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 1px 0 rgba(40, 80, 160, .3); }

@@ -1,0 +1,82 @@
+/* Marki teması: eski bir sinemanın girişi. Logo ampullerle çevrili kırmızı bir markinin üstünde; ampuller sırayla
+   yanar. Arkada kadife perde kıvrımları, fotoğraf afiş camekânında. Ortak iskelet styles.css'te. */
+
+html[data-tema="marki"] {
+    --t-zemin: #14070a; --t-kart: #1e0c10; --t-kenar: inset 0 0 0 1px rgba(255, 210, 150, .18);
+    --t-vurgu: #ffcf6a; --t-soluk: #c4a08c; --t-etiket: #ffd98a;
+    --t-kagit: #fff3dc; --t-murekkep: #1a0a06; --t-cizgi: rgba(255, 210, 150, .16);
+    --mk-ampul: radial-gradient(circle, #fff7d6 0 3px, #ffcf6a 4px, rgba(255, 207, 106, .35) 7px, transparent 9px);
+}
+
+html[data-tema="marki"] {
+    /* kadife perde */
+    .tema-arka { background: radial-gradient(ellipse 50% 40% at 50% 30%, rgba(255, 120, 80, .18), transparent 70%), repeating-linear-gradient(90deg, #4a0c14 0, #7a1622 40px, #5a0f19 70px, #2e060c 110px, #4a0c14 140px); }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { opacity: .18; mix-blend-mode: overlay; }
+    /* üstte perde saçağı, altta gölge */
+    .tema-arka .s1 { display: block; left: 0; right: 0; top: 0; height: calc(var(--topbar-h) + 30px); background: radial-gradient(ellipse 50px 30px at 50% 0, #9a1c2a 98%, transparent) 0 100% / 100px 30px repeat-x, linear-gradient(#5a0f19, #7a1622); background-repeat: repeat-x, no-repeat; background-size: 100px 30px, 100% calc(100% - 26px); }
+    .tema-arka .s2 { display: block; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .55)); }
+
+    /* marki: sol sütunun arkasında ampullü kırmızı pano */
+    .afis-ic::before, .tema-kahraman-sol::before {
+        content: ""; position: relative; z-index: 0; border-radius: 14px;
+        background:
+            var(--mk-ampul) 13px 0 / 26px 26px repeat-x, var(--mk-ampul) 13px 100% / 26px 26px repeat-x,
+            var(--mk-ampul) 0 13px / 26px 26px repeat-y, var(--mk-ampul) 100% 13px / 26px 26px repeat-y,
+            linear-gradient(160deg, #c8202e, #8a0f1a) 28px 28px / calc(100% - 56px) calc(100% - 56px) no-repeat,
+            linear-gradient(var(--t-vurgu), var(--t-vurgu)) 25px 25px / calc(100% - 50px) calc(100% - 50px) no-repeat,
+            #2a0a0e;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, .6);
+    }
+    .afis-ic::before { grid-area: 1 / 1 / 4 / 2; margin: clamp(16px, 2vw, 28px) calc(-1 * clamp(10px, 1.6vw, 24px)) 0; }
+    .tema-kahraman-sol::before { position: absolute; z-index: -1; inset: -46px -42px; }
+    .afis-ic { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .afis-dev { grid-area: 1 / 1; width: auto; margin: clamp(46px, 5vw, 70px) clamp(16px, 2vw, 30px) 0; filter: drop-shadow(0 0 1px #fff7d6) drop-shadow(4px 4px 0 #3a0608); --wm: var(--t-kagit); }
+    .afis-baslik { grid-area: 2 / 1; margin: 6px clamp(16px, 2vw, 30px) 0; }
+    .afis-baslik .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(3px 3px 0 #3a0608); }
+    .afis-yazi { grid-area: 3 / 1; padding: 0 clamp(16px, 2vw, 30px) clamp(40px, 3.6vw, 54px); }
+    .afis-giris, .t-giris { color: var(--t-kagit); }
+    .afis-meta, .afis-meta b, .tema-kahraman-sol .t-meta, .tema-kahraman-sol .t-meta span, .tema-kahraman-sol .t-not { color: #ffd9b0; }
+    .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(4px 4px 0 #3a0608); }
+    .t-baslik { color: var(--t-kagit); text-shadow: 4px 4px 0 #3a0608; }
+    .afis-foto { grid-area: 1 / 2 / 4 / 3; align-self: center; margin-top: clamp(60px, 6vw, 90px); }
+
+    /* afiş camekânı: pirinç çerçeve */
+    .foto { rotate: none; padding: 12px; background: linear-gradient(145deg, #e8c070, #8a6020 50%, #d8b060); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4), 0 24px 50px rgba(0, 0, 0, .65); }
+    .foto:hover { rotate: none; }
+    .foto::before { display: none; }
+    .foto img { box-shadow: 0 0 0 3px #1a0a06; }
+    .foto figcaption { position: static; display: block; margin-top: 10px; text-align: center; font: 700 13px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #2a1404; }
+
+    .btn-afis, .btn-altin { background: var(--t-vurgu); color: var(--t-murekkep); box-shadow: 0 0 0 2px #2a0a0e, 0 0 0 4px var(--t-vurgu), 0 6px 18px rgba(255, 207, 106, .35); }
+    .btn-afis:hover, .btn-altin:hover { translate: 0 -1px; box-shadow: 0 0 0 2px #2a0a0e, 0 0 0 4px var(--t-vurgu), 0 8px 26px rgba(255, 207, 106, .55); }
+    .btn-afis:active, .btn-altin:active { translate: 0 2px; }
+    .btn-cizgi { box-shadow: inset 0 0 0 2px rgba(255, 207, 106, .5); }
+
+    .serit { background: #2a0a0e; color: var(--t-kagit); box-shadow: inset 0 4px 0 var(--t-vurgu); }
+    .serit b { color: var(--t-vurgu); }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "●"; color: var(--t-vurgu); font-size: 9px; text-shadow: 0 0 6px var(--t-vurgu); }
+
+    .t-sira-no, .t-adimlar li::before { color: var(--t-vurgu); text-shadow: 0 0 10px rgba(255, 207, 106, .45); }
+    .t-blok, .t-liste > h2, .t-araclar-govde { border-color: var(--t-vurgu); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .afis-ic::before, .tema-kahraman-sol::before { animation: t-marki-yan 1.4s steps(1) .1s backwards; }
+    }
+}
+@keyframes t-marki-yan { 0% { filter: brightness(.35); } 30% { filter: brightness(1); } 45% { filter: brightness(.5); } 60%, 100% { filter: brightness(1); } }
+
+@media (max-width: 760px) {
+    html[data-tema="marki"] .afis-ic { grid-template-columns: minmax(0, 1fr); }
+    html[data-tema="marki"] .afis-ic::before { grid-area: 1 / 1 / 4 / 2; margin: 8px -4px 0; }
+    html[data-tema="marki"] .afis-dev, html[data-tema="marki"] .afis-baslik, html[data-tema="marki"] .afis-yazi { grid-area: auto; }
+    html[data-tema="marki"] .afis-dev { width: auto; margin: 40px 18px 0; }
+    html[data-tema="marki"] .afis-foto { grid-area: auto; margin-top: 50px; }
+}
+
+html[data-tema="marki"] .topbar.saydam:not(:has(.topnav-member)) {
+    .topnav a.active::after { left: 10px; right: 10px; height: 3px; bottom: 13px; rotate: none; background: var(--t-vurgu); box-shadow: 0 0 8px var(--t-vurgu); }
+    .btn-katil { background: var(--t-vurgu); color: var(--t-murekkep); box-shadow: 0 0 0 1.5px #2a0a0e, 0 0 0 3px var(--t-vurgu); }
+    .btn-katil:hover { translate: none; box-shadow: 0 0 0 1.5px #2a0a0e, 0 0 0 3px var(--t-vurgu), 0 0 14px rgba(255, 207, 106, .6); }
+}
+html[data-tema="marki"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 3px 0 var(--t-vurgu); }

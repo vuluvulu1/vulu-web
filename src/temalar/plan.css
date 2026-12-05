@@ -1,0 +1,81 @@
+/* Plan teması: mavi bir teknik çizim. Zemin ince ve kalın kareli ozalit mavisi, logo beyaz kontur çizgisi; ekran
+   görüntüsünün çevresinde ölçü okları ve köşede bir antet kutusu. Ortak iskelet styles.css'te. */
+
+html[data-tema="plan"] {
+    --t-zemin: #0f3a6b; --t-kart: #124476; --t-kenar: inset 0 0 0 1px rgba(220, 236, 255, .35);
+    --t-vurgu: #ffd36b; --t-soluk: #a9c6e8; --t-etiket: #e6f1ff;
+    --t-kagit: #eef6ff; --t-murekkep: #0b2c52; --t-cizgi: rgba(220, 236, 255, .25);
+    --p-cizgi: rgba(220, 236, 255, .9);
+    --sayfa-zemin: #0f3a6b;
+}
+
+html[data-tema="plan"] {
+    .tema-arka {
+        background:
+            linear-gradient(rgba(220, 236, 255, .16) 1px, transparent 1px) 0 0 / 120px 120px,
+            linear-gradient(90deg, rgba(220, 236, 255, .16) 1px, transparent 1px) 0 0 / 120px 120px,
+            linear-gradient(rgba(220, 236, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+            linear-gradient(90deg, rgba(220, 236, 255, .07) 1px, transparent 1px) 0 0 / 24px 24px,
+            radial-gradient(ellipse 80% 70% at 50% 40%, #155089, #0f3a6b);
+    }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { opacity: .12; }
+    /* antet kutusu: sağ alt köşe */
+    .tema-arka .s3 {
+        display: block; right: clamp(16px, 3vw, 44px); top: calc(var(--topbar-h) + 20px); width: 230px; height: 64px;
+        border: 1.5px solid var(--p-cizgi);
+        background: linear-gradient(var(--p-cizgi), var(--p-cizgi)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--p-cizgi), var(--p-cizgi)) 62% 0 / 1px 100% no-repeat;
+        opacity: .55;
+    }
+    .tema-arka .s3::before { content: "VULU · PAFTA 01"; position: absolute; left: 8px; top: 8px; font: 600 11px var(--font-mono); letter-spacing: .12em; color: var(--p-cizgi); }
+    .tema-arka .s3::after { content: "ÖLÇEK 1:1"; position: absolute; left: 8px; bottom: 8px; font: 600 11px var(--font-mono); letter-spacing: .12em; color: var(--p-cizgi); }
+    /* pergel dairesi */
+    .tema-arka .s1 { display: block; left: -6vw; top: 20%; width: 46vw; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(220, 236, 255, .3); }
+    .tema-arka .s2 { display: block; left: 17vw; top: 20%; width: 1px; height: 46vw; background: rgba(220, 236, 255, .25); }
+
+    /* logo: içi boş beyaz kontur */
+    .afis-dev, .t-logo .wordmark { --wm: rgba(220, 236, 255, .06); filter: none; }
+    .afis-dev path, .t-logo .wordmark path { stroke: var(--p-cizgi); stroke-width: 5px; stroke-linejoin: round; }
+    .afis-baslik .wm-launcher { --wm: var(--t-vurgu); filter: none; }
+    .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 600; letter-spacing: -.03em; text-shadow: none; color: var(--t-kagit); }
+    .t-blok > h2, .t-liste > h2, .lb-kart h2 { font-family: var(--font-mono); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(20px, 2vw, 26px); }
+
+    /* ekran görüntüsü: üstte ve solda ölçü okları */
+    .foto { rotate: none; padding: 0; background: transparent; box-shadow: 0 0 0 1.5px var(--p-cizgi); }
+    .foto:hover { rotate: none; }
+    .foto::before {
+        content: "1584"; top: -34px; left: 0; width: 100%; height: 16px; rotate: none; box-shadow: none; display: grid; place-items: center;
+        font: 600 11px var(--font-mono); color: var(--p-cizgi);
+        background: linear-gradient(var(--p-cizgi), var(--p-cizgi)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--p-cizgi), var(--p-cizgi)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--p-cizgi), var(--p-cizgi)) 100% 0 / 1px 100% no-repeat;
+    }
+    .foto img { box-shadow: none; }
+    .foto figcaption { position: absolute; left: 0; right: auto; bottom: -30px; font: 600 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--p-cizgi); }
+
+    .btn-afis, .btn-altin { background: var(--t-vurgu); color: var(--t-murekkep); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 0 0 1.5px var(--t-vurgu), 6px 6px 0 -1px var(--t-zemin), 6px 6px 0 0 var(--p-cizgi); }
+    .btn-afis:hover, .btn-altin:hover { translate: -2px -2px; box-shadow: 0 0 0 1.5px var(--t-vurgu), 8px 8px 0 -1px var(--t-zemin), 8px 8px 0 0 var(--p-cizgi); }
+    .btn-afis:active, .btn-altin:active { translate: 4px 4px; box-shadow: 0 0 0 1.5px var(--t-vurgu); }
+    .btn-cizgi { font-family: var(--font-mono); box-shadow: inset 0 0 0 1.5px var(--t-cizgi); }
+
+    .serit { background: transparent; color: var(--t-kagit); box-shadow: inset 0 1.5px 0 var(--p-cizgi), inset 0 -1.5px 0 var(--p-cizgi); }
+    .serit b { color: var(--t-vurgu); }
+    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "+"; color: var(--p-cizgi); font-size: 16px; }
+
+    .t-blok, .t-liste > h2, .t-araclar-govde { border-width: 1.5px; border-color: var(--p-cizgi); }
+    .t-sira-no, .t-adimlar li::before { font-family: var(--font-mono); color: var(--t-vurgu); }
+    .t-arac img { box-shadow: 0 0 0 1.5px var(--p-cizgi); }
+    .t-arac:hover img { box-shadow: 0 0 0 1.5px var(--t-vurgu), 6px 6px 0 var(--t-vurgu); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .afis-dev path { stroke-dasharray: 2600; animation: t-plan-ciz 2.2s cubic-bezier(.4, 0, .2, 1) .1s backwards; }
+        .afis-dev { animation: none; }
+    }
+}
+@keyframes t-plan-ciz { from { stroke-dashoffset: 2600; } to { stroke-dashoffset: 0; } }
+
+html[data-tema="plan"] .topbar.saydam:not(:has(.topnav-member)) {
+    .topnav a { font-family: var(--font-mono); text-transform: uppercase; font-size: 13px; letter-spacing: .06em; }
+    .topnav a.active::after { left: 10px; right: 10px; height: 1.5px; bottom: 14px; rotate: none; background: var(--t-vurgu); }
+    .btn-katil { background: var(--t-vurgu); color: var(--t-murekkep); box-shadow: none; }
+    .btn-katil:hover { translate: none; box-shadow: 0 0 0 1.5px var(--p-cizgi); }
+}
+html[data-tema="plan"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 1.5px 0 var(--p-cizgi); }
