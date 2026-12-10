@@ -11,10 +11,10 @@ export const asset = path => import.meta.env.BASE_URL + path;
 // (Launcher kendi güncellemelerini doğrudan /releases/'ten alır; onlar sayılmaz.)
 export const DOWNLOAD_URL = `${API_URL}/download/windows`;
 // Yedek: her sürüm GitHub'a da yüklenir; vulu sunucusundan indirme takılırsa oradan indirilir
-export const GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher/releases/latest/download/vulu-launcher-setup.exe';
+export const GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher-legacy/releases/latest/download/vulu-launcher-setup.exe';
 // Linux: tek dosyalık kurulum programı (AppImage). Çalıştırınca launcher'ı ~/.local/share altına kurar.
 export const LINUX_DOWNLOAD_URL = `${API_URL}/download/linux`;
-export const LINUX_GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher/releases/latest/download/vulu-launcher-setup-x86_64.AppImage';
+export const LINUX_GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher-legacy/releases/latest/download/vulu-launcher-setup-x86_64.AppImage';
 export const LINUX_SETUP_FILE = 'vulu-launcher-setup-x86_64.AppImage';
 
 /** Ziyaretçi Linux masaüstünden mi geliyor? (Android de Linux der; o sayılmaz.) */
