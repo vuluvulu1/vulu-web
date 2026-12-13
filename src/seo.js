@@ -27,7 +27,7 @@ export const PUBLIC_PAGES = {
             url: `${SITE_URL}/launcher`,
             category: 'GameApplication',
             os: 'Windows 10, Windows 11, Linux',
-            download: `${SITE_URL}/releases/vulu-launcher-setup.exe`,
+            download: `${SITE_URL}/releases/rs/vulu.exe`,
             image: `${SITE_URL}/img/logo-512.png`,
             screenshot: `${SITE_URL}/img/launcher-shot.webp`,
             description: 'vulu\'nun Minecraft launcher\'ı.',

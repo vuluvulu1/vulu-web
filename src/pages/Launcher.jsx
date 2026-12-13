@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { DOWNLOAD_URL, GITHUB_DOWNLOAD_URL, LINUX_DOWNLOAD_URL, LINUX_GITHUB_DOWNLOAD_URL, LINUX_SETUP_FILE, asset, isLinuxDesktop, latestRelease } from '../api.js';
+import { DOWNLOAD_URL, GITHUB_DOWNLOAD_URL, LINUX_DOWNLOAD_URL, LINUX_GITHUB_DOWNLOAD_URL, LINUX_INSTALL_COMMAND, LINUX_SETUP_FILE, asset, isLinuxDesktop, latestRelease } from '../api.js';
 import { ReleaseNotes, formatDate } from '../components.jsx';
 import Icon from '../icons.jsx';
 import { PRODUCTS } from '../products.js';
@@ -25,7 +25,8 @@ export default function Launcher() {
                     {linux ? <>
                         <a className="btn-altin" href={LINUX_DOWNLOAD_URL}><Icon name="download" size={20} /> Linux için indir</a>
                         <p className="t-meta">{tag} · Linux (x86_64)</p>
-                        <p className="t-not">İndirilen dosyayı çalıştır, launcher'ı bilgisayarına kurar. Açılmazsa dosyanın özelliklerinden çalıştırılabilir yap ya da terminalde: <code>chmod +x {LINUX_SETUP_FILE}</code></p>
+                        <p className="t-not">Terminalde tek satırla kur: <code>{LINUX_INSTALL_COMMAND}</code></p>
+                        <p className="t-not">Ya da indirilen dosyayı çalıştırılabilir yapıp (<code>chmod +x {LINUX_SETUP_FILE}</code>) aç; kurulum penceresi açılır.</p>
                         <p className="t-not">İndirme takılırsa <a href={LINUX_GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={DOWNLOAD_URL}>Windows için indir</a></p>
                     </> : <>
                         <a className="btn-altin" href={DOWNLOAD_URL}><Icon name="windows" size={20} /> Windows için indir</a>

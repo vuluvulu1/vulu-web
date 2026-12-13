@@ -10,12 +10,14 @@ export const asset = path => import.meta.env.BASE_URL + path;
 // İndirme düğmeleri API'nin sayacından geçer: sayaç artar, sonra /releases/ altındaki dosyaya yönlendirilir.
 // (Launcher kendi güncellemelerini doğrudan /releases/'ten alır; onlar sayılmaz.)
 export const DOWNLOAD_URL = `${API_URL}/download/windows`;
-// Yedek: her sürüm GitHub'a da yüklenir; vulu sunucusundan indirme takılırsa oradan indirilir
-export const GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher-legacy/releases/latest/download/vulu-launcher-setup.exe';
-// Linux: tek dosyalık kurulum programı (AppImage). Çalıştırınca launcher'ı ~/.local/share altına kurar.
+// Yedek: her sürüm GitHub'a da yüklenir; vulu sunucusundan indirme takılırsa oradan indirilir (dosya adları sürümlü,
+// bu yüzden son sürümün sayfası)
+export const GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher/releases/latest';
+// Linux: kendini kuran tek dosya; çalıştırınca launcher'ı ~/.local/share/vulu altına kurar. Tek satırlık kurulum da var.
 export const LINUX_DOWNLOAD_URL = `${API_URL}/download/linux`;
-export const LINUX_GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher-legacy/releases/latest/download/vulu-launcher-setup-x86_64.AppImage';
-export const LINUX_SETUP_FILE = 'vulu-launcher-setup-x86_64.AppImage';
+export const LINUX_GITHUB_DOWNLOAD_URL = GITHUB_DOWNLOAD_URL;
+export const LINUX_SETUP_FILE = 'vulu-x86_64';
+export const LINUX_INSTALL_COMMAND = 'curl -fsSL https://vuluvulu.com.tr/releases/rs/install.sh | sh';
 
 /** Ziyaretçi Linux masaüstünden mi geliyor? (Android de Linux der; o sayılmaz.) */
 export function isLinuxDesktop() {
@@ -199,10 +201,10 @@ export function githubRelease(repo, assetPattern) {
     });
 }
 
-/** Sunucudaki son sürümün etiketi (ör. "v0.13.0"); alınamazsa null. */
+/** Sunucudaki son sürümün etiketi (ör. "v0.31.0"; yeni launcher'ın Windows beslemesi); alınamazsa null. */
 export async function latestRelease() {
     try {
-        const res = await fetch(asset('releases/release.json'));
+        const res = await fetch(asset('releases/rs/vulu-windows.json'));
         if (!res.ok) return null;
         const data = await res.json();
         return { tag: `v${data.version}`, publishedAt: data.publishedAt, notes: data.notes || '' };
