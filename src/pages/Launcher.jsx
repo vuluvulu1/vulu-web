@@ -34,7 +34,7 @@ export default function Launcher() {
                         <p className="t-not">SmartScreen uyarırsa Ek bilgi → Yine de çalıştır · İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={LINUX_DOWNLOAD_URL}>Linux için indir</a></p>
                     </>}
                 </>}
-                sag={<TemaGorsel src={asset('img/launcher-shot.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1280" height="800" yazi={release ? `Oyna ekranı, ${release.tag}` : 'Oyna ekranı'} />}
+                sag={<TemaGorsel src={asset('img/launcher-0.32.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1280" height="800" yazi={release ? `Oyna ekranı, ${release.tag}` : 'Oyna ekranı'} />}
             />
             <div className="t-govde">
                 {release?.notes && (

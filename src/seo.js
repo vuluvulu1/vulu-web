@@ -29,7 +29,7 @@ export const PUBLIC_PAGES = {
             os: 'Windows 10, Windows 11, Linux',
             download: `${SITE_URL}/releases/rs/vulu.exe`,
             image: `${SITE_URL}/img/logo-512.png`,
-            screenshot: `${SITE_URL}/img/launcher-shot.webp`,
+            screenshot: `${SITE_URL}/img/launcher-0.32.webp`,
             description: 'vulu\'nun Minecraft launcher\'ı.',
         }),
     },
