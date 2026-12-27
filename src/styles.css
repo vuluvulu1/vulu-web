@@ -741,7 +741,7 @@ body { background: var(--sayfa-zemin); }
 }
 
 /* Liderlik */
-.lb-ic { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 32px) clamp(48px, 7vw, 88px); }
+.lb-ic { position: relative; max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 32px) clamp(48px, 7vw, 88px); }
 .lb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(24px, 3vw, 36px); }
 .lb-donem { display: flex; box-shadow: inset 0 0 0 2px var(--t-cizgi); }
 .lb-donem button { min-height: 44px; padding: 0 18px; border: 0; background: transparent; color: var(--t-kagit); font: inherit; font-size: 15px; cursor: pointer; }
