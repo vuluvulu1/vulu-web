@@ -4,7 +4,6 @@ import { useAuth } from '../../auth.jsx';
 import { Avatar } from '../../components.jsx';
 import Icon from '../../icons.jsx';
 import { useMessagePolling, useMessages } from '../../mesaj.js';
-import Radyo from '../../radyo.jsx';
 import { useFriends } from '../../social.js';
 import { TemaArkaPlan } from '../../tema.jsx';
 import Wordmark from '../../Wordmark.jsx';
@@ -22,7 +21,7 @@ const BOLMELER = [
     { to: '/hesap/sunucu', ad: 'Sunucu', icon: 'server' },
     { to: '/hesap/arkadaslar', ad: 'Arkadaşlar', icon: 'users' },
     { to: '/hesap/paketler', ad: 'Paketler', icon: 'box' },
-    { to: '/liderlik', ad: 'Liderlik', icon: 'trophy' },
+    { to: '/hesap/liderlik', ad: 'Liderlik', icon: 'trophy' },
 ];
 
 // Pencerenin başlığı ve kısa açıklaması; burada olmayan sayfa (profil, paket ayrıntısı) kendi başlığını çizer
@@ -34,7 +33,7 @@ const BASLIKLAR = [
     [/^\/hesap\/paketler$/, 'Paketler', 'Kurmak için launcher\'da Paket ekle\'yi aç, vulu Packs\'ten seç.'],
     [/^\/hesap\/geri-bildirim$/, 'Geri bildirim'],
     [/^\/hesap\/admin$/, 'Admin'],
-    [/^\/liderlik$/, 'Liderlik'],
+    [/^\/hesap\/liderlik$/, 'Liderlik'],
 ];
 
 export default function Uye({ children, sayfa }) {
@@ -51,7 +50,7 @@ export default function Uye({ children, sayfa }) {
             <WorldMap acik={evde} onHazir={setHaritaVar} />
             <header className="uye-ust">
                 <Link to="/hesap" className="brand" aria-label="Haritaya dön"><Wordmark /></Link>
-                <div className="uye-sag"><Radyo /><HesapMenusu /></div>
+                <div className="uye-sag"><HesapMenusu /></div>
             </header>
             <main id="main">
                 {evde ? children : <Pencere key={sayfa} pathname={pathname}>{children}</Pencere>}

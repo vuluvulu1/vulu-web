@@ -21,13 +21,13 @@ export function Simge({ name, size = 22 }) {
     return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">{hit[1]}</svg>;
 }
 
-/** Üyeye pencerenin içinde, ziyaretçiye temanın önünde. */
+/** Hotbar'dan açılınca pencerenin içinde (uye), /liderlik adresinde temanın önünde durur. */
 function Cerceve({ uye, children }) {
     if (uye) return <div className="lb">{children}</div>;
     return <section className="tema-kahraman lb"><TemaArkaPlan karartma={false} /><div className="tema-ust" aria-hidden="true" />{children}</section>;
 }
 
-export default function Leaderboard() {
+export default function Leaderboard({ uye = false }) {
     const [period, setPeriod] = useState('week');
     const { status } = useAuth();
     const { data, error, loading } = useLoad(() => api.leaderboard(period), [period]);
@@ -35,11 +35,11 @@ export default function Leaderboard() {
     const Name = ({ r }) => (status === 'in' ? <Link to={`/u/${r.username}`}>{r.username}</Link> : <span>{r.username}</span>);
 
     return (
-        <Cerceve uye={status === 'in'}>
+        <Cerceve uye={uye}>
             <div className="lb-ic">
                 <header className="lb-head">
                     <div>
-                        {status !== 'in' && <h1 className="t-baslik">Liderlik</h1>}
+                        {!uye && <h1 className="t-baslik">Liderlik</h1>}
                         {data && (
                             <p className="t-meta">
                                 {period === 'week' && `${date(data.weekEnd, { day: 'numeric', month: 'long', weekday: 'long', hour: '2-digit', minute: '2-digit' })} sıfırlanır · birinciler Haftanın Şampiyonu pelerinini alır`}

@@ -94,6 +94,7 @@ const PRIVATE_TITLES = [
     [/^\/hesap\/mesajlar/, 'Mesajlar – vulu'],
     [/^\/hesap\/sunucu$/, 'Sunucu – vulu'],
     [/^\/hesap\/akis$/, 'Akış – vulu'],
+    [/^\/hesap\/liderlik$/, 'Liderlik – vulu'],
     [/^\/hesap\/arkadaslar$/, 'Arkadaşlar – vulu'],
     [/^\/hesap\/geri-bildirim$/, 'Geri bildirim – vulu'],
     [/^\/hesap\/?$/, 'Harita – vulu'],

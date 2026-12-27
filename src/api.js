@@ -138,10 +138,6 @@ export const api = {
     mapPlayers: () => request('/map/players', { auth: true }),
     mapTilePath: (dim, zoom, x, z) => `/map/tile/${dim}/${zoom}/${x}/${z}`,
 
-    // vulu Radyo
-    songs: () => request('/radio/songs', { auth: true }).then(d => d.songs),
-    songPath: id => `/radio/songs/${id}/file`,
-
     // Direkt mesajlar: içerik burada hep şifrelidir (dm.js çözer)
     myMessageKey: () => request('/messages/keys/me', { auth: true }),
     putMessageKey: body => request('/messages/keys/me', { method: 'PUT', body, auth: true }),

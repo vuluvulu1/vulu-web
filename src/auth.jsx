@@ -2,7 +2,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { api, getToken, setToken } from './api.js';
 import { resetFriends } from './social.js';
 import { resetMessages, unlockAfterLogin } from './mesaj.js';
-import { stopRadio } from './radyo.jsx';
 
 const AuthContext = createContext(null);
 
@@ -40,7 +39,6 @@ export function AuthProvider({ children }) {
         setToken(null);
         resetFriends();
         resetMessages();
-        stopRadio();
         setUser(null);
         setStatus('out');
     }, []);

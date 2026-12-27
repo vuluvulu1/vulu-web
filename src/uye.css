@@ -249,27 +249,6 @@ html[data-tema="fanzin"] .pencere-ust .t-baslik, html[data-tema="defter"] .pence
 .harita-git:hover { color: var(--accent-hi); }
 .harita-alt { position: absolute; right: 32px; bottom: 24px; margin: 0; font-size: 13px; color: var(--muted); pointer-events: none; }
 
-/* ── Radyo ── */
-.radyo summary { min-width: 44px; justify-content: center; }
-.radyo-ad { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
-.menu.radyo[open] summary svg { transform: none; }
-.radyo summary.caliyor svg { color: var(--accent); }
-.radyo-panel { width: min(320px, calc(100vw - 32px)); padding: 12px; }
-.radyo-simdi { display: flex; align-items: center; gap: 12px; }
-.radyo-simdi .grow { display: flex; flex-direction: column; line-height: 1.3; }
-.radyo-simdi :is(b, small), .radyo-liste :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.radyo-simdi small, .radyo-liste small { color: var(--dim); font-size: 13px; }
-.menu-panel .radyo-cal { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; flex: none; border-radius: 50%; background: var(--t-kagit); color: var(--t-murekkep); }
-.menu-panel .radyo-cal svg, .menu[open] .radyo-cal svg { color: inherit; transform: none; }
-.menu-panel .radyo-cal:hover { background: var(--accent); color: var(--accent-ink); }
-.menu-panel .radyo-cal:disabled { opacity: .5; }
-.radyo-ses { flex-direction: row; align-items: center; gap: 10px; margin: 10px 2px 6px; }
-.radyo-ses input { flex: 1; min-height: 28px; padding: 0; background: none; box-shadow: none; accent-color: var(--accent); }
-.radyo-ses input:focus-visible { outline: 2px solid var(--accent-hi); }
-.radyo-liste { list-style: none; margin: 6px -6px -6px; padding: 6px 0 0; border-top: 1px solid var(--line); max-height: 264px; overflow-y: auto; }
-.radyo-liste button { width: 100%; display: grid; align-content: center; gap: 0; line-height: 1.3; min-height: 46px; }
-.radyo-liste b { font-weight: 500; }
-.radyo-liste .on b { color: var(--accent-hi); }
 
 /* ── Dar ekranlar ── */
 @media (max-width: 1080px) {
@@ -283,7 +262,7 @@ html[data-tema="fanzin"] .pencere-ust .t-baslik, html[data-tema="defter"] .pence
     .uye { --ust: 58px; --alt: calc(66px + env(safe-area-inset-bottom)); }
     .uye-ust { padding: 0 12px; }
     .uye-ust .brand .wordmark { width: 70px; margin-top: -6px; }
-    .menu-name, .radyo-ad { display: none; }
+    .menu-name { display: none; }
     .hotbar { left: 0; right: 0; bottom: 0; translate: none; border-radius: 0; box-shadow: 0 -2px 0 var(--line-strong); padding-bottom: env(safe-area-inset-bottom); }
     .hotbar a { flex: 1; min-width: 0; width: auto; height: 66px; gap: 5px; padding: 0; font-size: 10px; border-radius: 0; }
     .hotbar a.active { box-shadow: inset 0 0 0 3px var(--t-kagit); }

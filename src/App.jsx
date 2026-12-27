@@ -56,6 +56,7 @@ export default function App() {
                 <Route path="ekran-goruntuleri" element={<Navigate to="/hesap/akis" replace />} />
                 <Route path="paketler" element={<Packs />} />
                 <Route path="paketler/:id" element={<PackDetail />} />
+                <Route path="liderlik" element={<Leaderboard uye />} />
                 <Route path="geri-bildirim" element={<Feedback />} />
                 <Route path="profil" element={<OwnProfile />} />
                 <Route path="admin" element={<Admin />} />
@@ -67,7 +68,7 @@ export default function App() {
     );
 
     // Üye sayfaları haritalı iskelette açılır; oturum sorulurken o sayfalarda yalnızca tema görünür
-    const uyeSayfasi = /^\/(hesap|u|liderlik)(\/|$)/.test(pathname);
+    const uyeSayfasi = /^\/(hesap|u)(\/|$)/.test(pathname);
     if (uyeSayfasi && status === 'loading') return <TemaKutu><span className="sr-only">Yükleniyor</span></TemaKutu>;
     if (uyeSayfasi && status === 'in') return <><a className="skip" href="#main">İçeriğe geç</a><Uye sayfa={pageKey(pathname)}>{sayfalar}</Uye></>;
     return (
