@@ -28,10 +28,12 @@ html[data-tema="vitrin"] {
     .tema-arka .kagit { opacity: .08; }
 
     /* camda altın varak: koyu kontur, kayık gölge */
-    .afis-dev path, .t-logo .wordmark path { stroke: #1a0f05; stroke-width: 16px; paint-order: stroke; stroke-linejoin: round; }
-    .afis-dev, .t-logo .wordmark { filter: drop-shadow(7px 7px 0 rgba(0, 0, 0, .55)); }
-    .afis-baslik .wm-launcher { --wm: var(--t-kagit); filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .6)); }
-    .afis-baslik .wm-launcher path { stroke: #8a5a1c; stroke-width: 10px; paint-order: stroke; stroke-linejoin: round; }
+    .afis-logo .wm-dev path { stroke: #1a0f05; stroke-width: 16px; paint-order: stroke; stroke-linejoin: round; }
+    .t-logo .wordmark path { stroke: #1a0f05; stroke-width: 16px; paint-order: stroke; stroke-linejoin: round; }
+    .afis-logo .wm-dev { filter: drop-shadow(7px 7px 0 rgba(0, 0, 0, .55)); }
+    .t-logo .wordmark { filter: drop-shadow(7px 7px 0 rgba(0, 0, 0, .55)); }
+    .afis-logo .wm-launcher { --wm: var(--t-kagit); filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .6)); }
+    .afis-logo .wm-launcher path { stroke: #8a5a1c; stroke-width: 10px; paint-order: stroke; stroke-linejoin: round; }
     .t-baslik { color: var(--t-etiket); text-shadow: 1px 1px 0 #1a0f05, -1px -1px 0 #1a0f05, 1px -1px 0 #1a0f05, -1px 1px 0 #1a0f05, 6px 6px 0 rgba(0, 0, 0, .55); }
 
     /* içeride asılı çerçeveli afiş: ince koyu çerçeve, camın arkasında biraz soluk */
@@ -47,56 +49,22 @@ html[data-tema="vitrin"] {
     .btn-afis:active, .btn-altin:active { translate: 2px 2px; box-shadow: inset 0 0 0 2px var(--t-vurgu), 1px 1px 0 rgba(0, 0, 0, .5); }
 
     /* şerit: pencerenin alt kasasına altınla yazılmış */
-    .serit { background: linear-gradient(#2a1b0f, #1a110a); color: var(--t-etiket); font: italic 600 17px var(--font-display); box-shadow: inset 0 1px 0 rgba(255, 220, 160, .15), inset 0 -1px 0 #000; }
-    .serit-satir li { height: 44px; }
-    .serit b { color: var(--t-kagit); font-weight: 700; }
-    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "❦"; color: var(--t-vurgu); font-size: 14px; font-style: normal; }
-    .serit .fire { width: 7px; height: 7px; }
 
-    .t-blok > h2, .t-liste > h2 { color: var(--t-etiket); text-shadow: 3px 3px 0 rgba(0, 0, 0, .5); }
+    .t-blok > h2 { color: var(--t-etiket); text-shadow: 3px 3px 0 rgba(0, 0, 0, .5); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-vitrin-yansi 3s cubic-bezier(.4, 0, .2, 1) .2s backwards; }
-        .afis-dev { animation: t-belir 1.2s ease .2s backwards; }
+        .afis-logo .wm-dev { animation: t-belir 1.2s ease .2s backwards; }
     }
 }
 @keyframes t-vitrin-yansi { from { translate: -30% 0; opacity: 0; } }
 
-@media (max-width: 760px) {
-    html[data-tema="vitrin"] .afis-dev path { stroke-width: 22px; }
-}
-
-html[data-tema="vitrin"] .topbar.saydam:not(:has(.topnav-member)) {
-    .brand .wordmark path { stroke: #1a0f05; stroke-width: 26px; paint-order: stroke; }
-    .topnav a { color: var(--t-etiket); font-family: var(--font-display); font-size: 18px; font-style: italic; font-weight: 600; }
-    .topnav a.active::after { left: 12px; right: 12px; height: 1px; bottom: 14px; rotate: none; background: var(--t-vurgu); z-index: 0; box-shadow: 0 3px 0 -0px rgba(232, 166, 64, .4); }
-    .btn-katil { background: transparent; color: var(--t-etiket); box-shadow: inset 0 0 0 1.5px var(--t-vurgu), inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(232, 166, 64, .5); }
-    .btn-katil:hover { translate: none; background: var(--t-vurgu); color: var(--t-murekkep); box-shadow: none; }
-}
-html[data-tema="vitrin"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 1px 0 rgba(232, 166, 64, .35); }
-
 /* Yerleşim: simetrik bir vitrin. Ortada camdaki yazı; altta ortada sergilenen ekran, iki yanında küçük tabelalar */
 html[data-tema="vitrin"] {
-    .afis-ic { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; padding-inline: clamp(40px, 6vw, 100px); }
-    .afis-dev { grid-area: 1 / 1 / 2 / 4; justify-self: center; width: min(760px, 54vw, 78svh); margin: clamp(6px, 1vw, 16px) 0 0; }
-    .afis-baslik { grid-area: 2 / 1 / 3 / 4; justify-content: center; margin: calc(-1 * clamp(24px, 4vw, 64px)) 0 0 clamp(80px, 16vw, 260px); }
-    .afis-yazi { display: contents; }
-    .afis-giris { grid-area: 3 / 1; align-self: center; margin: 0; text-align: right; font: italic 600 clamp(19px, 1.7vw, 24px)/1.3 var(--font-display); color: var(--t-kagit); }
-    .afis-foto { grid-area: 3 / 2; margin: clamp(28px, 3.4vw, 52px) 0 0; }
-    .afis-eylem { grid-area: 3 / 3; align-self: center; flex-direction: column; align-items: flex-start; }
     .tema-kahraman-ic { flex-direction: column-reverse; text-align: center; }
     .tema-kahraman-sol { flex: none; max-width: 640px; }
     .tema-kahraman-sol .t-logo .wordmark { width: min(460px, 100%); }
     .tema-kahraman-sol .t-giris { margin-inline: auto; }
     .t-dugmeler { justify-content: center; }
     .tema-kahraman-sag { flex: none; width: min(720px, 100%); }
-}
-@media (max-width: 760px) {
-    html[data-tema="vitrin"] .afis-ic { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-inline: 24px; }
-    html[data-tema="vitrin"] .afis-ic > *, html[data-tema="vitrin"] .afis-giris, html[data-tema="vitrin"] .afis-eylem { grid-area: auto; }
-    html[data-tema="vitrin"] .afis-dev { width: 86vw; }
-    html[data-tema="vitrin"] .afis-baslik { margin: -8vw 0 0; }
-    html[data-tema="vitrin"] .afis-giris { order: 2; margin: 20px 0 16px; text-align: center; }
-    html[data-tema="vitrin"] .afis-eylem { order: 3; align-items: center; }
-    html[data-tema="vitrin"] .afis-foto { order: 4; margin-top: 30px; }
 }

@@ -36,7 +36,7 @@ export default function Friends() {
         const p = presenceOf(name);
         const last = users[name]?.lastSeenAt;
         return (
-            <li key={name} className={'person' + (p ? '' : ' off')}>
+            <li key={name} className={'person' + (p || note ? '' : ' off')}>
                 <Avatar username={name} version={users[name]?.avatarVersion} size={44} state={p?.state} />
                 <div className="grow">
                     <Link to={`/u/${name}`}><b>{name}</b></Link>
@@ -76,9 +76,11 @@ export default function Friends() {
                     <section className="panel" key={g.key}>
                         <h2 className="label">{g.title} <span>{g.names.length}</span></h2>
                         <ul className="person-list">
-                            {g.names.map(name => person(name,
+                            {g.names.map(name => person(name, <>
+                                <Link className="btn btn-sm" to={`/hesap/mesajlar/${name}`}><Icon name="chat" size={15} /> Mesaj</Link>
                                 <button className="btn btn-quiet btn-sm" disabled={busy === name}
-                                    onClick={() => { if (confirm(`${name} arkadaşlıktan çıkarılsın mı?`)) act('remove', name); }}>Çıkar</button>))}
+                                    onClick={() => { if (confirm(`${name} arkadaşlıktan çıkarılsın mı?`)) act('remove', name); }}>Çıkar</button>
+                            </>))}
                         </ul>
                     </section>
                 ))}

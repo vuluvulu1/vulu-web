@@ -1,0 +1,68 @@
+/*
+ * Herkese açık sayfaların iskeleti: üstten sarkan sancak menüsü, tek ekranlık ana sayfa, en alttaki satır.
+ * Renkler temadan (--t-*); sancağın kesimi de temaya göre değişir (--kesim).
+ */
+:root { --kesim: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 15px), 0 100%); }                       /* kırlangıç */
+html:is([data-tema="cini"], [data-tema="emaye"], [data-tema="pul"], [data-tema="gazete"], [data-tema="vitrin"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px)); }   /* sivri */
+html:is([data-tema="kar"], [data-tema="katman"], [data-tema="uzay"], [data-tema="plak"], [data-tema="neon"]) { --kesim: inset(0 round 0 0 18px 18px); }   /* yuvarlak */
+html:is([data-tema="plan"], [data-tema="terminal"], [data-tema="defter"], [data-tema="tebesir"], [data-tema="bilet"]) { --kesim: inset(0); }   /* düz */
+html[data-tema="piksel"] { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 12px) calc(100% - 16px), calc(100% - 12px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px)); }
+
+.genel { flex: 1; display: flex; flex-direction: column; position: relative; }
+.genel .tema-ust { height: 116px; }
+
+/* ── Sancaklar ── */
+.sancaklar { position: absolute; z-index: 20; top: 0; left: 50%; translate: -50% 0; display: flex; align-items: flex-start; gap: 10px; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .3)); }
+.sancaklar a {
+    display: flex; flex-direction: column; align-items: center; gap: 7px; width: 104px; height: 92px; padding: 16px 6px 0;
+    background: linear-gradient(var(--t-kart) calc(100% - 24px), var(--t-vurgu) 0); clip-path: var(--kesim);
+    color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.15; text-align: center;
+    transition: height .28s cubic-bezier(.3, 1.5, .5, 1), background-color .2s;
+}
+.sancaklar a:hover { height: 104px; text-decoration: none; }
+.sancaklar a.active { height: 120px; padding-top: 26px; background: linear-gradient(var(--t-kagit) calc(100% - 24px), var(--t-vurgu) 0); color: var(--t-murekkep); }
+.sancaklar a:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.sancaklar .wordmark { width: 62px; margin-top: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+    .sancaklar a { animation: sancak-in .55s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+    .sancaklar a:nth-child(2) { animation-delay: .05s; } .sancaklar a:nth-child(3) { animation-delay: .1s; } .sancaklar a:nth-child(4) { animation-delay: .15s; }
+    .sancaklar a:nth-child(5) { animation-delay: .2s; } .sancaklar a:nth-child(6) { animation-delay: .25s; }
+}
+@keyframes sancak-in { from { transform: translateY(-100%); } }
+
+html:is([data-tema="terminal"], [data-tema="plan"]) .sancaklar a { font-size: 12px; letter-spacing: -.04em; }
+
+/* ── Ana sayfa: tek ekran ── */
+.afis { display: flex; flex-direction: column; min-height: 100svh; background: var(--sayfa-zemin); }
+.afis-orta { flex: 1; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 112px 20px 8px; text-align: center; }
+.afis-logo { --boy: min(660px, 84vw, 66svh); position: relative; width: var(--boy); margin: 0 0 clamp(18px, 3svh, 34px); line-height: 0; }
+.afis-logo .wm-dev { width: 100%; }
+.afis-logo .wm-launcher { width: 58%; margin: calc(var(--boy) * -.27) 0 calc(var(--boy) * -.03) auto; position: relative; }
+.afis-giris { margin: 0 0 22px; font-size: 19px; color: var(--t-kagit); }
+.afis-eylem { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 20px; }
+.afis-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; min-height: 22px; margin: 24px 0 0; font: 500 13px/1.6 var(--font-mono); color: var(--t-kagit); }
+.afis-meta .fire { margin-right: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+    .afis-logo .wm-launcher, .afis-giris, .afis-eylem, .afis-meta { animation: t-giris .7s cubic-bezier(.2, .7, .2, 1) .5s backwards; }
+}
+
+/* ── En alttaki satır ── */
+.alt-satir { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 26px; padding: 14px 20px 18px; font-size: 13px; color: var(--t-soluk); }
+.genel > .alt-satir { margin-top: 64px; }
+.genel:has(.tema-kutu) > .alt-satir { margin-top: 0; }
+.alt-satir a, .alt-satir button { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.alt-satir :is(a, button):hover, .alt-satir b { color: var(--text); font-weight: 600; }
+.tema-kutu { display: flex; flex-direction: column; min-height: calc(100svh - 60px); }
+
+@media (max-width: 760px) {
+    .sancaklar { left: 0; right: 0; translate: none; gap: 4px; padding: 0 6px; }
+    .sancaklar a { flex: 1; min-width: 0; width: auto; height: 88px; padding: 10px 1px 0; gap: 5px; font-size: 11.5px; }
+    html:is([data-tema="terminal"], [data-tema="plan"]) .sancaklar a { font-size: 10px; }
+    .sancaklar a:hover { height: 88px; }
+    .sancaklar a.active { height: 100px; padding-top: 16px; }
+    .sancaklar .wordmark { width: 44px; }
+    .genel .tema-ust { height: 92px; }
+    .afis-orta { padding-top: 100px; }
+    .afis-giris { font-size: 17px; max-width: 17em; }
+    .alt-satir { gap: 0 20px; }
+}

@@ -4,7 +4,7 @@ import { ReleaseNotes, formatDate } from '../components.jsx';
 import Icon from '../icons.jsx';
 import { PRODUCTS } from '../products.js';
 import { TemaGorsel, TemaKahraman } from '../tema.jsx';
-import { AracKarti } from './Hub.jsx';
+import AracKarti from '../AracKarti.jsx';
 
 const formatMb = bytes => `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
 

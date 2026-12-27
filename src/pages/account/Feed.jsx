@@ -1,50 +1,30 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../api.js';
-import { useAuth } from '../../auth.jsx';
-import { AuthImage, Avatar, Empty, formatDate, timeAgo, useLoad, useUsers } from '../../components.jsx';
+import { AuthImage, Avatar, Empty, timeAgo, useLoad, useUsers } from '../../components.jsx';
 import Icon from '../../icons.jsx';
-import { describePresence, friendAction, useFriends, usePresence } from '../../social.js';
+import { friendAction, useFriends } from '../../social.js';
 import { ChangeCounts } from './Packs.jsx';
 import ShareShot from './ShareShot.jsx';
 import { ShotDialog, useLike, useShotPages, useShotViewer } from './ShotDialog.jsx';
 
-/** Akış: üstte sana gelenler, ortada paylaşılan ekran görüntüleri; yanda kim oynuyor, sunucular ve paket güncellemeleri. */
+/** Akış: paylaşılan kareler bir duvarda; yanda sana gelenler ve paket güncellemeleri. */
 export default function Feed() {
-    const { user } = useAuth();
     const users = useUsers();
     const list = useShotPages();
     const [viewer, open] = useShotViewer(list);
 
     return (
-        <div className="feed">
-            <div className="feed-main">
-                <header className="feed-head">
-                    <h1>Merhaba, <span className="glow-text">{user.username}</span></h1>
-                </header>
-                <Announcement />
-                <Inbox users={users} onOpenShot={shot => open(shot, { comment: true })} />
+        <div className="akis">
+            <div className="akis-ana">
                 <ShareShot onShared={list.add} />
                 <ShotFeed list={list} users={users} open={open} />
             </div>
-            <aside className="feed-rail">
-                <Online users={users} />
-                <Servers users={users} />
+            <aside className="akis-yan">
+                <Inbox users={users} onOpenShot={shot => open(shot, { comment: true })} />
                 <PackUpdates />
             </aside>
             {viewer && <ShotDialog {...viewer} users={users} />}
-        </div>
-    );
-}
-
-function Announcement() {
-    const { data: a } = useLoad(() => api.announcement());
-    if (!a) return null;
-    return (
-        <div className="announcement" role="note">
-            <b>Duyuru</b>
-            <p>{a.text}</p>
-            <small>{a.author} · {formatDate(a.createdAt)}</small>
         </div>
     );
 }
@@ -111,18 +91,18 @@ function ShotFeed({ list, users, open }) {
     if (!loading && !error && !shots.length) {
         return (
             <Empty icon="image" title="Henüz paylaşım yok">
-                İlk ekran görüntüsünü yukarıdan paylaşabilir ya da oyundayken launcher'ın Sosyal sekmesini kullanabilirsin.
+                İlk ekran görüntüsünü yukarıdan sen paylaş.
             </Empty>
         );
     }
 
     return (
         <>
-            <div className="posts">
-                {shots.map(shot => (
-                    <ShotPost key={shot.id} shot={shot} users={users} onOpen={opts => open(shot, opts)} onChange={c => update(shot.id, c)} />
+            <div className="duvar">
+                {shots.map((shot, i) => (
+                    <Kare key={shot.id} shot={shot} buyuk={i === 0} users={users} onOpen={opts => open(shot, opts)} onChange={c => update(shot.id, c)} />
                 ))}
-                {loading && !shots.length && [0, 1].map(i => <div key={i} className="skeleton post-skeleton" />)}
+                {loading && !shots.length && [0, 1].map(i => <div key={i} className="skeleton kare" />)}
             </div>
             {error && <p className="status error">{error}</p>}
             {loading && shots.length > 0 && <p className="muted small">Yükleniyor…</p>}
@@ -131,113 +111,29 @@ function ShotFeed({ list, users, open }) {
     );
 }
 
-function ShotPost({ shot, users, onOpen, onChange }) {
+/** Duvardaki bir kare: resmin kendisi, üstünde paylaşan, açıklama, beğeni ve yorum. En yenisi büyük durur. */
+function Kare({ shot, buyuk, users, onOpen, onChange }) {
     const [toggleLike, error] = useLike(shot, onChange);
+    const bilgi = [timeAgo(shot.createdAt), shot.packName, shot.mcVersion].filter(Boolean).join(' · ');
     return (
-        <article className="post">
-            <header className="post-head">
-                <Avatar username={shot.author} version={users[shot.author]?.avatarVersion} size={36} />
-                <div className="grow">
-                    <Link to={`/u/${shot.author}`}><b>{shot.author}</b></Link>
-                    <small>
-                        {timeAgo(shot.createdAt)}
-                        {shot.packName && ` · ${shot.packName}`}
-                        {shot.mcVersion && ` · ${shot.mcVersion}`}
-                    </small>
-                </div>
-            </header>
-            <button className="post-image" onClick={() => onOpen()} aria-label="Büyük hâlini aç">
-                <AuthImage path={api.shotImagePath(shot.id, 'thumb')} width={shot.width} height={shot.height} alt={shot.caption} />
+        <article className={'kare' + (buyuk ? ' buyuk' : '')}>
+            <button type="button" className="kare-resim" onClick={() => onOpen()} aria-label={`${shot.author} paylaştı${shot.caption ? `: ${shot.caption}` : ''}. Büyüt`}>
+                <AuthImage path={api.shotImagePath(shot.id, buyuk ? 'image' : 'thumb')} width={shot.width} height={shot.height} alt="" />
             </button>
-            {shot.caption && <p className="post-caption">{shot.caption}</p>}
-            <footer className="post-actions">
-                <button className={'like-btn' + (shot.liked ? ' on' : '')} onClick={toggleLike} aria-pressed={!!shot.liked}
-                    aria-label={shot.liked ? 'Beğenmekten vazgeç' : 'Beğen'}>
-                    <Icon name="heart" size={18} /> <span>{shot.likes}</span>
+            <div className="kare-alt">
+                <Avatar username={shot.author} version={users[shot.author]?.avatarVersion} size={32} />
+                <div className="grow">
+                    <Link to={`/u/${shot.author}`} title={bilgi}><b>{shot.author}</b></Link>
+                    <small>{error || shot.caption || bilgi}</small>
+                </div>
+                <button type="button" className={'like-btn' + (shot.liked ? ' on' : '')} onClick={toggleLike} aria-pressed={!!shot.liked} aria-label={`Beğen, ${shot.likes} beğeni`}>
+                    <Icon name="heart" size={18} /> {shot.likes}
                 </button>
-                <button className="like-btn" onClick={() => onOpen({ comment: true })}>
-                    <Icon name="comment" size={18} /> {shot.commentCount ? `${shot.commentCount} yorum` : 'Yorum yaz'}
+                <button type="button" className="like-btn" onClick={() => onOpen({ comment: true })} aria-label={`Yorumlar, ${shot.commentCount || 0}`}>
+                    <Icon name="comment" size={18} /> {shot.commentCount || 0}
                 </button>
-                {error && <small className="status error">{error}</small>}
-            </footer>
+            </div>
         </article>
-    );
-}
-
-const STATE_ORDER = { playing: 0, launcher: 1, online: 2 };
-
-/** Şu an launcher'ı açık olanlar; önce arkadaşlar ve oyunda olanlar. */
-function Online({ users }) {
-    const { user } = useAuth();
-    const online = usePresence();
-    const others = (online || []).filter(p => p.username !== user.username)
-        .sort((a, b) => (a.friend === b.friend ? 0 : a.friend ? -1 : 1) || STATE_ORDER[a.state] - STATE_ORDER[b.state]);
-    const playing = others.filter(p => p.state === 'playing').length;
-
-    return (
-        <section className="rail-card">
-            <h2 className="label">Şu an çevrimiçi{others.length > 0 && <span> {others.length}</span>}</h2>
-            {online === undefined && <p className="muted small">Yükleniyor…</p>}
-            {online === null && <p className="muted small">Çevrimiçi durumu şu an alınamadı.</p>}
-            {online && !others.length && <p className="muted small">Şu an launcher'ı açık kimse yok.</p>}
-            {playing > 0 && <p className="rail-sum"><span className="fire" />{playing} kişi oyunda</p>}
-            <ul className="people">
-                {others.slice(0, 8).map(p => (
-                    <li key={p.username}>
-                        <Avatar username={p.username} version={users[p.username]?.avatarVersion} size={34} state={p.state} />
-                        <div className="grow">
-                            <span className="row-tight">
-                                <Link to={`/u/${p.username}`}><b>{p.username}</b></Link>
-                                {p.friend && <span className="tag">arkadaş</span>}
-                            </span>
-                            <small className={p.state === 'playing' ? 'playing' : ''}>{describePresence(p)}</small>
-                        </div>
-                    </li>
-                ))}
-            </ul>
-            {others.length > 8 && <Link className="card-link" to="/hesap/arkadaslar">Hepsini gör</Link>}
-        </section>
-    );
-}
-
-/** Launcher'daki sunucu listesi; içeride kimin oynadığı çevrimiçi durumundan çıkar. Adres kopyalanabilir. */
-function Servers({ users }) {
-    const { data: servers } = useLoad(() => api.servers().catch(() => []));
-    const online = usePresence();
-    const [copied, setCopied] = useState(null);
-    if (!servers?.length) return null;
-
-    async function copy(s) {
-        try { await navigator.clipboard.writeText(s.address); setCopied(s.id); setTimeout(() => setCopied(null), 1600); } catch { /* izin yok */ }
-    }
-
-    return (
-        <section className="rail-card">
-            <h2 className="label">Sunucular</h2>
-            <ul className="servers">
-                {servers.map(s => {
-                    const here = (online || []).filter(p => p.state === 'playing' && p.server && (p.server === s.address || p.server === s.name));
-                    return (
-                        <li key={s.id}>
-                            <div className="row-tight">
-                                <b className="grow">{s.name}</b>
-                                <button className="copy-btn" onClick={() => copy(s)} title="Adresi kopyala">
-                                    <Icon name={copied === s.id ? 'check' : 'copy'} size={15} /> {copied === s.id ? 'Kopyalandı' : s.address}
-                                </button>
-                            </div>
-                            {s.description && <small>{s.description}</small>}
-                            {here.length > 0 && (
-                                <div className="heads">
-                                    {here.slice(0, 5).map(p => <Avatar key={p.username} username={p.username} version={users[p.username]?.avatarVersion} size={24} />)}
-                                    <small>{here.length} kişi burada oynuyor</small>
-                                </div>
-                            )}
-                        </li>
-                    );
-                })}
-            </ul>
-            <p className="muted small">Bağlanmak için launcher'da Sunucular sekmesini aç.</p>
-        </section>
     );
 }
 

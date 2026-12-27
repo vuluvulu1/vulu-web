@@ -21,10 +21,6 @@ html[data-tema="mantar"] {
     .tema-arka .s3::before { content: "SUNUCU · AÇIK"; }
 
     /* yapışkan not: başlığın arkasında */
-    .afis-yazi { padding: 22px 24px 26px; background: #ffe680; rotate: -1.5deg; box-shadow: 0 14px 22px rgba(0, 0, 0, .35); max-width: 30em; }
-    .afis-yazi::before { content: ""; position: absolute; left: 50%; top: -9px; width: 18px; height: 18px; translate: -50% 0; border-radius: 50%; background: var(--m-raptiye); box-shadow: 0 3px 4px rgba(0, 0, 0, .45); }
-    .afis-giris { color: #3a2a12; margin-top: 0; }
-    .afis-meta, .afis-meta b { color: #6a4f22; }
     .tema-kahraman-sol { padding: 26px 28px; background: #ffe680; rotate: -1.2deg; box-shadow: 0 14px 22px rgba(0, 0, 0, .35); }
     .tema-kahraman-sol, .tema-kahraman-sol .t-giris, .tema-kahraman-sol .t-baslik { color: #2a1d12; }
     .tema-kahraman-sol .t-meta, .tema-kahraman-sol .t-meta span, .tema-kahraman-sol .t-not, .tema-kahraman-sol .t-etiket { color: #6a4f22; }
@@ -33,8 +29,8 @@ html[data-tema="mantar"] {
     .tema-kahraman-sol .t-baslik { text-shadow: none; }
     .tema-kahraman-sol .btn-cizgi { color: #2a1d12; box-shadow: inset 0 0 0 2px rgba(42, 29, 18, .4); }
 
-    .afis-dev { --wm: var(--t-kagit); filter: drop-shadow(5px 6px 0 rgba(42, 29, 18, .55)); }
-    .afis-baslik .wm-launcher { --wm: #fff; filter: drop-shadow(3px 3px 0 rgba(42, 29, 18, .6)); }
+    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: drop-shadow(5px 6px 0 rgba(42, 29, 18, .55)); }
+    .afis-logo .wm-launcher { --wm: #fff; filter: drop-shadow(3px 3px 0 rgba(42, 29, 18, .6)); }
 
     /* polaroid + raptiye */
     .foto { padding: 12px 12px 54px; background: #fbfaf6; rotate: 2.6deg; box-shadow: 0 2px 0 rgba(0, 0, 0, .12), 0 22px 36px rgba(0, 0, 0, .45); }
@@ -44,26 +40,15 @@ html[data-tema="mantar"] {
     .btn-afis, .btn-altin { background: var(--t-kagit); color: var(--t-murekkep); rotate: -1deg; box-shadow: 0 6px 10px rgba(0, 0, 0, .3), inset 0 -3px 0 rgba(0, 0, 0, .08); }
     .btn-afis:hover, .btn-altin:hover { translate: 0 -2px; rotate: 0deg; box-shadow: 0 9px 14px rgba(0, 0, 0, .3); }
     .btn-afis:active, .btn-altin:active { translate: 0 2px; box-shadow: 0 3px 5px rgba(0, 0, 0, .3); }
-    .afis-yazi .btn-afis { background: #2a1d12; color: #ffe680; }
+    .btn-afis { background: #2a1d12; color: #ffe680; }
 
-    .serit { background: #f2e3c2; color: var(--t-murekkep); box-shadow: 0 -4px 10px rgba(0, 0, 0, .25), inset 0 3px 0 var(--t-vurgu); }
-    .serit b { color: #8a2010; }
-    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "●"; color: var(--t-vurgu); font-size: 9px; }
-
-    .t-blok > h2, .t-liste > h2 { color: var(--t-etiket); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
-    .t-sira-no, .t-adimlar li::before { color: var(--t-etiket); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
+    .t-blok > h2 { color: var(--t-etiket); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
+    .t-adimlar li::before { color: var(--t-etiket); text-shadow: 2px 2px 0 rgba(0, 0, 0, .4); }
     .t-kart, .tema-kutu .auth-card { background: #f6eedd; color: var(--t-murekkep); box-shadow: 0 16px 28px rgba(0, 0, 0, .4); }
     .t-arac img { box-shadow: 0 0 0 6px #fbfaf6, 0 10px 18px rgba(0, 0, 0, .4); rotate: -1deg; }
     .t-arac:hover img { translate: 0 -2px; box-shadow: 0 0 0 6px #fbfaf6, 0 14px 22px rgba(0, 0, 0, .45); }
 
     @media (prefers-reduced-motion: no-preference) {
-        .afis-yazi, .tema-kahraman-sol { animation: t-yapis .8s cubic-bezier(.2, .9, .3, 1.15) .45s backwards; }
+        .tema-kahraman-sol { animation: t-yapis .8s cubic-bezier(.2, .9, .3, 1.15) .45s backwards; }
     }
 }
-
-html[data-tema="mantar"] .topbar.saydam:not(:has(.topnav-member)) {
-    .topnav a.active::after { left: 10px; right: 10px; height: 4px; bottom: 13px; rotate: -1deg; background: var(--t-vurgu); }
-    .btn-katil { background: #ffe680; color: var(--t-murekkep); rotate: -2deg; box-shadow: 0 4px 6px rgba(0, 0, 0, .3); }
-    .btn-katil:hover { translate: 0 -1px; rotate: 0deg; box-shadow: 0 6px 9px rgba(0, 0, 0, .3); }
-}
-html[data-tema="mantar"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { background: color-mix(in srgb, #4a3020 96%, transparent); box-shadow: 0 3px 0 #2a1d12; }

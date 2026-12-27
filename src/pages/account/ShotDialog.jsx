@@ -6,7 +6,7 @@ import { AuthImage, Avatar, timeAgo } from '../../components.jsx';
 import Icon from '../../icons.jsx';
 
 /**
- * Ekran görüntüleri, sayfa sayfa (launcher'dan ya da siteden paylaşılanlar). author verilirse yalnızca onunkiler.
+ * Ekran görüntüleri, sayfa sayfa. author verilirse yalnızca onunkiler.
  * update(id, değişiklikler) beğeni ve yorum sayısını listede günceller; add ve remove yeni paylaşılanı ekler ya da silineni çıkarır.
  */
 export function useShotPages(author) {

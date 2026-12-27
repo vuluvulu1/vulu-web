@@ -129,7 +129,7 @@ function AnnouncementEditor() {
             {current === null && <p className="muted small">Şu an yayında bir duyuru yok.</p>}
             <form className="stack" onSubmit={publish}>
                 <textarea value={text} onChange={e => setText(e.target.value)} maxLength={500} rows={3}
-                    placeholder="Duyuru metni. Launcher'ın ana ekranında ve sitede görünür." />
+                    placeholder="Duyuru metni. Launcher'da ve sitede görünür." />
                 <div className="row">
                     <select value={hours} onChange={e => setHours(Number(e.target.value))}>
                         {DURATIONS.map(([h, label]) => <option key={h} value={h}>{label}</option>)}

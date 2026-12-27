@@ -13,12 +13,18 @@ const SIMGELER = [
     [/oyna|süre/i, <><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6" /></>],
     [/elmas/i, <><path d="M6 3h12l3 6-9 12L3 9z" /><path d="M3 9h18M9 3l3 18 3-18" /></>],
     [/ölüm|öl/i, <><path d="M12 3a7 7 0 0 0-7 7v4l2 2v3h10v-3l2-2v-4a7 7 0 0 0-7-7z" /><circle cx="9" cy="11" r="1.5" /><circle cx="15" cy="11" r="1.5" /></>],
-    [/gez|yol|mesafe/i, <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>],
+    [/gez|yol|mesafe|uza/i, <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>],
 ];
 export function Simge({ name, size = 22 }) {
     const hit = SIMGELER.find(([re]) => re.test(name));
     if (!hit) return null;
     return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">{hit[1]}</svg>;
+}
+
+/** Üyeye pencerenin içinde, ziyaretçiye temanın önünde. */
+function Cerceve({ uye, children }) {
+    if (uye) return <div className="lb">{children}</div>;
+    return <section className="tema-kahraman lb"><TemaArkaPlan karartma={false} /><div className="tema-ust" aria-hidden="true" />{children}</section>;
 }
 
 export default function Leaderboard() {
@@ -29,14 +35,11 @@ export default function Leaderboard() {
     const Name = ({ r }) => (status === 'in' ? <Link to={`/u/${r.username}`}>{r.username}</Link> : <span>{r.username}</span>);
 
     return (
-        <section className="tema-kahraman lb">
-            <TemaArkaPlan karartma={false} />
-            <div className="tema-ust" aria-hidden="true" />
+        <Cerceve uye={status === 'in'}>
             <div className="lb-ic">
                 <header className="lb-head">
                     <div>
-                        <p className="t-etiket">vulu sunucusu</p>
-                        <h1 className="t-baslik">Liderlik</h1>
+                        {status !== 'in' && <h1 className="t-baslik">Liderlik</h1>}
                         {data && (
                             <p className="t-meta">
                                 {period === 'week' && `${date(data.weekEnd, { day: 'numeric', month: 'long', weekday: 'long', hour: '2-digit', minute: '2-digit' })} sıfırlanır · birinciler Haftanın Şampiyonu pelerinini alır`}
@@ -91,6 +94,6 @@ export default function Leaderboard() {
                     </div>
                 )}
             </div>
-        </section>
+        </Cerceve>
     );
 }
