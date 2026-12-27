@@ -81,6 +81,15 @@ export function usePresence() {
     return state;
 }
 
+/** Şu an bu sunucuda oynayanlar (launcher'la girenler). */
+export const playersOn = (server, online) => (online || []).filter(p => p.state === 'playing' && p.server && (p.server === server.address || p.server === server.name));
+
+const STATE_ORDER = { playing: 0, launcher: 1, online: 2 };
+
+/** Kendin dışındaki çevrimiçi üyeler; önce arkadaşlar, sonra oyunda olanlar. */
+export const sortOnline = (online, me) => online.filter(p => p.username !== me)
+    .sort((a, b) => (a.friend === b.friend ? 0 : a.friend ? -1 : 1) || STATE_ORDER[a.state] - STATE_ORDER[b.state]);
+
 /** "Oynuyor: ATM9 · Minecraft 1.20.1", "Launcher açık" gibi kısa açıklama. */
 export function describePresence(p) {
     if (p.state === 'playing') {

@@ -127,8 +127,31 @@ export const api = {
     /** Ekran görüntülerine since'ten beri gelen beğeni ve yorumlar: { events, now } */
     shotEvents: since => request(`/shots/events?since=${encodeURIComponent(since)}`, { auth: true }),
 
-    /** Launcher'ın Sunucular sekmesindeki liste (açık mı, kaç kişi var bilgisi launcher'ın kendi yoklamasıdır, burada yok). */
+    /** Launcher'ın Sunucular penceresindeki liste (açık mı, kaç kişi var bilgisi launcher'ın kendi yoklamasıdır, burada yok). */
     servers: () => request('/servers', { auth: true }),
+    /** Oyun içi sohbet: { messages: [{ seq, at, kind, name, text }], seq, more }. at: { after } ya da { before } */
+    serverChat: (id, at = {}) => request(`/servers/${id}/chat?${new URLSearchParams(at)}`, { auth: true }),
+    sendServerChat: (id, text) => request(`/servers/${id}/chat`, { method: 'POST', body: { text }, auth: true }),
+
+    // Canlı harita: karolar 512 px, giriş ister (fetchAuthImage ile alınır)
+    mapInfo: () => request('/map/info', { auth: true }),
+    mapPlayers: () => request('/map/players', { auth: true }),
+    mapTilePath: (dim, zoom, x, z) => `/map/tile/${dim}/${zoom}/${x}/${z}`,
+
+    // vulu Radyo
+    songs: () => request('/radio/songs', { auth: true }).then(d => d.songs),
+    songPath: id => `/radio/songs/${id}/file`,
+
+    // Direkt mesajlar: içerik burada hep şifrelidir (dm.js çözer)
+    myMessageKey: () => request('/messages/keys/me', { auth: true }),
+    putMessageKey: body => request('/messages/keys/me', { method: 'PUT', body, auth: true }),
+    messageKey: username => request(`/messages/keys/${encodeURIComponent(username)}`, { auth: true }),
+    conversations: () => request('/messages/conversations', { auth: true }),
+    messagesWith: (username, before) => request(`/messages/with/${encodeURIComponent(username)}${before ? `?before=${encodeURIComponent(before)}` : ''}`, { auth: true }),
+    messageUpdates: since => request('/messages/updates' + (since ? `?since=${encodeURIComponent(since)}` : ''), { auth: true }),
+    sendMessage: body => request('/messages', { method: 'POST', body, auth: true }),
+    readMessages: username => request(`/messages/with/${encodeURIComponent(username)}/read`, { method: 'POST', auth: true }),
+    deleteMessage: id => request(`/messages/${id}`, { method: 'DELETE', auth: true }),
 
     // Profiller
     profile: username => request(`/users/${encodeURIComponent(username)}`, { auth: true }),
@@ -170,12 +193,12 @@ export const api = {
 };
 
 /**
- * Giriş gerektiren bir resmi indirip tarayıcıda gösterilebilecek bir adres (blob:) döndürür.
+ * Giriş gerektiren bir dosyayı (resim, harita karosu, şarkı) indirip tarayıcıda gösterilebilecek bir adres (blob:) döndürür.
  * <img> etiketi Authorization başlığı gönderemediği için ekran görüntüleri bu yolla yüklenir.
  */
 export async function fetchAuthImage(path) {
     const res = await fetch(API_URL + path, { headers: { Authorization: `Bearer ${getToken()}` } });
-    if (!res.ok) throw new ApiError('Resim yüklenemedi.', res.status);
+    if (!res.ok) throw new ApiError('Dosya yüklenemedi.', res.status);
     return URL.createObjectURL(await res.blob());
 }
 

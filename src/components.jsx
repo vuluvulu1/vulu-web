@@ -116,6 +116,18 @@ export function timeAgo(value) {
     return new Date(value).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
 }
 
+/** Saat: "21:04". */
+export const clock = value => new Date(value).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+/** Sohbetlerde gün ayracı: "Bugün", "Dün", "12 Ekim". */
+export function dayLabel(value) {
+    const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const date = new Date(value), diff = Math.round((day(new Date()) - day(date)) / 86400000);
+    if (diff === 0) return 'Bugün';
+    if (diff === 1) return 'Dün';
+    return date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', ...(date.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) });
+}
+
 export const formatHours = seconds => {
     const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60);
     return h ? `${h} sa ${m} dk` : `${m} dk`;
