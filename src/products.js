@@ -8,7 +8,7 @@ export const PRODUCTS = [
         short: 'Launcher',
         logo: 'img/logo.svg',
         summary: 'Minecraft launcher\'ı.',
-        shot: ['img/launcher-shot.webp', 'vulu Launcher\'ın Oyna ekranı'],
+        shot: ['img/launcher-0.32.webp', 'vulu Launcher\'ın Oyna ekranı'],
         platforms: 'Windows ve Linux',
     },
     {
