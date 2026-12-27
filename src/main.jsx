@@ -5,6 +5,8 @@ import { AuthProvider } from './auth.jsx';
 import App from './App.jsx';
 import { temaHazirla } from './tema.jsx';
 import './styles.css';
+import './uye.css';
+import './acilis.css';
 // Temaların CSS'i (src/temalar/*.css): hepsi aynı pakette, html[data-tema] hangisinin geçerli olduğunu seçer
 import.meta.glob('./temalar/*.css', { eager: true });
 

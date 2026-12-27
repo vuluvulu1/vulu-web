@@ -28,10 +28,13 @@ html[data-tema="piksel"] {
     }
 
     /* logo: kalın, basamaklı piksel gölge */
-    .afis-dev, .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(6px 0 0 #0e0b1e) drop-shadow(0 6px 0 #0e0b1e) drop-shadow(6px 6px 0 #e0524a); }
-    .afis-baslik .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(4px 4px 0 #0e0b1e); }
+    .afis .tema-arka .s3 { translate: 0 62%; }
+    .afis .alt-satir { color: var(--t-kagit); }
+    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: drop-shadow(6px 0 0 #0e0b1e) drop-shadow(0 6px 0 #0e0b1e) drop-shadow(6px 6px 0 #e0524a); }
+    .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(6px 0 0 #0e0b1e) drop-shadow(0 6px 0 #0e0b1e) drop-shadow(6px 6px 0 #e0524a); }
+    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(4px 4px 0 #0e0b1e); }
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.04em; text-shadow: 6px 6px 0 #0e0b1e; }
-    .t-blok > h2, .t-liste > h2, .lb-kart h2 { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.02em; }
+    .t-blok > h2, .lb-kart h2 { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.02em; }
 
     /* kırık köşeli kutu */
     .foto { rotate: none; padding: 8px; background: var(--t-kagit); box-shadow: var(--p-kenar), 8px 8px 0 4px rgba(14, 11, 30, .55); }
@@ -47,11 +50,7 @@ html[data-tema="piksel"] {
     .btn-afis:active, .btn-altin:active { translate: 0 2px; box-shadow: var(--p-kenar), inset 4px 4px 0 #c98f12; }
     .btn-cizgi { font-family: var(--font-mono); box-shadow: inset 0 0 0 4px var(--t-cizgi); }
 
-    .serit { background: #0e0b1e; color: var(--t-kagit); box-shadow: inset 0 4px 0 #3fa65a; }
-    .serit b { color: var(--t-vurgu); }
-    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "■"; color: #e0524a; }
-
-    .t-sira-no, .t-adimlar li::before { font-family: var(--font-mono); font-weight: 700; color: var(--t-vurgu); text-shadow: 3px 3px 0 #0e0b1e; }
+    .t-adimlar li::before { font-family: var(--font-mono); font-weight: 700; color: var(--t-vurgu); text-shadow: 3px 3px 0 #0e0b1e; }
     .t-kart, .tema-kutu .auth-card { box-shadow: var(--p-kenar), 8px 8px 0 4px rgba(14, 11, 30, .55); }
     .t-arac img { box-shadow: 0 0 0 4px #0e0b1e; }
     .t-arac:hover img { box-shadow: 0 0 0 4px #0e0b1e, 6px 6px 0 4px var(--t-vurgu); }
@@ -59,16 +58,8 @@ html[data-tema="piksel"] {
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-piksel-bulut 60s steps(60) infinite alternate; }
         .tema-arka .s2 { animation: t-piksel-bulut 80s steps(80) infinite alternate-reverse; }
-        .afis-dev { animation: t-piksel-dus .7s steps(6) .1s backwards; }
+        .afis-logo .wm-dev { animation: t-piksel-dus .7s steps(6) .1s backwards; }
     }
 }
 @keyframes t-piksel-bulut { to { translate: 120px 0; } }
 @keyframes t-piksel-dus { from { transform: translateY(-60px); opacity: 0; } }
-
-html[data-tema="piksel"] .topbar.saydam:not(:has(.topnav-member)) {
-    .topnav a { font-family: var(--font-mono); }
-    .topnav a.active::after { left: 10px; right: 10px; height: 4px; bottom: 12px; rotate: none; background: var(--t-vurgu); }
-    .btn-katil { background: var(--t-vurgu); color: var(--t-murekkep); box-shadow: 0 0 0 3px #0e0b1e; }
-    .btn-katil:hover { translate: 0 -2px; box-shadow: 0 0 0 3px #0e0b1e; }
-}
-html[data-tema="piksel"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 4px 0 #0e0b1e; }

@@ -4,7 +4,7 @@ import { useAuth } from '../../auth.jsx';
 import { Avatar, useLoad } from '../../components.jsx';
 import Icon from '../../icons.jsx';
 
-// Launcher'ın Sosyal sekmesiyle aynı sınırlar (vulu-launcher/Launcher/wwwroot/js/social.js)
+// API'nin kabul ettiği sınırlar (vulu-api/routes/shots.js)
 const SHOT_MAX_SIDE = 1920, THUMB_MAX_SIDE = 480;
 const SHOT_MAX_BYTES = 1100 * 1024, THUMB_MAX_BYTES = 150 * 1024;
 

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, getToken, setToken } from './api.js';
 import { resetFriends } from './social.js';
+import { resetMessages, unlockAfterLogin } from './mesaj.js';
 
 const AuthContext = createContext(null);
 
@@ -11,11 +12,13 @@ export function AuthProvider({ children }) {
 
     const loadMe = useCallback(async () => {
         try {
-            setUser(await api.me());
+            const me = await api.me();
+            setUser(me);
             setStatus('in');
+            return me;
         } catch (err) {
             // Süresi dolmuş ya da şifre değiştiği için geçersiz kalmış token atılır
-            if (err.status === 401 || err.status === 403) setToken(null);
+            if (err.status === 401 || err.status === 403) { setToken(null); resetMessages(); }
             setUser(null);
             setStatus('out');
         }
@@ -27,12 +30,15 @@ export function AuthProvider({ children }) {
         const { token } = await api.login(username, password, opts);
         setToken(token);
         setStatus('loading');
-        await loadMe();
+        const me = await loadMe();
+        // Şifre elimizdeyken mesaj anahtarı da açılır (arka planda); şifre saklanmaz
+        if (me) unlockAfterLogin(me.username, password);
     }, [loadMe]);
 
     const logout = useCallback(() => {
         setToken(null);
         resetFriends();
+        resetMessages();
         setUser(null);
         setStatus('out');
     }, []);

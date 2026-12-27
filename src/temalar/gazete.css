@@ -13,18 +13,7 @@ html[data-tema="gazete"] {
         background: radial-gradient(circle, var(--t-vurgu) 1.4px, transparent 1.8px) 0 0 / 9px 9px; -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%); mask: radial-gradient(circle, #000 20%, transparent 70%); }
     .tema-arka .s3 { display: none; }
     .tema-arka .kagit { opacity: .3; }
-
-    .afis-ic { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; row-gap: clamp(28px, 4vw, 52px); padding-top: clamp(12px, 2vw, 28px); }
-    .afis-dev { display: none; }
-    .afis-baslik {
-        grid-area: 1 / 1 / 2 / 3; margin: 0; justify-content: center; align-items: center; padding: clamp(14px, 2vw, 26px) 0;
-        border-top: 4px double var(--t-kagit); border-bottom: 4px double var(--t-kagit);
-    }
-    .afis-baslik .wm-vulu, .afis-baslik .wm-launcher { display: block; width: auto; height: min(150px, calc((100vw - 32px) / 3.9)); --wm: var(--t-kagit); filter: none; }
-    .afis-yazi { grid-area: 2 / 1; align-self: start; padding-right: clamp(0px, 2vw, 32px); border-right: 1px solid var(--t-cizgi); }
-    .afis-giris { margin-top: 0; font: italic 500 clamp(24px, 2.6vw, 34px)/1.2 var(--font-display); }
-    .afis-foto { grid-area: 2 / 2; margin: 0; align-self: start; }
-    .afis-eylem { flex-direction: column; align-items: flex-start; }
+    .afis-logo .wm-launcher { --wm: var(--t-kagit); filter: none; }
 
     .foto { rotate: none; padding: 0 0 clamp(30px, 3vw, 40px); background: none; box-shadow: none; }
     .foto:hover { rotate: none; }
@@ -38,20 +27,13 @@ html[data-tema="gazete"] {
     .btn-afis:hover, .btn-altin:hover { background: #f29a3e; color: #1a0e02; translate: none; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .25); }
     .btn-afis:active, .btn-altin:active { translate: 0 2px; box-shadow: none; }
 
-    .serit { background: none; color: var(--t-kagit); border-top: 1px solid var(--t-kagit); border-bottom: 4px double var(--t-kagit); max-width: calc(1440px - 2 * clamp(16px, 4.5vw, 64px)); margin: 0 auto; }
-    .serit b { color: var(--t-vurgu); }
-    .serit-satir li + li::before, .serit-satir li:first-child::before { content: "§"; color: var(--t-soluk); }
-
     .t-logo .wordmark, .t-baslik { filter: none; text-shadow: none; --wm: var(--t-kagit); }
     .tema-kahraman-sol { border-top: 4px double var(--t-kagit); padding-top: 22px; }
-    .t-blok, .t-liste > h2, .t-araclar-govde { border-top-style: double; border-top-width: 4px; }
-    .t-liste > h2 { border-bottom: 4px double var(--t-kagit); }
-    .t-arac img, .t-sira .avatar { box-shadow: 0 0 0 1px var(--t-cizgi); }
+    .t-blok, .t-araclar-govde { border-top-style: double; border-top-width: 4px; }
+    .t-arac img { box-shadow: 0 0 0 1px var(--t-cizgi); }
     .t-arac:hover img { translate: none; box-shadow: 0 0 0 1px var(--t-kagit); }
 
     @media (prefers-reduced-motion: no-preference) {
-        .afis-baslik { animation: t-cizgi 1s cubic-bezier(.6, .1, .3, 1) .05s backwards; }
-        .afis-foto img { animation: t-banyo 1.6s ease .3s backwards; }
         .foto { animation: t-giris .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
     }
 }
@@ -61,26 +43,3 @@ html[data-tema="gazete"] {
 @keyframes t-banyo { from { filter: grayscale(1) contrast(1.4) brightness(1.3); } }
 
 /* Gazete: mürekkep rengi logo, büyük harfli bağlantılar arasında ince dikey çizgiler, altta çift çizgi */
-
-html[data-tema="gazete"] .topbar.saydam:not(:has(.topnav-member)) {
-    .brand .wordmark { --wm: var(--t-kagit); filter: none; }
-    .topnav { gap: 0; margin-left: 8px; }
-    .topnav a { padding: 0 16px; font: 500 12.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-    .topnav a + a::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 1px; background: var(--t-cizgi); }
-    .topnav a.active::after { left: 16px; right: 16px; bottom: 16px; height: 1px; rotate: none; background: var(--t-vurgu); z-index: 0; }
-    .topbar-giris { font: 500 12.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-    .btn-katil { background: var(--t-vurgu); color: #1a0e02; box-shadow: none; font: 600 12.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-    .btn-katil:hover { background: #f29a3e; color: #1a0e02; translate: none; box-shadow: none; }
-}
-
-html[data-tema="gazete"] .topbar.saydam.kaydirildi:not(:has(.topnav-member)) { box-shadow: 0 1px 0 var(--t-kagit), 0 4px 0 -1px var(--t-zemin), 0 5px 0 -1px var(--t-kagit); }
-
-@media (max-width: 760px) {
-    html[data-tema="gazete"] {
-        .afis-ic { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
-        .afis-baslik { grid-area: auto; margin-top: 0; }
-        .afis-baslik .wm-vulu, .afis-baslik .wm-launcher { width: auto; }
-        .afis-yazi { grid-area: auto; border-right: 0; padding-right: 0; }
-        .afis-foto { grid-area: auto; margin-top: 0; }
-    }
-}

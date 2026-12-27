@@ -33,6 +33,10 @@ export const PUBLIC_PAGES = {
             description: 'vulu\'nun Minecraft launcher\'ı.',
         }),
     },
+    '/liderlik': {
+        title: 'Liderlik – vulu',
+        description: 'vulu sunucusunun liderlik tablosu.',
+    },
     '/server-panel': {
         title: 'vulu Server Panel',
         description: 'Minecraft sunucusunu bilgisayarında ya da VDS/VPS\'te kurup yönetmek için panel.',
@@ -87,12 +91,15 @@ const PRIVATE_TITLES = [
     [/^\/hesap\/admin$/, 'Admin – vulu'],
     [/^\/hesap\/profil$/, 'Profil – vulu'],
     [/^\/hesap\/paketler/, 'Paketler – vulu'],
+    [/^\/hesap\/mesajlar/, 'Mesajlar – vulu'],
+    [/^\/hesap\/sunucu$/, 'Sunucu – vulu'],
+    [/^\/hesap\/akis$/, 'Akış – vulu'],
+    [/^\/hesap\/liderlik$/, 'Liderlik – vulu'],
     [/^\/hesap\/arkadaslar$/, 'Arkadaşlar – vulu'],
     [/^\/hesap\/geri-bildirim$/, 'Geri bildirim – vulu'],
-    [/^\/hesap\/?$/, 'Akış – vulu'],
+    [/^\/hesap\/?$/, 'Harita – vulu'],
     [/^\/hesap/, 'Hesabım – vulu'],
     [/^\/u\/([^/]+)$/, m => `${decodeURIComponent(m[1])} – vulu`],
-    [/^\/liderlik\/?$/, 'Liderlik – vulu'],
 ];
 
 /** Bir adresin başlığı, açıklaması ve dizine eklenip eklenmeyeceği. */

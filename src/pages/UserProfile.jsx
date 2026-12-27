@@ -5,7 +5,7 @@ import { useAuth } from '../auth.jsx';
 import { AuthImage, Avatar, Empty, RoleChips, formatDate, formatHours, loaderName, timeAgo, useLoad, useUsers } from '../components.jsx';
 import Icon from '../icons.jsx';
 import { describePresence, friendAction, relationTo, useFriends, usePresence } from '../social.js';
-import { AccountShell } from './account/Layout.jsx';
+import { TemaKutu } from '../tema.jsx';
 import { AvatarControl, BannerControls, BioEditor, SkinStage } from './account/ProfileEdit.jsx';
 import { ProgressSections } from './Progress.jsx';
 import { ShotDialog, useShotPages, useShotViewer } from './account/ShotDialog.jsx';
@@ -15,24 +15,19 @@ export default function UserProfile() {
     const { username } = useParams();
     const { status, user: me } = useAuth();
 
-    if (status === 'loading') return <div className="wrap app"><div className="skeleton" style={{ height: 360 }} aria-label="Yükleniyor" /></div>;
-    if (status === 'out') {
+    if (status !== 'in') {
         return (
-            <section className="wrap auth">
+            <TemaKutu>
                 <div className="auth-card">
                     <h1>{username}</h1>
                     <p className="muted">Profiller yalnızca üyelere açık. Görmek için giriş yap.</p>
                     <Link className="btn btn-primary" to="/giris">Giriş yap</Link>
                     <p className="auth-alt">Hesabın yok mu? <Link to="/kayit">Katıl</Link></p>
                 </div>
-            </section>
+            </TemaKutu>
         );
     }
-    return (
-        <AccountShell>
-            <ProfileView key={username} username={username} isMe={me.username === username} />
-        </AccountShell>
-    );
+    return <ProfileView key={username} username={username} isMe={me.username === username} />;
 }
 
 const AVATAR_SIZE = 128;
@@ -74,7 +69,10 @@ function ProfileView({ username, isMe }) {
                                 : <span className="muted">{p.lastSeenAt ? `Son görülme ${timeAgo(p.lastSeenAt)}` : 'Çevrimdışı'}</span>}
                         </p>
                     </div>
-                    {!isMe && <div className="pf-actions"><FriendButton username={p.username} /></div>}
+                    {!isMe && <div className="pf-actions">
+                        <Link className="btn btn-sm" to={`/hesap/mesajlar/${p.username}`}><Icon name="chat" size={16} /> Mesaj yaz</Link>
+                        <FriendButton username={p.username} />
+                    </div>}
                 </div>
                 <dl className="pf-stats">
                     <div><dt>Oynama süresi</dt><dd>{p.playtime ? formatHours(p.playtime.totalSeconds) : '—'}</dd></div>
@@ -147,7 +145,7 @@ function TopPlayed({ playtime, isMe }) {
                         </li>
                     ))}
                 </ol>
-            ) : <p className="muted small">{isMe ? 'Henüz kayıtlı oynama süren yok. Launcher\'la oynadıkça burada görünür; ayarlardan gizlediysen oradan açabilirsin.' : 'Oynama süresi yok ya da gizli.'}</p>}
+            ) : <p className="muted small">{isMe ? 'Henüz kayıtlı oynama süren yok. Launcher\'la oynadıkça burada görünür.' : 'Oynama süresi yok ya da gizli.'}</p>}
         </section>
     );
 }
@@ -159,8 +157,8 @@ function AccountBox({ createdAt }) {
             <h2>Hesap</h2>
             {createdAt && <p className="small">Üyelik: {formatDate(createdAt)}</p>}
             <p className="muted small">
-                Şifreni launcher'daki profil sayfasından değiştirebilirsin. Şifreli mesajlarının anahtarı şifrene bağlı
-                olduğu için bu işlem şimdilik yalnızca launcher'da yapılabiliyor.
+                Şifreni launcher'dan değiştirebilirsin: Hesap → Şifre değiştir. Mesajlarının anahtarı şifrene bağlı
+                olduğu için bu yalnızca orada yapılıyor.
             </p>
             <button className="btn btn-sm" onClick={logout}><Icon name="logout" size={16} /> Çıkış yap</button>
         </section>
@@ -209,7 +207,7 @@ function ProfileShots({ list, isMe }) {
             <h2>Ekran görüntüleri</h2>
             {!loading && !shots.length && (
                 isMe
-                    ? <Empty icon="image">Henüz ekran görüntüsü paylaşmadın. <Link to="/hesap">Akıştan</Link> ya da launcher'ın Sosyal sekmesinden paylaşabilirsin.</Empty>
+                    ? <Empty icon="image">Henüz ekran görüntüsü paylaşmadın. <Link to="/hesap/akis">Akıştan</Link> paylaşabilirsin.</Empty>
                     : <p className="muted small">Henüz bir ekran görüntüsü paylaşmamış.</p>
             )}
             {shots.length > 0 && (
