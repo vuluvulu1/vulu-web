@@ -4,25 +4,20 @@ import { useAuth } from '../auth.jsx';
 import { TemaArkaPlan, TemaKutu } from '../tema.jsx';
 import Wordmark from '../Wordmark.jsx';
 import { AltSatir } from '../Alt.jsx';
-import Karsilama from './Karsilama.jsx';
 
 const PERDE_MS = 900;   // acilis.css'teki .kapi-perde geçişiyle aynı
 
 /** Girişten sonra dönülecek adres: yalnızca site içi bir yol olabilir. */
-const devamAdresi = devam => (typeof devam === 'string' && /^\/(?![/\\])/.test(devam) ? devam : '/');
-
-let perdeAni = 0;   // perdenin kapandığı an: karşılama ekranı hemen ardından açılıyorsa perdeyi o kaldırır
+const devamAdresi = devam => (typeof devam === 'string' && /^\/(?![/\\])/.test(devam) ? devam : '/hesap');
 
 /**
  * Siteyi açanı karşılayan ekran (/ ve /giris): temanın önünde dev "vulu" ve giriş. Harfler çizgi hâlinde başlar,
  * kullanıcı adı ilk ikisini, şifre son ikisini doldurur; giriş olunca temanın vurgu rengi ekranı kaplar.
- * Üye / adresinde giriş yerine karşılama ekranını (Karsilama.jsx) görür.
  */
 export default function Kapi() {
     const { status, login } = useAuth();
     const navigate = useNavigate();
-    const { pathname, state } = useLocation();
-    const devam = devamAdresi(state?.devam);
+    const devam = devamAdresi(useLocation().state?.devam);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
@@ -33,16 +28,11 @@ export default function Kapi() {
     useEffect(() => {
         if (!acildi) return undefined;
         const hareketsiz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const id = setTimeout(() => {
-            perdeAni = Date.now();
-            navigate(devam, { replace: true });
-            setBusy(false);
-        }, hareketsiz ? 0 : PERDE_MS);
+        const id = setTimeout(() => navigate(devam, { replace: true }), hareketsiz ? 0 : PERDE_MS);
         return () => clearTimeout(id);
     }, [acildi, devam, navigate]);
 
     // Girişi bu ekran yapıyorsa (busy) önce perde kapanır; zaten girişli gelen doğrudan içeri geçer
-    if (!busy && status === 'in' && pathname === '/') return <Karsilama perde={Date.now() - perdeAni < 1000} />;
     if (!busy && status === 'in') return <Navigate to={devam} replace />;
     if (!busy && status === 'loading') return <TemaKutu><span className="sr-only">Yükleniyor</span></TemaKutu>;
 

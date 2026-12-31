@@ -65,7 +65,8 @@ const PRIVATE_TITLES = [
     [/^\/hesap\/liderlik$/, 'Liderlik – vulu'],
     [/^\/hesap\/arkadaslar$/, 'Arkadaşlar – vulu'],
     [/^\/hesap\/geri-bildirim$/, 'Geri bildirim – vulu'],
-    [/^\/hesap\/?$/, 'Harita – vulu'],
+    [/^\/hesap\/harita$/, 'Harita – vulu'],
+    [/^\/hesap\/?$/, 'Hoş geldin – vulu'],
     [/^\/hesap/, 'Hesabım – vulu'],
     [/^\/u\/([^/]+)$/, m => `${decodeURIComponent(m[1])} – vulu`],
 ];

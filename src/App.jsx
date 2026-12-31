@@ -11,6 +11,7 @@ import Register from './pages/Register.jsx';
 import AccountLayout from './pages/account/Layout.jsx';
 import Uye from './pages/account/Uye.jsx';
 import Home from './pages/account/Home.jsx';
+import Harita from './pages/account/Harita.jsx';
 import Feed from './pages/account/Feed.jsx';
 import Friends from './pages/account/Friends.jsx';
 import Messages from './pages/account/Messages.jsx';
@@ -46,7 +47,7 @@ export default function App() {
                 <Route path="akis" element={<Feed />} />
                 <Route path="mesajlar/:username?" element={<Messages />} />
                 <Route path="sunucu" element={<Server />} />
-                <Route path="harita" element={<Navigate to="/hesap" replace />} />
+                <Route path="harita" element={<Harita />} />
                 <Route path="arkadaslar" element={<Friends />} />
                 <Route path="ekran-goruntuleri" element={<Navigate to="/hesap/akis" replace />} />
                 <Route path="paketler" element={<Packs />} />

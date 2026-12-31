@@ -25,6 +25,7 @@ const PATHS = {
     chevron: <path d="m6 9 6 6 6-6" />,
     left: <path d="m15 5-7 7 7 7" />,
     right: <path d="m9 5 7 7-7 7" />,
+    home: <><path d="m3 11 9-7.5L21 11" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-6h4v6" /></>,
     map: <><path d="m9 4-6 2.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z" /><path d="M9 4v13M15 7v13" /></>,
     minus: <path d="M5 12h14" />,
     trophy: <><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" /><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 15v4M8 20h8" /></>,

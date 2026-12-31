@@ -65,33 +65,6 @@ button:is(.btn-altin) { border: 0; font-family: inherit; cursor: pointer; }
     .kapi-form, .kapi-durum { animation: t-giris .7s cubic-bezier(.2, .7, .2, 1) .5s backwards; }
 }
 
-/* ── Karşılama: giriş ekranının sahnesi, üyenin adı ve o an olanlar ── */
-.afis.karsilama .afis-orta { padding-bottom: 14px; }
-.karsilama .afis-logo { --boy: min(520px, 78vw, 50svh); margin-bottom: calc(var(--boy) * -.13); }   /* yazının altındaki boş kuyruk payını kapatır */
-/* Temaların başlık gölgesi iki kat büyük yazıya göre: burada incelir */
-.afis.karsilama .t-baslik { max-width: 100%; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.1; overflow-wrap: anywhere; }
-html:is([data-tema="serigrafi"], [data-tema="riso"], [data-tema="vhs"], [data-tema="katman"]) .afis.karsilama .t-baslik { color: var(--t-kagit); text-shadow: 2px 2px 0 #000, 0 0 14px rgba(0, 0, 0, .55); }
-html[data-tema="siber"] .afis.karsilama .t-baslik { text-shadow: -2px 0 0 #ff3352, 2px 1px 0 #1ba9b0; }
-.kars-yollar { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: clamp(20px, 3.4svh, 32px); }
-.kars-yollar .btn-cizgi { gap: 10px; background: var(--t-kart); }
-.kars-durum { display: flex; width: min(740px, 100%); margin-top: clamp(18px, 3.4svh, 42px); text-align: left; background: var(--t-kart); box-shadow: inset 0 0 0 1px var(--t-cizgi), inset 0 -3px 0 var(--t-vurgu); }
-.kars-durum a { flex: 1 1 0; min-width: 0; padding: 13px 18px 16px; color: var(--text); }
-.kars-durum a + a { border-left: 1px solid var(--t-cizgi); }
-.kars-durum a:hover { text-decoration: none; background: var(--t-cizgi); }
-.kars-durum a:focus-visible { outline: 2px solid var(--t-vurgu); outline-offset: 3px; }
-.kars-durum :is(b, span) { display: block; }
-.kars-durum b { font-size: 16px; font-weight: 600; }
-.kars-durum span { margin-top: 2px; font-size: 14px; color: var(--t-soluk); }
-.kars-durum .yeni span { font-weight: 600; color: var(--t-etiket); }
-.kars-duyuru { max-width: 740px; margin: 14px 0 0; padding: 7px 14px; font-size: 15px; color: var(--text); background: var(--t-kart); }
-.kars-duyuru b { margin-right: 6px; color: var(--t-etiket); }
-.kapi-perde.acilan { z-index: 30; scale: 0; }
-@media (prefers-reduced-motion: no-preference) {
-    .kapi-perde.acilan { animation: perde-ac .8s cubic-bezier(.7, 0, .2, 1) backwards; }
-    :is(.kars-yollar, .kars-durum, .kars-duyuru) { animation: t-giris .7s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
-}
-@keyframes perde-ac { from { scale: 1; } }
-
 /* ── En alttaki satır ── */
 .alt-satir { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 26px; padding: 14px 20px 18px; font-size: 13px; color: var(--t-soluk); }
 .genel > .alt-satir { margin-top: 64px; }
@@ -109,13 +82,6 @@ html[data-tema="siber"] .afis.karsilama .t-baslik { text-shadow: -2px 0 0 #ff335
     .sancaklar .wordmark { width: 44px; }
     .genel .tema-ust { height: 92px; }
     .afis-orta { padding-top: 100px; }
-    .kars-yollar { flex-direction: column; align-self: stretch; gap: 12px; }
-    .kars-yollar > a { justify-content: center; }
-    .kars-durum { flex-direction: column; }
-    .kars-durum a { display: flex; flex: none; justify-content: space-between; align-items: baseline; gap: 14px; padding: 12px 16px; }
-    .kars-durum a:last-child { padding-bottom: 15px; }
-    .kars-durum a + a { border-left: 0; border-top: 1px solid var(--t-cizgi); }
-    .kars-durum span { margin: 0; text-align: right; }
     .kapi-form .btn-altin { flex: 1 1 100%; justify-content: center; }
     :root:is(:not([data-tema]), [data-tema="serigrafi"]) .kapi .tema-arka :is(.s1, .s2) { height: 27%; }
     .alt-satir { gap: 0 20px; }
