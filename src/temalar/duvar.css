@@ -40,7 +40,7 @@ html[data-tema="duvar"] {
     .btn-afis:hover, .btn-altin:hover { background: #ffb24e; color: #1a0e02; box-shadow: 7px 7px 0 #000; }
     .btn-afis:active, .btn-altin:active { box-shadow: 1px 1px 0 #000; }
 
-    .t-blok, .t-araclar-govde { border-top-color: var(--t-vurgu); }
+    .t-blok { border-top-color: var(--t-vurgu); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-kahraman-sol::before { animation: t-yapis .7s cubic-bezier(.2, .9, .3, 1.2) backwards; }

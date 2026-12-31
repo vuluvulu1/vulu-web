@@ -44,8 +44,7 @@ html[data-tema="riso"] {
     .btn-afis:hover, .btn-altin:hover { color: var(--t-murekkep); box-shadow: 7px 6px 0 var(--r-sari); }
     .btn-afis:active, .btn-altin:active { box-shadow: 1px 1px 0 var(--r-sari); }
 
-    .t-blok, .t-araclar-govde { border-top-color: var(--r-turuncu); }
-    .t-arac:hover img { box-shadow: 6px 6px 0 var(--r-sari); }
+    .t-blok { border-top-color: var(--r-turuncu); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-belir .9s ease backwards; }

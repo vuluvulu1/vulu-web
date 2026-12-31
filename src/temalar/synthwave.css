@@ -1,0 +1,52 @@
+/* Synthwave teması: 80'lerin gelecek hayali. Ufukta dilimli bir güneş, önünde mor dağlar ve ufka akan neon ızgara; logo
+   sıcak pembeden camgöbeğine krom gibi. Ekran görüntüsü neon kenarlı bir atari ekranı. Ortak iskelet styles.css'te. */
+
+html[data-tema="synthwave"] {
+    --t-zemin: #0d0620; --t-kart: #1a0d35; --t-kenar: inset 0 0 0 1px rgba(255, 90, 180, .28);
+    --t-vurgu: #ff3d9a; --t-soluk: #b3a0d8; --t-etiket: #ff9a5c;
+    --t-kagit: #ffe9fb; --t-murekkep: #1a0630; --t-cizgi: rgba(190, 130, 255, .22);
+    --s-mavi: #35d6ff; --s-ufuk: 38%;
+}
+
+html[data-tema="synthwave"] {
+    .tema-arka { background: radial-gradient(1px 1px at 40px 60px, #fff 99%, transparent) 0 0 / 230px 190px, radial-gradient(1.5px 1.5px at 150px 130px, #d9b8ff 99%, transparent) 0 0 / 310px 260px, linear-gradient(180deg, #0a0420 0%, #1d0a42 34%, #4a1265 calc(100% - var(--s-ufuk)), #0b0419 calc(100% - var(--s-ufuk))); }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { display: none; }
+    /* dilimli güneş */
+    .tema-arka .s1 {
+        display: block; left: 50%; bottom: calc(var(--s-ufuk) - 6vh); width: min(62vh, 74vw); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; opacity: .8;
+        background: linear-gradient(180deg, #ff9a4d, #ff3d8a 55%, #a01c9c);
+        --dilim: linear-gradient(180deg, #000 44%, transparent 44% 45.5%, #000 45.5% 52%, transparent 52% 54.5%, #000 54.5% 60%, transparent 60% 63.5%, #000 63.5% 68%, transparent 68% 72.5%, #000 72.5% 76%, transparent 76% 81.5%, #000 81.5% 84%, transparent 84%);
+        -webkit-mask: var(--dilim); mask: var(--dilim);
+    }
+    .tema-kahraman .tema-arka .s1 { left: 70%; opacity: .5; }
+    /* dağlar */
+    .tema-arka .s2 { display: block; left: 0; right: 0; bottom: var(--s-ufuk); height: 15vh; background: linear-gradient(180deg, #3b1468, #14072e); clip-path: polygon(0 40%, 6% 12%, 11% 46%, 17% 22%, 24% 72%, 31% 58%, 37% 88%, 50% 96%, 62% 86%, 69% 54%, 75% 70%, 82% 18%, 88% 52%, 94% 8%, 100% 44%, 100% 100%, 0 100%); }
+    /* ufka akan ızgara */
+    .tema-arka .s3 { display: block; left: 0; right: 0; bottom: 0; height: var(--s-ufuk); overflow: hidden; perspective: 34vh; perspective-origin: 50% 0; background: linear-gradient(180deg, #3a0f5c, #0b0419 60%); box-shadow: 0 -2px 0 #ff5fb0, 0 -4px 26px rgba(255, 61, 154, .8); }
+    .tema-arka .s3::before { content: ""; position: absolute; left: -100%; right: -100%; top: 0; height: 240%; transform-origin: 50% 0; transform: rotateX(62deg); background: linear-gradient(90deg, rgba(255, 70, 170, .75) 2px, transparent 2px) 50% 0 / 84px 84px, linear-gradient(180deg, rgba(255, 70, 170, .75) 2px, transparent 2px) 50% 0 / 84px 84px; opacity: .55; }
+
+    .afis-logo .wm-dev, .t-logo .wordmark { --wm: #ffe3f7; filter: drop-shadow(0 3px 0 #ff3d9a) drop-shadow(0 6px 0 #6b1fb0) drop-shadow(0 0 22px rgba(255, 61, 154, .55)); }
+    .t-baslik { color: #ffe3f7; text-shadow: 0 2px 0 #ff3d9a, 0 4px 0 #6b1fb0; }
+    .t-etiket, .t-blok > h2 { color: var(--s-mavi); }
+
+    .foto { rotate: none; padding: 8px; border-radius: 10px; background: linear-gradient(135deg, #ff3d9a, #7a2bd8 50%, #35d6ff); box-shadow: 0 0 34px rgba(255, 61, 154, .4), 0 30px 60px rgba(0, 0, 0, .6); }
+    .foto:hover { rotate: none; }
+    .foto::before { display: none; }
+    .foto img { border-radius: 4px; }
+    .foto figcaption { position: static; display: block; margin-top: 8px; padding: 8px 10px; border-radius: 4px; background: #14072e; font: 600 13px var(--font-mono); color: var(--s-mavi); }
+
+    .btn-afis, .btn-altin { border-radius: 6px; background: linear-gradient(180deg, #ff8ac4, #ff3d9a 48%, #e0217d 52%, #ff5cab); color: var(--t-murekkep); box-shadow: 0 0 0 2px #ffd0ea, 0 0 22px rgba(255, 61, 154, .6); }
+    .btn-afis:hover, .btn-altin:hover { translate: 0 -1px; color: var(--t-murekkep); box-shadow: 0 0 0 2px #fff, 0 0 34px rgba(255, 61, 154, .85); }
+    .btn-afis:active, .btn-altin:active { translate: 0 1px; box-shadow: 0 0 0 2px #ffd0ea; }
+    .btn-cizgi { border-radius: 6px; box-shadow: inset 0 0 0 2px var(--s-mavi); }
+    .t-blok { border-color: var(--t-vurgu); }
+
+    @media (max-width: 760px) { .tema-arka .s1 { bottom: 52%; } .tema-kahraman .tema-arka .s1 { left: 50%; opacity: .22; } }
+    @media (prefers-reduced-motion: no-preference) {
+        .tema-arka .s3::before { animation: t-synth-ak 2.4s linear infinite; }
+        .tema-arka .s1 { animation: t-synth-dogus 1.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+    }
+}
+@keyframes t-synth-ak { to { background-position: 50% 0, 50% 84px; } }
+@keyframes t-synth-dogus { from { opacity: 0; transform: translateY(24vh); } }

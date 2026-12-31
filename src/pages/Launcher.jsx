@@ -4,9 +4,7 @@ import { useAuth } from '../auth.jsx';
 import { ReleaseNotes, formatDate } from '../components.jsx';
 import { KilitliIndir, useIndir } from '../Indir.jsx';
 import Icon from '../icons.jsx';
-import { PRODUCTS } from '../products.js';
 import { TemaGorsel, TemaKahraman } from '../tema.jsx';
-import AracKarti from '../AracKarti.jsx';
 import Wordmark from '../Wordmark.jsx';
 
 /** Launcher sayfası: herkes görür; indirme ve sürüm notları yalnızca üyeye açılır. Arka plan o an açık olan temadan gelir. */
@@ -44,8 +42,8 @@ export default function Launcher() {
                 </>}
                 sag={<TemaGorsel src={asset('img/launcher-0.32.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1280" height="800" yazi={release ? `Oyna ekranı, ${release.tag}` : 'Oyna ekranı'} />}
             />
-            <div className="t-govde">
-                {uye && release?.notes && (
+            {uye && release?.notes && (
+                <div className="t-govde">
                     <section className="t-blok">
                         <h2>Son sürüm</h2>
                         <div>
@@ -53,11 +51,8 @@ export default function Launcher() {
                             <ReleaseNotes text={release.notes} />
                         </div>
                     </section>
-                )}
-                <section className="t-araclar t-araclar-govde" aria-label="Diğer araçlar">
-                    {PRODUCTS.filter(p => p.repo).map(p => <AracKarti key={p.slug} product={p} />)}
-                </section>
-            </div>
+                </div>
+            )}
         </>
     );
 }

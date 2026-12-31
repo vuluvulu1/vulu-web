@@ -3,12 +3,10 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AltSatir } from './Alt.jsx';
 import { api } from './api.js';
 import { useAuth } from './auth.jsx';
-import { productBySlug } from './products.js';
 import Sancak from './Sancak.jsx';
 import { TemaKutu } from './tema.jsx';
 import Kapi from './pages/Kapi.jsx';
 import Launcher from './pages/Launcher.jsx';
-import Product from './pages/Product.jsx';
 import Register from './pages/Register.jsx';
 import AccountLayout from './pages/account/Layout.jsx';
 import Uye from './pages/account/Uye.jsx';
@@ -40,8 +38,6 @@ export default function App() {
         <Routes>
             <Route path="/" element={<Kapi />} />
             <Route path="/launcher" element={<Launcher />} />
-            <Route path="/server-panel" element={<Product product={productBySlug('server-panel')} />} />
-            <Route path="/ftbquests-editor" element={<Product product={productBySlug('ftbquests-editor')} />} />
             <Route path="/giris" element={<Kapi />} />
             <Route path="/kayit" element={<Register />} />
             <Route path="/dogrula" element={<Verify />} />

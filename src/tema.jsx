@@ -11,16 +11,19 @@
 //   vitrin:    camda altın varak yazı, yansıma
 //   neon:      ıslak tuğla duvarda neon tabela                      piksel: 8-bit oyun ekranı, köşeli bulutlar
 //   plan:      mavi teknik çizim, ölçü okları, antet                tebesir: ahşap çerçeveli kara tahta
-//   terminal:  yeşil fosforlu ekran, tarama çizgileri               mantar: raptiyeli mantar pano, yapışkan not
-//   cini:      İznik çinisi karolar, lacivert pano                  uzay:   yıldızlar, halkalı gezegen, gemi ekranı
-//   defter:    çizgili okul defteri, fosforlu kalem (tek açık tema) katman: kat kat kesilmiş kâğıt manzara
+//   terminal:  yeşil fosforlu ekran, tarama çizgileri
+//   uzay:   yıldızlar, halkalı gezegen, gemi ekranı
+//   katman: kat kat kesilmiş kâğıt manzara
 //   marki:     ampullü sinema markisi, kadife perde                 kar:    kış gecesi, yağan kar, karlı pencere
+//   synthwave: dilimli güneş, neon ızgara                           matrix: kod yağmuru
+//   siber:     yağmurlu neon şehir, asit sarısı                     gelecek: hologram halkaları, petek ızgara
+// Bütün temalar koyudur: açık zeminli tema eklenmez (beyaz ekran istenmiyor).
 //
 // Seçim index.html'deki küçük betikte, sayfa çizilmeden önce yapılır ve kökteki data-tema'ya yazılır; temaların bütün
 // biçimi (renkler dahil) html[data-tema=...] altındadır ve tek CSS paketinde gelir. Böylece sunucunun hazırladığı HTML
 // bile ilk karede doğru temayla görünür. Bu listeyi değiştirirsen index.html'dekini de değiştir.
 // Denemek için: ?tema=gazete
-export const TEMALAR = ['serigrafi', 'gazete', 'duvar', 'riso', 'bilet', 'plak', 'pul', 'varak', 'harita', 'vhs', 'fanzin', 'emaye', 'vitrin', 'neon', 'piksel', 'plan', 'tebesir', 'terminal', 'mantar', 'cini', 'uzay', 'defter', 'katman', 'marki', 'kar'];
+export const TEMALAR = ['serigrafi', 'gazete', 'duvar', 'riso', 'bilet', 'plak', 'pul', 'varak', 'harita', 'vhs', 'fanzin', 'emaye', 'vitrin', 'neon', 'piksel', 'plan', 'tebesir', 'terminal', 'uzay', 'katman', 'marki', 'kar', 'synthwave', 'matrix', 'siber', 'gelecek'];
 const SON = 'vulu.tema.son';
 
 /** index.html'deki betik çalışmadıysa (ör. engellendiyse) seçimi burada yapar. */

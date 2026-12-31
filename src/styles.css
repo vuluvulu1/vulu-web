@@ -668,7 +668,7 @@ body { background: var(--sayfa-zemin); }
 .btn-afis::after { content: "↓"; font-weight: 600; }
 .btn-cizgi { display: inline-flex; align-items: center; min-height: 56px; padding: 0 22px; color: var(--t-kagit); font-weight: 600; box-shadow: inset 0 0 0 2px var(--t-cizgi); }
 .btn-cizgi:hover { text-decoration: none; color: var(--t-kagit); box-shadow: inset 0 0 0 2px var(--t-kagit); }
-.btn-afis:focus-visible, .btn-altin:focus-visible, .btn-cizgi:focus-visible, .t-arac:focus-visible, .lb-donem button:focus-visible {
+.btn-afis:focus-visible, .btn-altin:focus-visible, .btn-cizgi:focus-visible, .lb-donem button:focus-visible {
     outline: 2px solid var(--t-vurgu); outline-offset: 4px;
 }
 
@@ -697,19 +697,6 @@ body { background: var(--sayfa-zemin); }
 .t-adimlar li { counter-increment: adim; display: flex; align-items: baseline; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--t-cizgi); }
 .t-adimlar li::before { content: counter(adim, decimal-leading-zero); font: 600 26px/1 var(--font-display); color: var(--t-vurgu); }
 
-/* Diğer araçlar: satır satır */
-.t-araclar { display: grid; }
-.t-araclar-govde { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: 48px; padding-top: clamp(20px, 3vw, 32px); border-top: 2px solid var(--t-kagit); }
-.t-arac { display: grid; grid-template-columns: clamp(96px, 26%, 132px) minmax(0, 1fr) auto; align-items: center; gap: clamp(14px, 2vw, 22px); padding: 14px 0; border-bottom: 1px solid var(--t-cizgi); color: var(--text); }
-.t-arac:hover { text-decoration: none; }
-.t-arac img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; box-shadow: 4px 4px 0 #000; transition: translate .2s ease, box-shadow .2s ease; }
-.t-arac:hover img { translate: -2px -2px; box-shadow: 6px 6px 0 var(--t-vurgu); }
-.t-arac-ad { min-width: 0; }
-.t-arac-ad b { display: block; font: 600 clamp(23px, 2.2vw, 28px)/1.1 var(--font-display); transition: color .2s ease; }
-.t-arac-ad .mono { color: var(--t-soluk); }
-.t-arac:hover .t-arac-ad b { color: var(--t-etiket); }
-.t-ok { color: var(--t-vurgu); font-size: 20px; transition: translate .2s ease; }
-.t-arac:hover .t-ok { translate: 5px 0; }
 
 /* ── Açılış ── */
 @media (prefers-reduced-motion: no-preference) {

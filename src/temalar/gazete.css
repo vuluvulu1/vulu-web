@@ -29,9 +29,7 @@ html[data-tema="gazete"] {
 
     .t-logo .wordmark, .t-baslik { filter: none; text-shadow: none; --wm: var(--t-kagit); }
     .tema-kahraman-sol { border-top: 4px double var(--t-kagit); padding-top: 22px; }
-    .t-blok, .t-araclar-govde { border-top-style: double; border-top-width: 4px; }
-    .t-arac img { box-shadow: 0 0 0 1px var(--t-cizgi); }
-    .t-arac:hover img { translate: none; box-shadow: 0 0 0 1px var(--t-kagit); }
+    .t-blok { border-top-style: double; border-top-width: 4px; }
 
     @media (prefers-reduced-motion: no-preference) {
         .foto { animation: t-giris .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }

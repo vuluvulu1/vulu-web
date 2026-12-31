@@ -3,9 +3,10 @@
  * Renkler temadan (--t-*); sancağın kesimi de temaya göre değişir (--kesim).
  */
 :root { --kesim: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 15px), 0 100%); }                       /* kırlangıç */
-html:is([data-tema="cini"], [data-tema="emaye"], [data-tema="pul"], [data-tema="gazete"], [data-tema="vitrin"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px)); }   /* sivri */
+html:is([data-tema="emaye"], [data-tema="pul"], [data-tema="gazete"], [data-tema="vitrin"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px)); }   /* sivri */
 html:is([data-tema="kar"], [data-tema="katman"], [data-tema="uzay"], [data-tema="plak"], [data-tema="neon"]) { --kesim: inset(0 round 0 0 18px 18px); }   /* yuvarlak */
-html:is([data-tema="plan"], [data-tema="terminal"], [data-tema="defter"], [data-tema="tebesir"], [data-tema="bilet"]) { --kesim: inset(0); }   /* düz */
+html:is([data-tema="plan"], [data-tema="terminal"], [data-tema="matrix"], [data-tema="tebesir"], [data-tema="bilet"]) { --kesim: inset(0); }   /* düz */
+html:is([data-tema="siber"], [data-tema="gelecek"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }   /* kesik köşe */
 html[data-tema="piksel"] { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 12px) calc(100% - 16px), calc(100% - 12px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px)); }
 
 .genel { flex: 1; display: flex; flex-direction: column; position: relative; }

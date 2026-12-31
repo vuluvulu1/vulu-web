@@ -194,28 +194,6 @@ export async function fetchAuthImage(path) {
     return URL.createObjectURL(await res.blob());
 }
 
-const githubCache = new Map();
-
-/** GitHub'daki son sürüm: etiket, tarih ve (eşleşen) indirme dosyası. Alınamazsa null. */
-export function githubRelease(repo, assetPattern) {
-    if (!githubCache.has(repo)) {
-        githubCache.set(repo, fetch(`https://api.github.com/repos/vuluvulu1/${repo}/releases/latest`)
-            .then(res => (res.ok ? res.json() : null))
-            .catch(() => null));
-    }
-    return githubCache.get(repo).then(data => {
-        if (!data) return null;
-        const file = (data.assets || []).find(a => assetPattern.test(a.name));
-        return {
-            tag: data.tag_name,
-            publishedAt: data.published_at,
-            pageUrl: data.html_url,
-            notes: data.body || '',
-            download: file ? { url: file.browser_download_url, name: file.name, size: file.size } : null,
-        };
-    });
-}
-
 /** Sunucudaki son sürümün etiketi (ör. "v0.31.0"; yeni launcher'ın Windows beslemesi); alınamazsa null. */
 export async function latestRelease() {
     try {

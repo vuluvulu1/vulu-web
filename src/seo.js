@@ -3,7 +3,7 @@
 // vulu kapalı bir topluluk: başlıklar ve açıklamalar kısa, tanıtım dili yok.
 
 export const SITE_URL = 'https://vuluvulu.com.tr';
-const OG_IMAGE = `${SITE_URL}/img/og.png`;
+const OG_IMAGE = `${SITE_URL}/img/og-vulu.png`;
 const LICENSE = 'https://www.gnu.org/licenses/agpl-3.0.html';
 
 /** Arama motorlarına açık sayfalar; sitemap.xml ve ön çizim bu listeden üretilir. */
@@ -35,32 +35,6 @@ export const PUBLIC_PAGES = {
     '/liderlik': {
         title: 'Liderlik – vulu',
         description: 'vulu sunucusunun liderlik tablosu.',
-    },
-    '/server-panel': {
-        title: 'vulu Server Panel',
-        description: 'Minecraft sunucusunu bilgisayarında ya da VDS/VPS\'te kurup yönetmek için panel.',
-        jsonLd: app({
-            name: 'vulu Server Panel',
-            url: `${SITE_URL}/server-panel`,
-            category: 'UtilitiesApplication',
-            os: 'Windows, Linux, macOS',
-            image: `${SITE_URL}/img/server-panel.svg`,
-            screenshot: `${SITE_URL}/img/server-panel-shot.webp`,
-            description: 'Minecraft sunucusunu bilgisayarında ya da VDS/VPS\'te kurup yönetmek için panel.',
-        }),
-    },
-    '/ftbquests-editor': {
-        title: 'FTB Quests Editor',
-        description: 'FTB Quests görev kitabını oyun dışında düzenler.',
-        jsonLd: app({
-            name: 'FTB Quests Editor',
-            url: `${SITE_URL}/ftbquests-editor`,
-            category: 'DeveloperApplication',
-            os: 'Windows',
-            image: `${SITE_URL}/img/ftbquests-editor.svg`,
-            screenshot: `${SITE_URL}/img/ftbquests-editor-shot.webp`,
-            description: 'FTB Quests görev kitabını oyun dışında düzenler.',
-        }),
     },
 };
 
