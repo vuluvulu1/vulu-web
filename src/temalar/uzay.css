@@ -43,11 +43,9 @@ html[data-tema="uzay"] {
     .btn-afis:active, .btn-altin:active { translate: 0 5px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 1px #8a3e10, 0 1px 0 #8a3e10; }
     .btn-cizgi { border-radius: 14px; box-shadow: inset 0 0 0 1.5px rgba(159, 194, 255, .45); }
 
-    .t-blok, .t-araclar-govde { border-color: rgba(159, 194, 255, .45); border-width: 1px; }
+    .t-blok { border-color: rgba(159, 194, 255, .45); border-width: 1px; }
     .t-adimlar li::before { color: var(--t-etiket); text-shadow: 0 0 14px rgba(159, 194, 255, .5); }
     .t-kart, .tema-kutu .auth-card { border-radius: 18px; }
-    .t-arac img { border-radius: 10px; box-shadow: 0 0 0 1px rgba(159, 194, 255, .35); }
-    .t-arac:hover img { box-shadow: 0 0 0 1px var(--t-vurgu), 0 0 22px rgba(255, 157, 77, .35); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-uzay-kay 120s linear infinite; }

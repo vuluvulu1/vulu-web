@@ -58,10 +58,8 @@ html[data-tema="plan"] {
     .btn-afis:active, .btn-altin:active { translate: 4px 4px; box-shadow: 0 0 0 1.5px var(--t-vurgu); }
     .btn-cizgi { font-family: var(--font-mono); box-shadow: inset 0 0 0 1.5px var(--t-cizgi); }
 
-    .t-blok, .t-araclar-govde { border-width: 1.5px; border-color: var(--p-cizgi); }
+    .t-blok { border-width: 1.5px; border-color: var(--p-cizgi); }
     .t-adimlar li::before { font-family: var(--font-mono); color: var(--t-vurgu); }
-    .t-arac img { box-shadow: 0 0 0 1.5px var(--p-cizgi); }
-    .t-arac:hover img { box-shadow: 0 0 0 1.5px var(--t-vurgu), 6px 6px 0 var(--t-vurgu); }
 
     @media (prefers-reduced-motion: no-preference) {
         .afis-logo .wm-dev path { stroke-dasharray: 2600; animation: t-plan-ciz 2.2s cubic-bezier(.4, 0, .2, 1) .1s backwards; }

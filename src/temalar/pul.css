@@ -51,7 +51,7 @@ html[data-tema="pul"] {
 
     /* şerit: iki kenarında uçak postası çizgisi */
 
-    .t-blok, .t-araclar-govde { border-top: 6px solid; border-image: var(--u-serit) 6; }
+    .t-blok { border-top: 6px solid; border-image: var(--u-serit) 6; }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s3 { animation: t-damga .45s cubic-bezier(.3, 0, .2, 1.4) 1s backwards; }

@@ -46,8 +46,6 @@ html[data-tema="katman"] {
 
     .t-adimlar li::before { color: var(--t-vurgu); text-shadow: 0 3px 0 #5e2d5c; }
     .t-kart, .tema-kutu .auth-card { border-radius: 12px; box-shadow: var(--t-kenar), 0 4px 0 #120c1e, 0 18px 30px rgba(0, 0, 0, .4); }
-    .t-arac img { border-radius: 6px; box-shadow: 0 3px 0 #120c1e, 0 10px 16px rgba(0, 0, 0, .4); }
-    .t-arac:hover img { translate: 0 -3px; box-shadow: 0 6px 0 #120c1e, 0 14px 20px rgba(0, 0, 0, .4); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-katman-yuksel 1s cubic-bezier(.2, .8, .2, 1) .05s backwards; }

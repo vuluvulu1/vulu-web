@@ -33,7 +33,7 @@ html[data-tema="tebesir"] {
     .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(0 0 2px rgba(244, 211, 94, .4)); }
     .t-baslik { text-shadow: 0 0 3px rgba(238, 241, 234, .55); }
     .t-blok > h2 { color: var(--t-vurgu); }
-    .t-blok, .t-araclar-govde { border-color: rgba(238, 241, 234, .55); border-style: dashed; }
+    .t-blok { border-color: rgba(238, 241, 234, .55); border-style: dashed; }
 
     /* mıknatıslı fotoğraf */
     .foto { rotate: -1.6deg; padding: 0; background: transparent; box-shadow: 0 18px 40px rgba(0, 0, 0, .55); }
@@ -47,8 +47,6 @@ html[data-tema="tebesir"] {
     .btn-cizgi { border-radius: 30px 36px 32px 38px / 36px 30px 38px 32px; box-shadow: inset 0 0 0 2px rgba(238, 241, 234, .4); }
 
     .t-adimlar li::before { color: var(--t-etiket); text-shadow: 0 0 3px rgba(246, 166, 178, .5); }
-    .t-arac img { box-shadow: 0 8px 18px rgba(0, 0, 0, .5); }
-    .t-arac:hover img { box-shadow: 0 0 0 2px var(--t-vurgu), 0 8px 18px rgba(0, 0, 0, .5); }
 
     @media (prefers-reduced-motion: no-preference) {
         .afis-logo .wm-dev { animation: t-yaz 2s cubic-bezier(.5, .1, .3, 1) .1s backwards; }

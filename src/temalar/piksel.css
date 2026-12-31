@@ -52,8 +52,6 @@ html[data-tema="piksel"] {
 
     .t-adimlar li::before { font-family: var(--font-mono); font-weight: 700; color: var(--t-vurgu); text-shadow: 3px 3px 0 #0e0b1e; }
     .t-kart, .tema-kutu .auth-card { box-shadow: var(--p-kenar), 8px 8px 0 4px rgba(14, 11, 30, .55); }
-    .t-arac img { box-shadow: 0 0 0 4px #0e0b1e; }
-    .t-arac:hover img { box-shadow: 0 0 0 4px #0e0b1e, 6px 6px 0 4px var(--t-vurgu); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-piksel-bulut 60s steps(60) infinite alternate; }

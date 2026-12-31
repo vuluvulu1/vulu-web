@@ -1,0 +1,43 @@
+/* Uzak gelecek teması: bir yıldız gemisinin köprüsündeki hologram. Logonun çevresinde ters yönlere dönen ölçü halkaları,
+   petek ızgara ve buz mavisi ışık; ekran görüntüsü köşe işaretli bir hologram paneli. Ortak iskelet styles.css'te. */
+
+html[data-tema="gelecek"] {
+    --t-zemin: #030a14; --t-kart: #0a1a2b; --t-kenar: inset 0 0 0 1px rgba(127, 217, 255, .26);
+    --t-vurgu: #3aa9e0; --t-soluk: #93abc4; --t-etiket: #b3a6ff;
+    --t-kagit: #e6f7ff; --t-murekkep: #021019; --t-cizgi: rgba(127, 217, 255, .2);
+    --g-halka: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' fill='none' stroke='%237fd9ff'%3E%3Cg stroke-width='2' opacity='.6'%3E%3Cpath d='M400 6V30' transform='rotate(0 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(5 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(10 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(15 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(20 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(25 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(30 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(35 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(40 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(45 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(50 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(55 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(60 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(65 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(70 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(75 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(80 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(85 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(90 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(95 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(100 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(105 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(110 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(115 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(120 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(125 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(130 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(135 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(140 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(145 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(150 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(155 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(160 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(165 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(170 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(175 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(180 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(185 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(190 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(195 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(200 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(205 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(210 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(215 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(220 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(225 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(230 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(235 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(240 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(245 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(250 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(255 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(260 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(265 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(270 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(275 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(280 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(285 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(290 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(295 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(300 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(305 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(310 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(315 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(320 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(325 400 400)'/%3E%3Cpath d='M400 6V30' transform='rotate(330 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(335 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(340 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(345 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(350 400 400)'/%3E%3Cpath d='M400 18V30' transform='rotate(355 400 400)'/%3E%3C/g%3E%3Ccircle cx='400' cy='400' r='352' stroke-width='1' opacity='.5'/%3E%3Ccircle cx='400' cy='400' r='330' stroke-width='10' stroke-dasharray='260 90 40 120' opacity='.28'/%3E%3C/svg%3E");
+    --g-halka-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' fill='none' stroke='%23a99bff'%3E%3Ccircle cx='400' cy='400' r='392' stroke-width='3' stroke-dasharray='4 14' opacity='.7'/%3E%3Ccircle cx='400' cy='400' r='360' stroke-width='4' stroke-dasharray='500 230 120 300' opacity='.6'/%3E%3C/svg%3E");
+    --g-petek: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='146' fill='none' stroke='%235fb8e8' stroke-opacity='.17'%3E%3Cpath d='M42 1l41 24v48L42 97 1 73V25zM42 97v48M1 73L-41 97M83 73l42 24M1 25L-41 1M83 25l42-24'/%3E%3C/svg%3E");
+    --g-kose: linear-gradient(#7fd9ff, #7fd9ff);
+}
+
+html[data-tema="gelecek"] {
+    .tema-arka { background: radial-gradient(ellipse 55% 50% at 50% 42%, #0f3a5a, transparent 75%), radial-gradient(ellipse 40% 50% at 100% 100%, rgba(110, 80, 220, .28), transparent 70%), #030a14; }
+    .tema-arka > :where(i:not(.kagit)) { all: unset; position: absolute; display: none; }
+    .tema-arka .kagit { display: none; }
+    .tema-arka .s1 { display: block; inset: 0; background: var(--g-petek) 50% 50% / 84px 146px; -webkit-mask: radial-gradient(ellipse 75% 75% at 50% 45%, transparent 25%, #000); mask: radial-gradient(ellipse 75% 75% at 50% 45%, transparent 25%, #000); }
+    .tema-arka .s2, .tema-arka .s3 { display: block; left: 50%; top: 42%; width: var(--g-boy); height: var(--g-boy); margin: calc(var(--g-boy) / -2) 0 0 calc(var(--g-boy) / -2); --g-boy: min(104vh, 122vw); background: var(--g-halka) center / contain no-repeat; }
+    .tema-arka .s3 { --g-boy: min(76vh, 92vw); background-image: var(--g-halka-2); }
+    .tema-kahraman .tema-arka :is(.s2, .s3) { left: 74%; top: 50%; }
+
+    .afis-logo .wm-dev, .t-logo .wordmark { --wm: #e6f7ff; filter: drop-shadow(0 0 4px rgba(127, 217, 255, .9)) drop-shadow(0 0 30px rgba(58, 169, 224, .7)); }
+    .t-baslik { font: 500 clamp(40px, 5vw, 68px)/1.05 var(--font); letter-spacing: -.02em; text-shadow: 0 0 26px rgba(58, 169, 224, .8); }
+
+    .foto { rotate: none; padding: 14px; box-shadow: 0 0 60px rgba(58, 169, 224, .25);
+        background: var(--g-kose) 0 0 / 34px 2px, var(--g-kose) 0 0 / 2px 34px, var(--g-kose) 100% 0 / 34px 2px, var(--g-kose) 100% 0 / 2px 34px, var(--g-kose) 0 100% / 34px 2px, var(--g-kose) 0 100% / 2px 34px, var(--g-kose) 100% 100% / 34px 2px, var(--g-kose) 100% 100% / 2px 34px, rgba(10, 34, 54, .85); background-repeat: no-repeat; }
+    .foto:hover { rotate: none; }
+    .foto::before { display: none; }
+    .foto figcaption { position: static; display: block; padding-top: 12px; font: 500 13px var(--font-mono); color: #7fd9ff; }
+
+    .btn-afis, .btn-altin { border-radius: 28px 6px 28px 6px; background: linear-gradient(100deg, #7fd9ff, #a99bff); color: var(--t-murekkep); box-shadow: 0 0 28px rgba(127, 190, 255, .45); }
+    .btn-afis:hover, .btn-altin:hover { translate: 0 -1px; color: var(--t-murekkep); box-shadow: 0 0 44px rgba(127, 190, 255, .75); }
+    .btn-afis:active, .btn-altin:active { translate: 0 1px; box-shadow: 0 0 14px rgba(127, 190, 255, .4); }
+    .btn-cizgi { border-radius: 28px 6px 28px 6px; box-shadow: inset 0 0 0 1.5px rgba(127, 217, 255, .6); }
+    .t-blok { border-width: 1px; border-color: rgba(127, 217, 255, .5); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tema-arka .s2 { animation: t-gelecek-don 90s linear infinite; }
+        .tema-arka .s3 { animation: t-gelecek-don 60s linear infinite reverse; }
+    }
+}
+@keyframes t-gelecek-don { to { transform: rotate(360deg); } }

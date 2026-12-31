@@ -32,7 +32,7 @@ html[data-tema="terminal"] {
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.04em; color: var(--t-vurgu); text-shadow: 0 0 10px rgba(77, 255, 124, .7); }
     .t-blok > h2, .lb-kart h2 { font-family: var(--font-mono); font-style: normal; font-weight: 700; color: var(--t-vurgu); text-shadow: 0 0 8px rgba(77, 255, 124, .5); }
     .t-blok > h2::before { content: "# "; opacity: .6; }
-    .t-arac-ad b, .lb-birinci-ad b { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.03em; }
+    .lb-birinci-ad b { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.03em; }
 
     /* pencere: üst çubuklu, çizgi kenarlı */
     .foto { rotate: none; padding: 30px 6px 6px; background: #071409; box-shadow: 0 0 0 1px var(--t-vurgu), 0 0 30px rgba(77, 255, 124, .2); }
@@ -48,10 +48,8 @@ html[data-tema="terminal"] {
     .btn-afis:active, .btn-altin:active { translate: 0 1px; }
     .btn-cizgi { font-family: var(--font-mono); color: var(--t-vurgu); box-shadow: inset 0 0 0 1px var(--t-vurgu); }
 
-    .t-blok, .t-araclar-govde { border-width: 1px; border-color: var(--t-vurgu); }
+    .t-blok { border-width: 1px; border-color: var(--t-vurgu); }
     .t-adimlar li::before { font-family: var(--font-mono); color: var(--t-vurgu); text-shadow: 0 0 8px rgba(77, 255, 124, .6); }
-    .t-arac img { filter: saturate(.3) sepia(.2) hue-rotate(60deg); box-shadow: 0 0 0 1px var(--t-vurgu); }
-    .t-arac:hover img { filter: none; box-shadow: 0 0 0 1px var(--t-vurgu), 0 0 18px rgba(77, 255, 124, .4); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s3::after { animation: t-terminal-imlec 1s steps(1) infinite; }

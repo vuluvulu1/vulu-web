@@ -2,7 +2,7 @@
 
 vulu'nun web sitesi: **https://vuluvulu.com.tr**
 
-vulu kapalı bir topluluktur; site bir giriş ekranıyla açılır. vulu Launcher, vulu Server Panel ve FTB Quests Editor sayfalarını herkes görür, indirmeler üyelere açıktır. Launcher hesabıyla giriş yapınca topluluk da açılır: canlı harita, oyun içi sohbet, mesajlar, ekran görüntüleri, arkadaşlar, paketler ve liderlik tablosu.
+vulu kapalı bir topluluktur; site bir giriş ekranıyla açılır. Launcher sayfasını herkes görür, indirme üyelere açıktır. Launcher hesabıyla giriş yapınca topluluk da açılır: canlı harita, oyun içi sohbet, mesajlar, ekran görüntüleri, arkadaşlar, paketler ve liderlik tablosu.
 
 ## Lisans
 

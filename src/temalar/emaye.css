@@ -59,7 +59,6 @@ html[data-tema="emaye"] {
     .btn-afis:hover, .btn-altin:hover { color: var(--t-murekkep); translate: 0 -1px; box-shadow: inset 0 0 0 3px var(--t-kagit), inset 0 0 0 5px var(--e-koyu), 0 5px 0 var(--e-koyu); }
     .btn-afis:active, .btn-altin:active { translate: 0 3px; box-shadow: inset 0 0 0 3px var(--t-kagit), inset 0 0 0 5px var(--e-koyu), 0 1px 0 var(--e-koyu); }
     .btn-cizgi { border-radius: 999px; color: var(--t-kagit); box-shadow: inset 0 0 0 2px var(--t-kagit); }
-    .t-arac img { border-radius: 6px; }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-kahraman-sol::before { animation: t-emaye-as .8s cubic-bezier(.3, 1.4, .5, 1) backwards; transform-origin: 50% 0; }

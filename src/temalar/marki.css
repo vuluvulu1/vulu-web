@@ -49,7 +49,7 @@ html[data-tema="marki"] {
     .btn-cizgi { box-shadow: inset 0 0 0 2px rgba(255, 207, 106, .5); }
 
     .t-adimlar li::before { color: var(--t-vurgu); text-shadow: 0 0 10px rgba(255, 207, 106, .45); }
-    .t-blok, .t-araclar-govde { border-color: var(--t-vurgu); }
+    .t-blok { border-color: var(--t-vurgu); }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-kahraman-sol::before { animation: t-marki-yan 1.4s steps(1) .1s backwards; }

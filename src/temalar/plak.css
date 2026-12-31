@@ -45,7 +45,6 @@ html[data-tema="plak"] {
     .btn-afis:hover, .btn-altin:hover { background: #f29a3e; color: #1a0e02; translate: none; box-shadow: 0 0 0 4px rgba(232, 134, 42, .25); }
     .btn-afis:active, .btn-altin:active { translate: 0 1px; box-shadow: none; }
     .btn-cizgi { border-radius: 999px; }
-    .t-arac img { border-radius: 0; }
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-kahraman-sag::before { animation: t-plak-cik 1.4s cubic-bezier(.3, 0, .2, 1) .5s backwards, t-plak-don 9s linear 1.9s infinite; }
