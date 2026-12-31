@@ -19,7 +19,7 @@ export default function Register() {
     const [msg, setMsg] = useState(null);
     const [done, setDone] = useState(null);
 
-    if (status === 'in') return <Navigate to="/hesap" replace />;
+    if (status === 'in') return <Navigate to="/" replace />;
 
     const set = key => e => {
         let value = e.target.value;

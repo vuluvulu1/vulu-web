@@ -49,7 +49,7 @@ export default function Uye({ children, sayfa }) {
             <TemaArkaPlan karartma={false} />
             <WorldMap acik={evde} onHazir={setHaritaVar} />
             <header className="uye-ust">
-                <Link to="/hesap" className="brand" aria-label="Haritaya dön"><Wordmark /></Link>
+                <Link to="/" className="brand" aria-label="vulu ana sayfa"><Wordmark /></Link>
                 <div className="uye-sag"><HesapMenusu /></div>
             </header>
             <main id="main">
