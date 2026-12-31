@@ -30,9 +30,8 @@ html[data-tema="terminal"] {
     .t-giris { color: var(--t-kagit); text-shadow: 0 0 6px rgba(77, 255, 124, .35); }
     .t-giris::before { content: "> "; color: var(--t-vurgu); }
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.04em; color: var(--t-vurgu); text-shadow: 0 0 10px rgba(77, 255, 124, .7); }
-    .t-blok > h2, .lb-kart h2 { font-family: var(--font-mono); font-style: normal; font-weight: 700; color: var(--t-vurgu); text-shadow: 0 0 8px rgba(77, 255, 124, .5); }
+    .t-blok > h2 { font-family: var(--font-mono); font-style: normal; font-weight: 700; color: var(--t-vurgu); text-shadow: 0 0 8px rgba(77, 255, 124, .5); }
     .t-blok > h2::before { content: "# "; opacity: .6; }
-    .lb-birinci-ad b { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.03em; }
 
     /* pencere: üst çubuklu, çizgi kenarlı */
     .foto { rotate: none; padding: 30px 6px 6px; background: #071409; box-shadow: 0 0 0 1px var(--t-vurgu), 0 0 30px rgba(77, 255, 124, .2); }

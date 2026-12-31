@@ -40,7 +40,7 @@ html[data-tema="plan"] {
     .t-logo .wordmark path { stroke: var(--p-cizgi); stroke-width: 5px; stroke-linejoin: round; }
     .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: none; }
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 600; letter-spacing: -.03em; text-shadow: none; color: var(--t-kagit); }
-    .t-blok > h2, .lb-kart h2 { font-family: var(--font-mono); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(20px, 2vw, 26px); }
+    .t-blok > h2 { font-family: var(--font-mono); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(20px, 2vw, 26px); }
 
     /* ekran görüntüsü: üstte ve solda ölçü okları */
     .foto { rotate: none; padding: 0; background: transparent; box-shadow: 0 0 0 1.5px var(--p-cizgi); }

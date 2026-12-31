@@ -44,7 +44,7 @@ const FRONT = {
 };
 
 /** Minecraft skin'inin önden görünüşü (launcher'daki önizlemenin sade hâli). */
-export function SkinPreview({ hash, model = 'default', scale = 8 }) {
+export function SkinPreview({ hash, model = 'default', scale = 8, onError }) {
     const ref = useRef(null);
     useEffect(() => {
         const canvas = ref.current;
@@ -78,6 +78,7 @@ export function SkinPreview({ hash, model = 'default', scale = 8 }) {
             }
             part('hat', 4, 0);
         };
+        img.onerror = () => onError?.();
         img.src = api.skinUrl(hash);
     }, [hash, model, scale]);
     return <canvas ref={ref} className="skin-preview" width={16 * scale} height={32 * scale} aria-label="Skin önizlemesi" />;

@@ -83,11 +83,6 @@ html[data-tema="fanzin"] .pencere-ust .t-baslik, .pencere-ust p { margin: 0; fon
 
 /* Liderlik */
 .pencere .lb-ic { max-width: none; padding: 0; }
-.pencere .lb-head { align-items: center; margin-bottom: 26px; }
-.pencere .lb-head .t-meta { margin: 0; }
-.pencere .lb-grid { gap: 36px 40px; }
-.uye .pencere .lb-kart { padding: 0; background: none; box-shadow: none; border: 0; rotate: none; clip-path: none; animation: none; }
-.pencere .lb-kart::before, .pencere .lb-kart::after { display: none; }
 
 /* ── Ana ekran: haritanın üstünde duranlar ── */
 .ev { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
@@ -297,5 +292,4 @@ html[data-tema="fanzin"] .pencere-ust .t-baslik, .pencere-ust p { margin: 0; fon
     .uye:has(.mesajlar.acik) .pencere-ust { display: none; }
     .duvar { grid-template-columns: minmax(0, 1fr); }
     .kare, .kare.buyuk { aspect-ratio: 16 / 10; }
-    .lb-donem button { padding: 0 12px; }
 }
