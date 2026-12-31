@@ -5,7 +5,7 @@ import Icon from './icons.jsx';
 // Resmi olmayan üyelerin baş harfi bu sıcak tonlardan birinin üstünde durur; ad aynı kaldıkça renk de aynı kalır.
 const INITIAL_COLORS = ['#e9a95c', '#9cc3de', '#d98c6a', '#c9a992', '#bfa8d9', '#a7c78a', '#e3c07a', '#8fb3a8'];
 
-function colorOf(username) {
+export function colorOf(username) {
     let h = 0;
     for (const ch of username) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return INITIAL_COLORS[h % INITIAL_COLORS.length];
