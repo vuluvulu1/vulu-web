@@ -38,6 +38,7 @@ export const PRODUCTS = [
         asset: /\.exe$/,
         summary: 'FTB Quests görev kitabını oyun dışında düzenler.',
         platforms: 'Windows · Minecraft 1.18–1.20.1',
+        uyari: 'Hatalarla karşılaşabilirsin.',
         lead: 'Modpack\'in FTB Quests görev kitabını oyunu açmadan düzenler.',
         steps: [
             'Exe\'yi indir ve aç; kurulum gerekmez.',

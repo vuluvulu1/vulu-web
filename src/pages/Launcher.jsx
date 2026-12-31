@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
-import { DOWNLOAD_URL, GITHUB_DOWNLOAD_URL, LINUX_DOWNLOAD_URL, LINUX_GITHUB_DOWNLOAD_URL, LINUX_INSTALL_COMMAND, LINUX_SETUP_FILE, asset, isLinuxDesktop, latestRelease } from '../api.js';
+import { GITHUB_DOWNLOAD_URL, LINUX_INSTALL_COMMAND, LINUX_SETUP_FILE, asset, isLinuxDesktop, latestRelease } from '../api.js';
+import { useAuth } from '../auth.jsx';
 import { ReleaseNotes, formatDate } from '../components.jsx';
+import { KilitliIndir, useIndir } from '../Indir.jsx';
 import Icon from '../icons.jsx';
 import { PRODUCTS } from '../products.js';
 import { TemaGorsel, TemaKahraman } from '../tema.jsx';
 import AracKarti from '../AracKarti.jsx';
 import Wordmark from '../Wordmark.jsx';
 
-/** Launcher sayfası: indirme, son sürüm notları ve diğer araçlar. Arka plan o an açık olan temadan gelir. */
+/** Launcher sayfası: herkes görür; indirme ve sürüm notları yalnızca üyeye açılır. Arka plan o an açık olan temadan gelir. */
 export default function Launcher() {
+    const uye = useAuth().status === 'in';
+    const { indir, busy, hata } = useIndir();
     const [release, setRelease] = useState(null);
     useEffect(() => { latestRelease().then(setRelease); }, []);
     // Önce Windows gösterilir (sayfa sunucuda da aynı çıksın), tarayıcı Linux derse düğme değişir
@@ -22,22 +26,26 @@ export default function Launcher() {
                 sol={<>
                     <h1 className="t-logo"><Wordmark parca="tam" /><span className="sr-only">vulu Launcher</span></h1>
                     <p className="t-giris">Minecraft'ı modlu ya da modsuz oynamak için.</p>
-                    {linux ? <>
-                        <a className="btn-altin" href={LINUX_DOWNLOAD_URL}><Icon name="download" size={20} /> Linux için indir</a>
+                    {!uye ? <>
+                        <KilitliIndir ad="Launcher" />
+                        <p className="t-meta">Windows ve Linux</p>
+                    </> : linux ? <>
+                        <button type="button" className="btn-altin" onClick={() => indir('linux')} disabled={busy}><Icon name="download" size={20} /> Linux için indir</button>
                         <p className="t-meta">{tag} · Linux (x86_64)</p>
                         <p className="t-not">Terminalde tek satırla kur: <code>{LINUX_INSTALL_COMMAND}</code></p>
                         <p className="t-not">Ya da indirilen dosyayı çalıştırılabilir yapıp (<code>chmod +x {LINUX_SETUP_FILE}</code>) aç; kurulum penceresi açılır.</p>
-                        <p className="t-not">İndirme takılırsa <a href={LINUX_GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={DOWNLOAD_URL}>Windows için indir</a></p>
+                        <p className="t-not">İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a> · <button type="button" className="t-link" onClick={() => indir('windows')} disabled={busy}>Windows için indir</button></p>
                     </> : <>
-                        <a className="btn-altin" href={DOWNLOAD_URL}><Icon name="windows" size={20} /> Windows için indir</a>
+                        <button type="button" className="btn-altin" onClick={() => indir('windows')} disabled={busy}><Icon name="windows" size={20} /> Windows için indir</button>
                         <p className="t-meta">{tag} · Windows 10 ve 11</p>
-                        <p className="t-not">SmartScreen uyarırsa Ek bilgi → Yine de çalıştır · İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a> · <a href={LINUX_DOWNLOAD_URL}>Linux için indir</a></p>
+                        <p className="t-not">SmartScreen uyarırsa Ek bilgi → Yine de çalıştır · İndirme takılırsa <a href={GITHUB_DOWNLOAD_URL}>GitHub</a> · <button type="button" className="t-link" onClick={() => indir('linux')} disabled={busy}>Linux için indir</button></p>
                     </>}
+                    {hata && <p className="status error" role="alert">{hata}</p>}
                 </>}
                 sag={<TemaGorsel src={asset('img/launcher-0.32.webp')} alt="vulu Launcher'ın Oyna ekranı" width="1280" height="800" yazi={release ? `Oyna ekranı, ${release.tag}` : 'Oyna ekranı'} />}
             />
             <div className="t-govde">
-                {release?.notes && (
+                {uye && release?.notes && (
                     <section className="t-blok">
                         <h2>Son sürüm</h2>
                         <div>

@@ -37,13 +37,31 @@ html:is([data-tema="terminal"], [data-tema="plan"]) .sancaklar a { font-size: 12
 .afis-orta { flex: 1; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 112px 20px 8px; text-align: center; }
 .afis-logo { --boy: min(660px, 84vw, 66svh); position: relative; width: var(--boy); margin: 0 0 clamp(18px, 3svh, 34px); line-height: 0; }
 .afis-logo .wm-dev { width: 100%; }
-.afis-logo .wm-launcher { width: 58%; margin: calc(var(--boy) * -.27) 0 calc(var(--boy) * -.03) auto; position: relative; }
-.afis-giris { margin: 0 0 22px; font-size: 19px; color: var(--t-kagit); }
-.afis-eylem { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 20px; }
-.afis-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; min-height: 22px; margin: 24px 0 0; font: 500 13px/1.6 var(--font-mono); color: var(--t-kagit); }
-.afis-meta .fire { margin-right: 8px; }
+
+/* ── Giriş ekranı: harfler yazdıkça dolar, girişte vurgu rengi ekranı kaplar ── */
+.kapi .afis-orta { padding-bottom: 24px; }
+.kapi .wm-dev path { transition: fill-opacity .45s ease; }
+/* Teknik çizimde yazı zaten yalnızca çizgidir: dolan harf boyanır */
+html[data-tema="plan"] .kapi .wm-dev path { stroke: var(--p-cizgi) !important; }
+html[data-tema="plan"] .kapi .wm-dev .yanik { fill: var(--p-cizgi) !important; }
+.kapi-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; width: min(740px, 100%); text-align: left; }
+.kapi-form label { flex: 1 1 200px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 600; color: var(--t-kagit); }
+.kapi-form input { width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 0; background: var(--t-kart); color: var(--text); font: 500 17px var(--font); box-shadow: inset 0 0 0 1px var(--t-cizgi), inset 0 -3px 0 var(--t-vurgu); }
+.kapi-form input:focus { outline: 2px solid var(--t-vurgu); outline-offset: 3px; }
+.kapi-durum { min-height: 26px; margin: 20px 0 0; font-size: 15px; color: var(--t-kagit); }
+.kapi-durum a { color: inherit; font-weight: 600; text-decoration: underline; }
+.kapi-durum.hata { font-weight: 600; color: var(--t-etiket); }
+.kapi-perde { position: absolute; z-index: 1; left: 50%; top: 40%; width: 250vmax; height: 250vmax; margin: -125vmax 0 0 -125vmax; background: var(--t-vurgu); rotate: -3deg; scale: 0; pointer-events: none; }
+.kapi.acildi .kapi-perde { scale: 1; }
+.kapi.acildi .kapi-form { visibility: hidden; }
+.kapi.acildi .kapi-durum { font: italic 600 34px/1.2 var(--font-display); color: var(--t-murekkep); }
+.tema-kahraman-sol .btn-altin + .t-not { margin-top: 18px; }
+.t-not:has(+ .btn-altin), .t-not:has(+ .t-dugmeler) { margin-bottom: 18px; }
+.t-link { padding: 0; border: 0; background: none; color: var(--t-etiket); font: inherit; text-decoration: underline; cursor: pointer; }
+button:is(.btn-altin) { border: 0; font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
-    .afis-logo .wm-launcher, .afis-giris, .afis-eylem, .afis-meta { animation: t-giris .7s cubic-bezier(.2, .7, .2, 1) .5s backwards; }
+    .kapi-perde { transition: scale .85s cubic-bezier(.7, 0, .2, 1); }
+    .kapi-form, .kapi-durum { animation: t-giris .7s cubic-bezier(.2, .7, .2, 1) .5s backwards; }
 }
 
 /* ── En alttaki satır ── */
@@ -63,6 +81,7 @@ html:is([data-tema="terminal"], [data-tema="plan"]) .sancaklar a { font-size: 12
     .sancaklar .wordmark { width: 44px; }
     .genel .tema-ust { height: 92px; }
     .afis-orta { padding-top: 100px; }
-    .afis-giris { font-size: 17px; max-width: 17em; }
+    .kapi-form .btn-altin { flex: 1 1 100%; justify-content: center; }
+    :root:is(:not([data-tema]), [data-tema="serigrafi"]) .kapi .tema-arka :is(.s1, .s2) { height: 27%; }
     .alt-satir { gap: 0 20px; }
 }

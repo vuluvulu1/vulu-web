@@ -31,8 +31,9 @@ export function AuthProvider({ children }) {
         setToken(token);
         setStatus('loading');
         const me = await loadMe();
+        if (!me) throw new Error('Giriş yapıldı ama hesabın yüklenemedi. Tekrar dene.');
         // Şifre elimizdeyken mesaj anahtarı da açılır (arka planda); şifre saklanmaz
-        if (me) unlockAfterLogin(me.username, password);
+        unlockAfterLogin(me.username, password);
     }, [loadMe]);
 
     const logout = useCallback(() => {

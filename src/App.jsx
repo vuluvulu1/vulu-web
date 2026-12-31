@@ -6,10 +6,9 @@ import { useAuth } from './auth.jsx';
 import { productBySlug } from './products.js';
 import Sancak from './Sancak.jsx';
 import { TemaKutu } from './tema.jsx';
-import Hub from './pages/Hub.jsx';
+import Kapi from './pages/Kapi.jsx';
 import Launcher from './pages/Launcher.jsx';
 import Product from './pages/Product.jsx';
-import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import AccountLayout from './pages/account/Layout.jsx';
 import Uye from './pages/account/Uye.jsx';
@@ -39,11 +38,11 @@ export default function App() {
 
     const sayfalar = (
         <Routes>
-            <Route path="/" element={<Hub />} />
+            <Route path="/" element={<Kapi />} />
             <Route path="/launcher" element={<Launcher />} />
             <Route path="/server-panel" element={<Product product={productBySlug('server-panel')} />} />
             <Route path="/ftbquests-editor" element={<Product product={productBySlug('ftbquests-editor')} />} />
-            <Route path="/giris" element={<Login />} />
+            <Route path="/giris" element={<Kapi />} />
             <Route path="/kayit" element={<Register />} />
             <Route path="/dogrula" element={<Verify />} />
             <Route path="/hesap" element={<AccountLayout />}>
@@ -79,10 +78,13 @@ export default function App() {
                 {/* Her sayfa değişiminde içerik yumuşakça belirir */}
                 <div className="page-enter" key={pageKey(pathname)}>{sayfalar}</div>
             </main>
-            {pathname !== '/' && <AltSatir />}
+            {!KAPI.test(pathname) && <AltSatir />}
         </div>
     );
 }
+
+/** Giriş ekranı (Kapi.jsx): alt satırı kendi içinde çizer. */
+const KAPI = /^\/(giris\/?)?$/;
 
 /** Geçiş animasyonu için sayfanın kimliği. Yazışmalar arasında geçerken kişi listesi yeniden kurulmasın diye mesajlar tek sayfa sayılır. */
 const pageKey = pathname => pathname.replace(/^(\/hesap\/mesajlar)\/.*/, '$1').replace(/\/$/, '') || '/';
