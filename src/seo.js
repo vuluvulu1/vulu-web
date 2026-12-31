@@ -10,7 +10,7 @@ const LICENSE = 'https://www.gnu.org/licenses/agpl-3.0.html';
 export const PUBLIC_PAGES = {
     '/': {
         title: 'vulu',
-        description: 'vulu Launcher, vulu Server Panel ve FTB Quests Editor.',
+        description: 'vulu topluluğu. Üyeler launcher hesabıyla giriş yapar.',
         jsonLd: {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
@@ -27,7 +27,6 @@ export const PUBLIC_PAGES = {
             url: `${SITE_URL}/launcher`,
             category: 'GameApplication',
             os: 'Windows 10, Windows 11, Linux',
-            download: `${SITE_URL}/releases/rs/vulu.exe`,
             image: `${SITE_URL}/img/logo-512.png`,
             screenshot: `${SITE_URL}/img/launcher-0.32.webp`,
             description: 'vulu\'nun Minecraft launcher\'ı.',
@@ -45,7 +44,6 @@ export const PUBLIC_PAGES = {
             url: `${SITE_URL}/server-panel`,
             category: 'UtilitiesApplication',
             os: 'Windows, Linux, macOS',
-            download: 'https://github.com/vuluvulu1/vulu-server-panel/releases/latest',
             image: `${SITE_URL}/img/server-panel.svg`,
             screenshot: `${SITE_URL}/img/server-panel-shot.webp`,
             description: 'Minecraft sunucusunu bilgisayarında ya da VDS/VPS\'te kurup yönetmek için panel.',
@@ -59,7 +57,6 @@ export const PUBLIC_PAGES = {
             url: `${SITE_URL}/ftbquests-editor`,
             category: 'DeveloperApplication',
             os: 'Windows',
-            download: 'https://github.com/vuluvulu1/vulu-ftbquests-editor/releases/latest',
             image: `${SITE_URL}/img/ftbquests-editor.svg`,
             screenshot: `${SITE_URL}/img/ftbquests-editor-shot.webp`,
             description: 'FTB Quests görev kitabını oyun dışında düzenler.',
@@ -67,18 +64,15 @@ export const PUBLIC_PAGES = {
     },
 };
 
-function app({ name, url, category, os, download, image, screenshot, description }) {
+function app({ name, url, category, os, image, screenshot, description }) {
     return {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name, url, description, image, screenshot,
         applicationCategory: category,
         operatingSystem: os,
-        downloadUrl: download,
         inLanguage: 'tr',
         license: LICENSE,
-        isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
         author: { '@type': 'Organization', name: 'vulu', url: SITE_URL },
     };
 }

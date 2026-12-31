@@ -26,9 +26,10 @@ const PARCA = {
 
 /**
  * El yazısı "vulu" (full ise "vulu Launcher"). Süs olarak çizilir (aria-hidden); başlıklarda yanına .sr-only bir metin eşi konur.
+ * yanan: soldan kaç harfin dolu çizileceği; kalanlar yalnızca çizgidir (giriş ekranı).
  * parca verilirse ("tam", "vulu", "launcher") ortak yükseklik düzeniyle çizilir; murekkep ise altın yerine yazı rengini kullanır.
  */
-export default function Wordmark({ full = false, parca, murekkep = false, className = '' }) {
+export default function Wordmark({ full = false, parca, murekkep = false, yanan = 4, className = '' }) {
     const id = useId().replace(/:/g, '');
     const [glyphs, viewBox] = parca ? PARCA[parca] : full ? PARCA.tam : [GLYPHS.slice(0, 4), '-3 -650 1320 670'];
     // Altın geçiş çizilen parçanın genişliğine yayılır
@@ -46,7 +47,9 @@ export default function Wordmark({ full = false, parca, murekkep = false, classN
                     <stop offset="1" stopColor="#9a5418" />
                 </linearGradient>
             </defs>}
-            {glyphs.map((d, i) => <path key={i} d={d} style={{ fill }} />)}
+            {glyphs.map((d, i) => (yanan < 4
+                ? <path key={i} d={d} className={i < yanan ? 'yanik' : 'sonuk'} style={i < yanan ? { fill } : { fill, fillOpacity: 0, stroke: fill, strokeWidth: 8 }} />
+                : <path key={i} d={d} className="yanik" style={{ fill }} />))}
         </svg>
     );
 }

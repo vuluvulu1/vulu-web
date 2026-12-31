@@ -7,15 +7,11 @@ export const API_URL = (import.meta.env.VITE_API_URL || import.meta.env.BASE_URL
 /** public/ klasöründeki bir dosyanın adresi; site alt klasörde yayınlansa da doğru çalışır. */
 export const asset = path => import.meta.env.BASE_URL + path;
 
-// İndirme düğmeleri API'nin sayacından geçer: sayaç artar, sonra /releases/ altındaki dosyaya yönlendirilir.
-// (Launcher kendi güncellemelerini doğrudan /releases/'ten alır; onlar sayılmaz.)
-export const DOWNLOAD_URL = `${API_URL}/download/windows`;
+// Launcher indirmesi giriş ister: api.downloadLink kısa ömürlü bir bağlantı verir (Indir.jsx).
 // Yedek: her sürüm GitHub'a da yüklenir; vulu sunucusundan indirme takılırsa oradan indirilir (dosya adları sürümlü,
 // bu yüzden son sürümün sayfası)
 export const GITHUB_DOWNLOAD_URL = 'https://github.com/vuluvulu1/vulu-launcher/releases/latest';
 // Linux: kendini kuran tek dosya; çalıştırınca launcher'ı ~/.local/share/vulu altına kurar. Tek satırlık kurulum da var.
-export const LINUX_DOWNLOAD_URL = `${API_URL}/download/linux`;
-export const LINUX_GITHUB_DOWNLOAD_URL = GITHUB_DOWNLOAD_URL;
 export const LINUX_SETUP_FILE = 'vulu-x86_64';
 export const LINUX_INSTALL_COMMAND = 'curl -fsSL https://vuluvulu.com.tr/releases/rs/install.sh | sh';
 
@@ -89,8 +85,8 @@ export const api = {
     resendVerification: email => request('/auth/resend-verification', { method: 'POST', body: { email } }),
     fixRegistrationEmail: (username, password, email) => request('/auth/registration/email', { method: 'POST', body: { username, password, email } }),
     me: () => request('/users/me', { auth: true }),
-    /** Herkese açık sayılar: üye, paket, ekran görüntüsü, çevrimiçi ve oyunda olanlar. */
-    stats: () => request('/stats'),
+    /** tur: 'windows' | 'linux' → { path }: birkaç dakika geçerli indirme adresi (API_URL'ye göre). */
+    downloadLink: tur => request(`/download/${tur}/link`, { method: 'POST', auth: true }),
     avatarUrl: (username, version) => `${API_URL}/users/${encodeURIComponent(username)}/avatar?v=${version}`,
 
     users: () => request('/users', { auth: true }),
