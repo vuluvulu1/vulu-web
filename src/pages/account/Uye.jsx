@@ -9,13 +9,16 @@ import { TemaArkaPlan } from '../../tema.jsx';
 import Wordmark from '../../Wordmark.jsx';
 import WorldMap from './Map.jsx';
 
-// Üye bölümü oyunun kendisi gibi dizilir: ana ekran canlı harita, altta hotbar. Harita dışındaki her bölüm, günün
-// temasının önünde envanter gibi bir pencerede açılır. Pencere Esc ile kapanır, hotbar 1–7 tuşlarıyla da çalışır.
+// Üye bölümü oyunun kendisi gibi dizilir: altta hotbar, harita sekmesinde tam ekran canlı harita. Öteki bölümler günün
+// temasının önünde envanter gibi bir pencerede açılır. İlk sekme karşılama ekranıdır; pencereler Esc ile ona döner,
+// hotbar 1–8 tuşlarıyla da çalışır.
 
-export const EV = /^\/hesap\/?$/;
+const KARSILAMA = /^\/hesap\/?$/;
+const HARITA = /^\/hesap\/harita\/?$/;
 
 const BOLMELER = [
-    { to: '/hesap', ad: 'Harita', icon: 'map', end: true },
+    { to: '/hesap', ad: 'Ana sayfa', icon: 'home', end: true },
+    { to: '/hesap/harita', ad: 'Harita', icon: 'map' },
     { to: '/hesap/akis', ad: 'Akış', icon: 'image' },
     { to: '/hesap/mesajlar', ad: 'Mesajlar', icon: 'chat' },
     { to: '/hesap/sunucu', ad: 'Sunucu', icon: 'server' },
@@ -40,16 +43,16 @@ export default function Uye({ children, sayfa }) {
     const { pathname } = useLocation();
     const { user } = useAuth();
     const [haritaVar, setHaritaVar] = useState(false);
-    const evde = EV.test(pathname);
+    const evde = HARITA.test(pathname);
     useMessagePolling(user.username);
-    useTuslar(evde);
+    useTuslar(!evde && !KARSILAMA.test(pathname));
 
     return (
         <div className={'uye' + (evde ? ' evde' : '') + (haritaVar ? ' haritali' : '')}>
             <TemaArkaPlan karartma={false} />
             <WorldMap acik={evde} onHazir={setHaritaVar} />
             <header className="uye-ust">
-                <Link to="/hesap" className="brand" aria-label="Haritaya dön"><Wordmark /></Link>
+                <Link to="/hesap" className="brand" aria-label="vulu ana sayfa"><Wordmark /></Link>
                 <div className="uye-sag"><HesapMenusu /></div>
             </header>
             <main id="main">
@@ -61,21 +64,22 @@ export default function Uye({ children, sayfa }) {
 }
 
 function Pencere({ pathname, children }) {
+    const karsilama = KARSILAMA.test(pathname);
     const [, baslik, aciklama] = BASLIKLAR.find(([re]) => re.test(pathname)) || [];
     return (
         <section className="pencere">
-            <header className={'pencere-ust' + (baslik ? '' : ' bassiz')}>
+            {!karsilama && <header className={'pencere-ust' + (baslik ? '' : ' bassiz')}>
                 {baslik && <h1 className="t-baslik">{baslik}</h1>}
                 {aciklama && <p>{aciklama}</p>}
-                <Link to="/hesap" className="icon-btn pencere-kapat" aria-label="Kapat, haritaya dön" title="Kapat (Esc)"><Icon name="x" size={22} /></Link>
-            </header>
+                <Link to="/hesap" className="icon-btn pencere-kapat" aria-label="Kapat, ana sayfaya dön" title="Kapat (Esc)"><Icon name="x" size={22} /></Link>
+            </header>}
             <div className="pencere-ic">{children}</div>
         </section>
     );
 }
 
-/** 1–7 hotbar'daki bölümü açar, Esc pencereyi kapatır. Yazı yazarken ve açık bir iletişim kutusu varken karışmaz. */
-function useTuslar(evde) {
+/** 1–8 hotbar'daki bölümü açar, Esc pencereyi kapatır. Yazı yazarken ve açık bir iletişim kutusu varken karışmaz. */
+function useTuslar(kapanir) {
     const navigate = useNavigate();
     useEffect(() => {
         const bas = e => {
@@ -83,12 +87,12 @@ function useTuslar(evde) {
             if (e.target.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open], .menu[open]')) return;
             const bolme = /^[1-9]$/.test(e.key) && BOLMELER[e.key - 1];
             if (bolme) navigate(bolme.to);
-            else if (e.key === 'Escape' && !evde) navigate('/hesap');
+            else if (e.key === 'Escape' && kapanir) navigate('/hesap');
         };
         // Yakalama aşamasında: Esc menüyü kapatırken pencere de kapanmasın
         document.addEventListener('keydown', bas, true);
         return () => document.removeEventListener('keydown', bas, true);
-    }, [evde, navigate]);
+    }, [kapanir, navigate]);
 }
 
 function Hotbar() {
