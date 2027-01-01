@@ -1,8 +1,20 @@
 import { useRef, useState } from 'react';
 import { useAuth } from './auth.jsx';
 
-/** Giriş formunun durumu: giriş ekranı (Kapi.jsx) ve Launcher sayfası aynı formu kullanır. onGirdi başarılı girişten sonra çağrılır. */
-export function useGiris(onGirdi) {
+const SOZLER = {
+    eksik: 'Kullanıcı adı ve şifre gerekli.',
+    bekle: 'Giriş yapılıyor…',
+    yavas: 'Sunucu biraz geç yanıt veriyor, birkaç saniye bekle…',
+    girdi: ad => `Hoş geldin, ${ad}`,
+    hata: err => err.message,
+};
+
+/**
+ * Giriş formunun durumu: giriş ekranı (Kapi.jsx) ve Launcher sayfası aynı formu kullanır. onGirdi başarılı girişten sonra çağrılır.
+ * sozler: ekranın kendi diliyle konuşması için SOZLER'in yerine geçecek metinler (Kraliyet.jsx).
+ */
+export function useGiris(onGirdi, sozler) {
+    const soz = { ...SOZLER, ...sozler };
     const { login } = useAuth();
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -14,17 +26,17 @@ export function useGiris(onGirdi) {
     async function submit(event) {
         event.preventDefault();
         if (busy) return;
-        if (!ad || !password) { setMsg({ text: 'Kullanıcı adı ve şifre gerekli.', error: true }); return; }
+        if (!ad || !password) { setMsg({ text: soz.eksik, error: true }); return; }
         setBusy(true);
-        setMsg({ text: 'Giriş yapılıyor…' });
+        setMsg({ text: soz.bekle });
         try {
             await login(ad, password, {
-                onSlow: () => setMsg({ text: 'Sunucu biraz geç yanıt veriyor, birkaç saniye bekle…' }),
+                onSlow: () => setMsg({ text: soz.yavas }),
             });
-            setMsg({ text: `Hoş geldin, ${ad}` });
+            setMsg({ text: soz.girdi(ad) });
             onGirdi?.();
         } catch (err) {
-            setMsg({ text: err.message, error: true });
+            setMsg({ text: soz.hata(err), error: true });
             if (err.status === 401) setPassword('');
             setBusy(false);
             sifre.current?.focus();

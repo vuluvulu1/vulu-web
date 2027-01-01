@@ -1,0 +1,110 @@
+/*
+ * Kraliyet giriş ekranı (deneme, /kraliyet). Günün temasından bağımsızdır: kendi renklerini .kr üstünde tanımlar.
+ * Oyma yazı, varak, taç, çerçeve ve ceviz dokusu public/img/kraliyet içindeki hazır görsellerdir.
+ */
+.kr {
+    --t-zemin: #1a0d06; --t-kart: #241208; --t-vurgu: #d3a044; --t-etiket: #f0cd7c; --t-kagit: #f1e2c4; --t-murekkep: #241002; --t-soluk: #c4a983; --text: #f6ead2;
+    --boy: min(700px, 84vw, (100svh - 456px) / .507);
+    --cerceve: 40px; --pay: 14px;
+    --ust: calc(var(--cerceve) + var(--pay) + 14px + max(0px, (100svh - 456px - var(--boy) * .507) / 2));
+    --mx: 50%; --my: 34%;
+    position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center;
+    min-height: 100svh; padding: 0 calc(var(--cerceve) + var(--pay)) calc(var(--cerceve) + var(--pay) - 6px); overflow: hidden;
+    background: #120803; color: var(--text); font-family: var(--font-display); perspective: 1800px;
+}
+.kr > * { flex: none; }
+
+/* ── Duvar ── */
+.kr-kanat { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+/* Kapalıyken yalnızca sol kanat (bütün duvar) görünür ki ortada ek yeri belli olmasın; kırpma açılırken başlar */
+.kr-kanat.sol { transform-origin: 0 50%; }
+.kr-kanat.sag { transform-origin: 100% 50%; visibility: hidden; }
+.kr.acildi .kr-kanat.sol { clip-path: inset(0 50% 0 0); }
+.kr.acildi .kr-kanat.sag { clip-path: inset(0 0 0 50%); visibility: visible; }
+/* Kaplama ortadan aynalı: eski mobilyadaki gibi iki yaprak kitap sayfası gibi açılır */
+.kr-ceviz { position: absolute; top: 0; bottom: 0; left: 50%; width: max(50%, 560px); background: url("/img/kraliyet/ceviz.webp") 0 30% / cover; }
+.kr-ceviz.ayna { left: auto; right: 50%; scale: -1 1; }
+.kr-cerceve { position: absolute; inset: var(--pay); border: var(--cerceve) solid transparent; border-image: url("/img/kraliyet/cerceve.webp") 120 / var(--cerceve) round; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .6)); }
+/* Yan panolar: geniş ekranda duvarın boş kalan iki yanına oyulmuş çıtalar */
+.kr-pano { display: none; position: absolute; top: calc(var(--pay) + var(--cerceve) + 30px); bottom: calc(var(--pay) + var(--cerceve) + 30px); width: calc((100% - 940px) / 2 - var(--pay) - var(--cerceve) - 30px); box-shadow: inset 0 0 0 1px rgba(8, 3, 0, .8), inset 1px 2px 0 1px rgba(8, 3, 0, .55), inset 0 0 0 9px rgba(160, 96, 46, .2), inset 0 0 0 10px rgba(8, 3, 0, .75), inset 0 0 0 11px rgba(214, 150, 84, .3), inset 0 14px 34px 8px rgba(8, 3, 0, .55), 0 1px 0 1px rgba(214, 150, 84, .28); }
+.kr-pano.sol { left: calc(var(--pay) + var(--cerceve) + 30px); }
+.kr-pano.sag { right: calc(var(--pay) + var(--cerceve) + 30px); }
+@media (min-width: 1320px) { .kr-pano { display: block; } }
+
+.kr-arma { position: absolute; top: var(--ust); left: 50%; width: var(--boy); aspect-ratio: 1360 / 690; margin-left: calc(var(--boy) / -2); }
+.kr-arma img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kr-arma .kr-tac { inset: auto; top: 6%; left: 39.2%; width: 21.6%; height: auto; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .6)); }
+/* Varak harfin soluna sıfırdan başlayıp el yazısının yönünde yürür */
+.kr-varak { --bas: 4%; --son: 30%; clip-path: inset(0 calc(100% - var(--bas)) 0 0); transition: clip-path .9s cubic-bezier(.3, .1, .2, 1); }
+.kr-varak.dolu { clip-path: inset(0 calc(100% - var(--son)) 0 0); }
+.kr-varak.v2 { --bas: 26%; --son: 56%; } .kr-varak.v3 { --bas: 53%; --son: 76%; } .kr-varak.v4 { --bas: 67.5%; --son: 98%; }
+
+/* Mum: ışığın dışında kalan duvar karanlığa düşer */
+.kr-mum { position: absolute; inset: 0; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 176, 84, .2), rgba(255, 150, 60, .05) 260px, transparent 420px), radial-gradient(circle max(72vmin, 560px) at var(--mx) var(--my), transparent 25%, rgba(14, 5, 1, .34) 65%, rgba(14, 5, 1, .5)); }
+
+/* ── İçerik ── */
+.kr-ic { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--ust) + var(--boy) * .507 + 8px); text-align: center; }
+.kr-soz { margin: 0 0 20px; font: italic 500 27px/1.2 var(--font-display); color: var(--t-etiket); text-shadow: 0 2px 3px rgba(0, 0, 0, .8); }
+.kr-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; width: min(740px, 100%); text-align: left; }
+.kr-form label { flex: 1 1 200px; display: flex; flex-direction: column; gap: 5px; font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--t-kagit); text-shadow: 0 1px 2px #000; }
+/* Oyuk: üstü gölgede, alt kenarı ışık alır */
+.kr-form input { width: 100%; height: 54px; padding: 0 16px; border: 0; border-radius: 0; background: rgba(15, 6, 2, .78); color: var(--text); caret-color: var(--t-etiket); font: 600 22px var(--font-display); box-shadow: inset 0 4px 9px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(0, 0, 0, .7), 0 0 0 1px rgba(211, 160, 68, .5), 0 2px 0 1px rgba(240, 190, 120, .28); }
+.kr-form input:focus { outline: 2px solid var(--t-etiket); outline-offset: 3px; }
+.kr-form input:-webkit-autofill { -webkit-text-fill-color: var(--text); box-shadow: inset 0 0 0 60px #1a0b04, 0 0 0 1px rgba(211, 160, 68, .5); }
+/* Köşeleri içe oyuk pirinç levha */
+.kr-dugme { height: 54px; padding: 0 30px; border: 0; cursor: pointer; color: #2a1202; font: 700 22px var(--font-display); text-shadow: 0 1px 0 rgba(255, 246, 210, .6);
+    background: linear-gradient(178deg, #fbe7ae, #dcae55 22%, #c08a34 55%, #dfb562 82%, #8a5a1c);
+    -webkit-mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) 0 0 / 51% 51% no-repeat, radial-gradient(circle 9px at 100% 0, transparent 97%, #000) 100% 0 / 51% 51% no-repeat, radial-gradient(circle 9px at 0 100%, transparent 97%, #000) 0 100% / 51% 51% no-repeat, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) 100% 100% / 51% 51% no-repeat;
+    mask: radial-gradient(circle 9px at 0 0, transparent 97%, #000) 0 0 / 51% 51% no-repeat, radial-gradient(circle 9px at 100% 0, transparent 97%, #000) 100% 0 / 51% 51% no-repeat, radial-gradient(circle 9px at 0 100%, transparent 97%, #000) 0 100% / 51% 51% no-repeat, radial-gradient(circle 9px at 100% 100%, transparent 97%, #000) 100% 100% / 51% 51% no-repeat;
+    transition: filter .2s; }
+.kr-dugme:hover { filter: brightness(1.12); }
+.kr-dugme:active { filter: brightness(.9); }
+.kr-dugme:focus-visible { box-shadow: inset 0 0 0 3px #2a1202; outline: none; }
+.kr-dugme:disabled { filter: saturate(.6) brightness(.8); cursor: wait; }
+.kr-durum { min-height: 27px; margin: 16px 0 0; font-size: 19px; font-weight: 500; line-height: 1.4; color: var(--t-kagit); text-shadow: 0 1px 2px #000; }
+.kr-durum a { color: var(--t-etiket); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.kr-durum.hata { font-weight: 600; color: #ffb9a0; }
+
+.kr-launcher { display: flex; align-items: center; gap: 18px; width: min(460px, 100%); margin: 14px 0 0; padding: 0 20px 0 0; color: var(--text); text-align: left; background: rgba(15, 6, 2, .5); box-shadow: 0 0 0 1px rgba(211, 160, 68, .32); transition: background .2s; }
+.kr-launcher:hover { text-decoration: none; background: rgba(15, 6, 2, .78); }
+.kr-launcher:focus-visible, .kr-launcher.secili { outline: 2px solid var(--t-etiket); outline-offset: 4px; }
+.kr-tablo { position: relative; flex: none; width: 146px; height: 94px; }
+.kr-tablo img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: cover; }
+.kr-tablo::after { content: ""; position: absolute; inset: 0; border: 15px solid transparent; border-image: url("/img/kraliyet/cerceve.webp") 66 / 11px round; }
+.kr-launcher-yazi { flex: 1; min-width: 0; }
+.kr-launcher .wordmark { --wm: #e9c270; display: block; width: min(200px, 100%); height: auto; margin: -4px 0 -4px; }
+.kr-launcher small { font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--t-kagit); }
+.kr-launcher > svg:last-child { flex: none; color: var(--t-etiket); }
+.kr .alt-satir { margin-top: auto; padding: 14px 0 0; font-size: 15px; font-weight: 500; text-shadow: 0 1px 2px #000; }
+
+/* ── Kabul: duvar ortadan ikiye ayrılır, içeriden ışık vurur ── */
+.kr-isik { position: absolute; z-index: 0; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 42%, #fff3cf, #f3cd7f 38%, #b87a2c 72%, #5c3009); opacity: 0; }
+.kr.acildi .kr-isik { opacity: 1; }
+.kr.acildi :is(.kr-soz, .kr-form, .kr-launcher, .alt-satir) { visibility: hidden; }
+.kr.acildi .kr-durum { position: fixed; z-index: 3; left: 0; right: 0; top: 44svh; margin: 0; padding: 0 20px; font: italic 600 clamp(34px, 5vw, 60px)/1.15 var(--font-display); color: #351703; text-shadow: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .kr-kanat { transition: transform 1.6s cubic-bezier(.6, 0, .25, 1) .5s, filter 1.6s ease .5s; }
+    .kr.acildi .kr-kanat.sol { transform: rotateY(82deg); filter: brightness(.45); }
+    .kr.acildi .kr-kanat.sag { transform: rotateY(-82deg); filter: brightness(.45); }
+    .kr.acildi .kr-durum { animation: kr-belir .7s ease 1.6s backwards; }
+    .kr-ic > * { animation: kr-belir .9s ease .25s backwards; }
+    .kr-tac { animation: kr-tac 1s cubic-bezier(.3, 1, .4, 1) .15s backwards; }
+}
+@media (prefers-reduced-motion: reduce) { .kr.acildi .kr-kanat { visibility: hidden; } .kr-varak { transition: none; } }
+@keyframes kr-belir { from { opacity: 0; } }
+@keyframes kr-tac { from { opacity: 0; transform: translateY(-16px); } }
+
+@media (max-width: 760px) {
+    .kr { --cerceve: 26px; --pay: 6px; --boy: min(78vw, 400px, max(210px, (100svh - 560px) / .507)); --ust: calc(var(--cerceve) + var(--pay) + 16px + max(0px, (100svh - 606px - var(--boy) * .507) / 3)); padding-inline: calc(var(--cerceve) + var(--pay) + 10px); }
+    .kr-soz { margin-bottom: 14px; font-size: 24px; }
+    .kr-form { gap: 12px; }
+    .kr-dugme { flex: 1 1 100%; }
+    .kr-durum { margin-top: 14px; font-size: 18px; }
+    .kr-launcher { gap: 10px; padding-right: 12px; }
+    .kr-tablo { width: 92px; height: 72px; }
+    .kr-launcher > svg:last-child { width: 20px; }
+    .kr-launcher small { font-size: 15.5px; white-space: nowrap; }
+    .kr .alt-satir { gap: 0 16px; font-size: 14px; }
+}
+@media (max-width: 380px) { .kr-launcher small { white-space: normal; line-height: 1.1; } }
