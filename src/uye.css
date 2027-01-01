@@ -150,7 +150,10 @@ html[data-tema="fanzin"] .hg .t-baslik { align-self: flex-start; padding: 0 8px;
 .uye .hg-sunucu h2 { margin: 0 0 -8px; }
 .hg-sunucu .dolu { color: var(--text); font-weight: 600; }
 .hg-sunucu .btn { justify-content: center; }
-.hg-launcher { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 600; color: var(--text); }
+.hg-launcher { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+.uye .hg-launcher h2 { margin: 0; }
+.hg-launcher .btn { justify-content: center; }
+.hg-launcher p { font-size: 14px; }
 
 /* ── Akış: kareler duvarı ── */
 .akis { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; }

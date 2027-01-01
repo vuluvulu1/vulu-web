@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
+import { GirisFormu, useGiris } from '../Giris.jsx';
+import Icon from '../icons.jsx';
 import { TemaArkaPlan, TemaKutu } from '../tema.jsx';
 import Wordmark from '../Wordmark.jsx';
 import { AltSatir } from '../Alt.jsx';
+import { asset } from '../api.js';
 
 const PERDE_MS = 900;   // acilis.css'teki .kapi-perde geçişiyle aynı
 
@@ -15,15 +18,16 @@ const devamAdresi = devam => (typeof devam === 'string' && /^\/(?![/\\])/.test(d
  * kullanıcı adı ilk ikisini, şifre son ikisini doldurur; giriş olunca temanın vurgu rengi ekranı kaplar.
  */
 export default function Kapi() {
-    const { status, login } = useAuth();
+    const { status } = useAuth();
     const navigate = useNavigate();
-    const devam = devamAdresi(useLocation().state?.devam);
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
-    const [busy, setBusy] = useState(false);
+    // Launcher kartına basan kişi girişten sonra doğrudan indirme sayfasına geçer
+    const [indirme, setIndirme] = useState(false);
+    const gelinen = devamAdresi(useLocation().state?.devam);
+    const devam = indirme ? '/launcher' : gelinen;
+    const orta = useRef(null);
     const [acildi, setAcildi] = useState(false);
-    const [msg, setMsg] = useState(null);
-    const sifre = useRef(null);
+    const giris = useGiris(() => setAcildi(true));
+    const { ad, password, busy, msg } = giris;
 
     useEffect(() => {
         if (!acildi) return undefined;
@@ -36,52 +40,38 @@ export default function Kapi() {
     if (!busy && status === 'in') return <Navigate to={devam} replace />;
     if (!busy && status === 'loading') return <TemaKutu><span className="sr-only">Yükleniyor</span></TemaKutu>;
 
-    const ad = username.trim();
-    const yanan = acildi ? 4 : (ad.length > 0) + (ad.length > 2) + (password.length > 0) + (password.length > 3);
-
-    async function submit(event) {
+    function launcherSec(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;   // yeni sekmede açmak isteyene karışma
         event.preventDefault();
-        if (busy) return;
-        if (!ad || !password) { setMsg({ text: 'Kullanıcı adı ve şifre gerekli.', error: true }); return; }
-        setBusy(true);
-        setMsg({ text: 'Giriş yapılıyor…' });
-        try {
-            await login(ad, password, {
-                onSlow: () => setMsg({ text: 'Sunucu biraz geç yanıt veriyor, birkaç saniye bekle…' }),
-            });
-            setMsg({ text: `Hoş geldin, ${ad}` });
-            setAcildi(true);
-        } catch (err) {
-            setMsg({ text: err.message, error: true });
-            if (err.status === 401) setPassword('');
-            setBusy(false);
-            sifre.current?.focus();
-        }
+        setIndirme(true);
+        orta.current?.querySelector(ad ? 'input[type=password]' : 'input')?.focus();
     }
+
+    const yanan = acildi ? 4 : (ad.length > 0) + (ad.length > 2) + (password.length > 0) + (password.length > 3);
 
     return (
         <section className={'afis kapi' + (acildi ? ' acildi' : '')} aria-labelledby="kapi-baslik">
             <TemaArkaPlan karartma={false} />
             <div className="kapi-perde" aria-hidden="true" />
-            <div className="afis-orta">
+            <div className="afis-orta" ref={orta}>
                 <h1 id="kapi-baslik" className="afis-logo">
                     <Wordmark parca="vulu" className="wm-dev" yanan={yanan} />
                     <span className="sr-only">vulu, giriş yap</span>
                 </h1>
-                <form className="kapi-form" onSubmit={submit} noValidate>
-                    <label>
-                        Kullanıcı adı
-                        <input value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck="false" maxLength={32} readOnly={busy} />
-                    </label>
-                    <label>
-                        Şifre
-                        <input ref={sifre} type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} readOnly={busy} />
-                    </label>
-                    <button className="btn-altin" disabled={busy}>Giriş yap</button>
-                </form>
+                <GirisFormu giris={giris} dugme={indirme ? 'Giriş yap ve indir' : undefined} />
                 <p className={'kapi-durum' + (msg?.error ? ' hata' : '')} role={msg?.error ? 'alert' : 'status'}>
                     {msg?.text || <>Hesabın yok mu? <Link to="/kayit">Katılma isteği gönder</Link></>}
                 </p>
+                {!acildi && (
+                    <Link to="/launcher" className={'kapi-launcher' + (indirme ? ' secili' : '')} onClick={launcherSec}>
+                        <img src={asset('img/launcher-0.32.webp')} alt="" width="1280" height="800" />
+                        <span className="kapi-launcher-yazi">
+                            <Wordmark parca="tam" murekkep /><span className="sr-only">vulu Launcher</span>
+                            <small role="status">{indirme ? 'Giriş yapınca indirebilirsin' : 'İndirmek için giriş yap'}</small>
+                        </span>
+                        <Icon name="download" size={24} />
+                    </Link>
+                )}
             </div>
             <AltSatir />
         </section>
