@@ -6,7 +6,7 @@ import { useGiris } from '../Giris.jsx';
 import Icon from '../icons.jsx';
 import Wordmark, { GLYPHS } from '../Wordmark.jsx';
 
-const GECIS_MS = 2200;   // kraliyet.css'teki yürüyüşle aynı
+const GECIS_MS = 2200;   // kraliyet.css'teki geçişle aynı
 
 /** Büyük yazı: harflerin bitiştiği yerlerde çizgiler üst üste binmesin diye yalnızca bütünün dış çizgisi görünür. */
 function Yazi({ yanan }) {
@@ -15,7 +15,7 @@ function Yazi({ yanan }) {
         <svg viewBox="-3 -650 1320 670" aria-hidden="true">
             <defs>
                 <linearGradient id="kr-altin" gradientUnits="userSpaceOnUse" x1="0" y1="-500" x2="1310" y2="0">
-                    <stop offset="0" stopColor="#c9964a" /><stop offset=".48" stopColor="#f3d998" /><stop offset="1" stopColor="#bd873a" />
+                    <stop offset="0" className="y1" /><stop offset=".48" className="y2" /><stop offset="1" className="y3" />
                 </linearGradient>
                 <mask id="kr-cizgi" maskUnits="userSpaceOnUse" x="-20" y="-670" width="1360" height="710">
                     <g fill="none" stroke="#fff" strokeWidth="9">{harfler.map((d, i) => <path key={i} d={d} />)}</g>
@@ -29,19 +29,50 @@ function Yazi({ yanan }) {
     );
 }
 
+/** Günün temasının hareketli sahnesi (src/sahne). Ayrı yüklenir; WebGL yoksa temanın düz zemini kalır. */
+function Sahne({ ad, yanan, acildi }) {
+    const tuval = useRef(null);
+    const sahne = useRef(null);
+    const isik = useRef(0);
+    isik.current = yanan / 4;
+
+    useEffect(() => {
+        if (!ad) return undefined;
+        let bitti = false;
+        const dik = window.innerWidth / window.innerHeight < .8;
+        import('../sahne/cizer.js').then(({ sahneCiz }) => {
+            if (bitti) return;
+            sahne.current = sahneCiz(tuval.current, ad, ad === 'sato' ? asset(`img/kraliyet/salon${dik ? '-dik' : ''}.webp`) : undefined);
+            sahne.current?.isik(isik.current);
+        }).catch(() => { /* sahne yüklenmezse düz zemin kalır, giriş çalışır */ });
+        return () => { bitti = true; sahne.current?.kapat(); sahne.current = null; };
+    }, [ad]);
+    useEffect(() => { sahne.current?.isik(yanan / 4); }, [yanan]);
+    useEffect(() => { if (acildi) sahne.current?.gir(); }, [acildi]);
+
+    return <canvas key={ad} ref={tuval} className="kr-sahne" aria-hidden="true" />;
+}
+
 /**
- * Kraliyet giriş ekranı (deneme, /kraliyet): Kapi.jsx ile aynı yerleşim ve metinler, üst menü yok. Mum ışıklı bir şato
- * salonunun içinde altın "vulu"; yazdıkça harfler dolar, giriş olunca salonun sonundaki kapıya doğru yürünür.
- * Salon bu iş için modellenip ışın izlemeyle çizildi (public/img/kraliyet; sahnenin kaynağı scripts/salon.py).
+ * Hareketli giriş ekranı (deneme, /kraliyet): Kapi.jsx ile aynı yerleşim ve metinler, üst menü yok. Arkada günün
+ * temasının sahnesi oynar; yazdıkça harfler dolar ve sahne aydınlanır, giriş olunca sahne hızlanıp içine çeker.
+ * ?tema=neon gibi bir temayı, ?tema=sato şato salonunu açar.
  */
-export default function Kraliyet() {
+export default function Kraliyet({ tema }) {
     const navigate = useNavigate();
     const [indirme, setIndirme] = useState(false);
     const [acildi, setAcildi] = useState(false);
+    const [secilen, setSecilen] = useState(null);
     const orta = useRef(null);
     const giris = useGiris(() => setAcildi(true));
     const { username, setUsername, password, setPassword, busy, msg, sifre, ad, submit } = giris;
     const devam = indirme ? '/launcher' : '/hesap';
+
+    // Sunucunun hazırladığı HTML temayı bilmez; sahne adı ancak tarayıcıda okunur
+    useEffect(() => {
+        setSecilen(new URLSearchParams(window.location.search).get('tema') === 'sato' ? 'sato' : document.documentElement.dataset.tema || 'serigrafi');
+    }, []);
+    const sahne = tema || secilen;
 
     useEffect(() => {
         if (!acildi) return undefined;
@@ -59,12 +90,8 @@ export default function Kraliyet() {
     const yanan = acildi ? 4 : (ad.length > 0) + (ad.length > 2) + (password.length > 0) + (password.length > 3);
 
     return (
-        <section className={'kr' + (acildi ? ' acildi' : '')} aria-labelledby="kr-baslik">
-            <picture className="kr-salon" aria-hidden="true">
-                <source media="(max-aspect-ratio: 4/5)" srcSet={asset('img/kraliyet/salon-dik.webp')} width="960" height="2000" />
-                <img src={asset('img/kraliyet/salon.webp')} alt="" width="2240" height="1400" fetchPriority="high" />
-            </picture>
-            <div className="kr-golge" aria-hidden="true" />
+        <section className={'kr' + (acildi ? ' acildi' : '')} data-sahne={sahne || undefined} aria-labelledby="kr-baslik">
+            <Sahne ad={sahne} yanan={yanan} acildi={acildi} />
             <div className="kr-orta" ref={orta}>
                 <h1 id="kr-baslik" className="kr-logo">
                     <Yazi yanan={yanan} />
@@ -73,11 +100,11 @@ export default function Kraliyet() {
                 <form className="kr-form" onSubmit={submit} noValidate>
                     <label>
                         Kullanıcı adı
-                        <input value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck="false" maxLength={32} readOnly={busy} />
+                        <span className="kr-kutu"><input value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck="false" maxLength={32} readOnly={busy} /></span>
                     </label>
                     <label>
                         Şifre
-                        <input ref={sifre} type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} readOnly={busy} />
+                        <span className="kr-kutu"><input ref={sifre} type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} readOnly={busy} /></span>
                     </label>
                     <button disabled={busy}>{indirme ? 'Giriş yap ve indir' : 'Giriş yap'}</button>
                 </form>
