@@ -60,7 +60,7 @@ html[data-tema="plan"] .kapi .wm-dev .yanik { fill: var(--p-cizgi) !important; }
 .kapi-launcher img { flex: none; width: auto; height: 92px; margin-left: 2px; aspect-ratio: 16 / 10; object-fit: cover; }
 .kapi-launcher-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .kapi-launcher .wordmark { width: min(196px, 100%); height: auto; margin: -2px 0 -6px; }
-.kapi-launcher small { font-size: 14px; line-height: 1.3; }
+.kapi-launcher small { font-size: 16px; font-weight: 600; line-height: 1.3; }
 .kapi-launcher > svg:last-child { flex: none; color: var(--t-etiket); }
 html[data-tema="terminal"] .kapi-launcher small { font-size: 11px; letter-spacing: -.04em; }
 .tema-kahraman-sol .kapi-form { margin-top: 16px; }
@@ -100,6 +100,7 @@ button:is(.btn-altin) { border: 0; font-family: inherit; cursor: pointer; }
     html[data-tema="kar"] .afis.kapi .tema-arka .s4 { display: none; }
     .kapi .afis-logo { --boy: min(84vw, (100svh - 600px) / .815); }
     .kapi-launcher { gap: 12px; height: 80px; padding-right: 16px; }
+    .kapi-launcher small { font-size: 15px; }
     .kapi-launcher img { width: 104px; height: 76px; }
     .kapi-form .btn-altin { flex: 1 1 100%; justify-content: center; }
     :root:is(:not([data-tema]), [data-tema="serigrafi"]) .kapi .tema-arka :is(.s1, .s2) { height: 27%; }

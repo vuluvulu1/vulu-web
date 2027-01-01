@@ -67,7 +67,7 @@ export default function Kapi() {
                         <img src={asset('img/launcher-0.32.webp')} alt="" width="1280" height="800" />
                         <span className="kapi-launcher-yazi">
                             <Wordmark parca="tam" murekkep /><span className="sr-only">vulu Launcher</span>
-                            <small role="status">{indirme ? 'Giriş yapınca indirebilirsin' : 'Windows ve Linux'}</small>
+                            <small role="status">{indirme ? 'Giriş yapınca indirebilirsin' : 'İndirmek için giriş yap'}</small>
                         </span>
                         <Icon name="download" size={24} />
                     </Link>
