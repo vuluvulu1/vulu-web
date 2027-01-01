@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
+import { GirisFormu, useGiris } from '../Giris.jsx';
+import Icon from '../icons.jsx';
 import { TemaArkaPlan, TemaKutu } from '../tema.jsx';
 import Wordmark from '../Wordmark.jsx';
 import { AltSatir } from '../Alt.jsx';
@@ -15,15 +17,12 @@ const devamAdresi = devam => (typeof devam === 'string' && /^\/(?![/\\])/.test(d
  * kullanıcı adı ilk ikisini, şifre son ikisini doldurur; giriş olunca temanın vurgu rengi ekranı kaplar.
  */
 export default function Kapi() {
-    const { status, login } = useAuth();
+    const { status } = useAuth();
     const navigate = useNavigate();
     const devam = devamAdresi(useLocation().state?.devam);
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
-    const [busy, setBusy] = useState(false);
     const [acildi, setAcildi] = useState(false);
-    const [msg, setMsg] = useState(null);
-    const sifre = useRef(null);
+    const giris = useGiris(() => setAcildi(true));
+    const { ad, password, busy, msg } = giris;
 
     useEffect(() => {
         if (!acildi) return undefined;
@@ -36,28 +35,7 @@ export default function Kapi() {
     if (!busy && status === 'in') return <Navigate to={devam} replace />;
     if (!busy && status === 'loading') return <TemaKutu><span className="sr-only">Yükleniyor</span></TemaKutu>;
 
-    const ad = username.trim();
     const yanan = acildi ? 4 : (ad.length > 0) + (ad.length > 2) + (password.length > 0) + (password.length > 3);
-
-    async function submit(event) {
-        event.preventDefault();
-        if (busy) return;
-        if (!ad || !password) { setMsg({ text: 'Kullanıcı adı ve şifre gerekli.', error: true }); return; }
-        setBusy(true);
-        setMsg({ text: 'Giriş yapılıyor…' });
-        try {
-            await login(ad, password, {
-                onSlow: () => setMsg({ text: 'Sunucu biraz geç yanıt veriyor, birkaç saniye bekle…' }),
-            });
-            setMsg({ text: `Hoş geldin, ${ad}` });
-            setAcildi(true);
-        } catch (err) {
-            setMsg({ text: err.message, error: true });
-            if (err.status === 401) setPassword('');
-            setBusy(false);
-            sifre.current?.focus();
-        }
-    }
 
     return (
         <section className={'afis kapi' + (acildi ? ' acildi' : '')} aria-labelledby="kapi-baslik">
@@ -68,20 +46,11 @@ export default function Kapi() {
                     <Wordmark parca="vulu" className="wm-dev" yanan={yanan} />
                     <span className="sr-only">vulu, giriş yap</span>
                 </h1>
-                <form className="kapi-form" onSubmit={submit} noValidate>
-                    <label>
-                        Kullanıcı adı
-                        <input value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck="false" maxLength={32} readOnly={busy} />
-                    </label>
-                    <label>
-                        Şifre
-                        <input ref={sifre} type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" maxLength={200} readOnly={busy} />
-                    </label>
-                    <button className="btn-altin" disabled={busy}>Giriş yap</button>
-                </form>
+                <GirisFormu giris={giris} />
                 <p className={'kapi-durum' + (msg?.error ? ' hata' : '')} role={msg?.error ? 'alert' : 'status'}>
                     {msg?.text || <>Hesabın yok mu? <Link to="/kayit">Katılma isteği gönder</Link></>}
                 </p>
+                {!acildi && <p className="kapi-launcher"><Icon name="download" size={18} /><span><Link to="/launcher">vulu Launcher</Link>'ı giriş yapınca indirebilirsin.</span></p>}
             </div>
             <AltSatir />
         </section>

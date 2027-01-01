@@ -3,6 +3,7 @@ import { api, asset } from '../../api.js';
 import { useAuth } from '../../auth.jsx';
 import { AuthImage, timeAgo, useLoad, useUsers } from '../../components.jsx';
 import Icon from '../../icons.jsx';
+import { LauncherIndir } from '../../Indir.jsx';
 import { useMessages } from '../../mesaj.js';
 import { playersOn, useFriends, usePresence } from '../../social.js';
 import { Announcement, Online } from './Harita.jsx';
@@ -24,7 +25,7 @@ export default function Home() {
             <aside className="hg-yan">
                 <Sunucu />
                 <Online users={users} />
-                <Link className="hg-launcher" to="/launcher"><Icon name="download" size={20} /> Launcher'ı indir</Link>
+                <LauncherIndir />
             </aside>
         </div>
     );

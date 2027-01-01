@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { GITHUB_DOWNLOAD_URL, LINUX_INSTALL_COMMAND, LINUX_SETUP_FILE, asset, isLinuxDesktop, latestRelease } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { ReleaseNotes, formatDate } from '../components.jsx';
-import { KilitliIndir, useIndir } from '../Indir.jsx';
+import { GirisFormu, useGiris } from '../Giris.jsx';
+import { useIndir } from '../Indir.jsx';
 import Icon from '../icons.jsx';
 import { TemaGorsel, TemaKahraman } from '../tema.jsx';
 import Wordmark from '../Wordmark.jsx';
 
-/** Launcher sayfası: herkes görür; indirme ve sürüm notları yalnızca üyeye açılır. Arka plan o an açık olan temadan gelir. */
+/** Launcher sayfası: herkes görür; indirme ve sürüm notları yalnızca üyeye açılır, ziyaretçi aynı yerde giriş yapar. Arka plan o an açık olan temadan gelir. */
 export default function Launcher() {
     const uye = useAuth().status === 'in';
+    const giris = useGiris();
     const { indir, busy, hata } = useIndir();
     const [release, setRelease] = useState(null);
     useEffect(() => { latestRelease().then(setRelease); }, []);
@@ -25,8 +28,11 @@ export default function Launcher() {
                     <h1 className="t-logo"><Wordmark parca="tam" /><span className="sr-only">vulu Launcher</span></h1>
                     <p className="t-giris">Minecraft'ı modlu ya da modsuz oynamak için.</p>
                     {!uye ? <>
-                        <KilitliIndir ad="Launcher" />
-                        <p className="t-meta">Windows ve Linux</p>
+                        <p className="t-meta">Windows ve Linux · İndirmek için giriş yap</p>
+                        <GirisFormu giris={giris} />
+                        <p className={'t-not' + (giris.msg?.error ? ' hata' : '')} role={giris.msg?.error ? 'alert' : 'status'}>
+                            {giris.msg?.text || <>Yalnızca vulu üyelerine açık. <Link to="/kayit">Katılma isteği gönder</Link></>}
+                        </p>
                     </> : linux ? <>
                         <button type="button" className="btn-altin" onClick={() => indir('linux')} disabled={busy}><Icon name="download" size={20} /> Linux için indir</button>
                         <p className="t-meta">{tag} · Linux (x86_64)</p>
