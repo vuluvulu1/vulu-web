@@ -31,9 +31,7 @@ html[data-tema="neon"] {
     .tema-arka .s3::before { content: "AÇIK"; }
 
     /* neon boru: açık renk çekirdek, renkli ışıma */
-    .afis-logo .wm-dev { --wm: #ffe3f6; filter: drop-shadow(0 0 2px var(--n-pembe)) drop-shadow(0 0 10px var(--n-pembe)) drop-shadow(0 0 34px rgba(255, 79, 191, .7)); }
     .t-logo .wordmark { --wm: #ffe3f6; filter: drop-shadow(0 0 2px var(--n-pembe)) drop-shadow(0 0 10px var(--n-pembe)) drop-shadow(0 0 34px rgba(255, 79, 191, .7)); }
-    .afis-logo .wm-launcher { --wm: #dffcff; filter: drop-shadow(0 0 2px var(--n-mavi)) drop-shadow(0 0 12px var(--n-mavi)); }
     .t-baslik { font-style: normal; color: #ffe3f6; text-shadow: 0 0 4px var(--n-pembe), 0 0 18px var(--n-pembe), 0 0 40px rgba(255, 79, 191, .6); }
     .t-etiket, .t-blok > h2 { color: var(--n-mavi); text-shadow: 0 0 10px rgba(79, 243, 255, .5); }
 
@@ -54,7 +52,6 @@ html[data-tema="neon"] {
     .t-adimlar li::before { color: var(--n-pembe); text-shadow: 0 0 10px rgba(255, 79, 191, .7); }
 
     @media (prefers-reduced-motion: no-preference) {
-        .afis-logo .wm-dev { animation: t-neon-yan 2.4s steps(1) .2s backwards, t-neon-titre 9s steps(1) 4s infinite; }
         .t-logo .wordmark { animation: t-neon-yan 2.4s steps(1) .2s backwards, t-neon-titre 9s steps(1) 4s infinite; }
     }
 }

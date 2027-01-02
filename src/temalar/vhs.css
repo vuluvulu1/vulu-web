@@ -31,7 +31,6 @@ html[data-tema="vhs"] {
         --wm: var(--t-kagit);
         filter: drop-shadow(3px 3px 0 var(--x-2)) drop-shadow(3px 3px 0 var(--x-3)) drop-shadow(3px 3px 0 var(--x-4)) drop-shadow(3px 3px 0 var(--x-5)) drop-shadow(5px 5px 0 #000);
     }
-    .afis-logo .wm-launcher { --wm: var(--x-1); filter: drop-shadow(3px 3px 0 var(--x-4)) drop-shadow(2px 2px 0 #000); }
     .t-baslik { color: var(--t-kagit); text-shadow: 3px 3px 0 var(--x-2), 6px 6px 0 var(--x-3), 9px 9px 0 var(--x-4), 12px 12px 0 var(--x-5); }
 
     /* tüplü ekran: koyu çerçeve, yuvarlak köşeler, tarama çizgileri ve kayan parazit */

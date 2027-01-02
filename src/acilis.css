@@ -1,10 +1,10 @@
 /*
- * Herkese açık sayfaların iskeleti: üstten sarkan sancak menüsü, tek ekranlık ana sayfa, en alttaki satır.
+ * Herkese açık sayfaların iskeleti: üstten sarkan sancak menüsü, Launcher sayfasındaki giriş formu, en alttaki satır.
  * Renkler temadan (--t-*); sancağın kesimi de temaya göre değişir (--kesim).
  */
 :root { --kesim: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 15px), 0 100%); }                       /* kırlangıç */
-html:is([data-tema="emaye"], [data-tema="pul"], [data-tema="gazete"], [data-tema="vitrin"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px)); }   /* sivri */
-html:is([data-tema="kar"], [data-tema="katman"], [data-tema="uzay"], [data-tema="plak"], [data-tema="neon"]) { --kesim: inset(0 round 0 0 18px 18px); }   /* yuvarlak */
+html:is([data-tema="emaye"], [data-tema="katedral"], [data-tema="sato"], [data-tema="pul"], [data-tema="gazete"], [data-tema="vitrin"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px)); }   /* sivri */
+html:is([data-tema="kar"], [data-tema="katman"], [data-tema="uzay"], [data-tema="okyanus"], [data-tema="neon"]) { --kesim: inset(0 round 0 0 18px 18px); }   /* yuvarlak */
 html:is([data-tema="plan"], [data-tema="terminal"], [data-tema="matrix"], [data-tema="tebesir"], [data-tema="bilet"]) { --kesim: inset(0); }   /* düz */
 html:is([data-tema="siber"], [data-tema="gelecek"]) { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }   /* kesik köşe */
 html[data-tema="piksel"] { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 12px) calc(100% - 16px), calc(100% - 12px) calc(100% - 8px), calc(100% - 24px) calc(100% - 8px), calc(100% - 24px) 100%, 24px 100%, 24px calc(100% - 8px), 12px calc(100% - 8px), 12px calc(100% - 16px), 0 calc(100% - 16px)); }
@@ -33,51 +33,20 @@ html[data-tema="piksel"] { --kesim: polygon(0 0, 100% 0, 100% calc(100% - 16px),
 
 html:is([data-tema="terminal"], [data-tema="plan"]) .sancaklar a { font-size: 12px; letter-spacing: -.04em; }
 
-/* ── Ana sayfa: tek ekran ── */
-.afis { display: flex; flex-direction: column; min-height: 100svh; background: var(--sayfa-zemin); }
-.afis-orta { flex: 1; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 112px 20px 8px; text-align: center; }
-.afis-logo { --boy: min(660px, 84vw, 66svh); position: relative; width: var(--boy); margin: 0 0 clamp(18px, 3svh, 34px); line-height: 0; }
-.afis-logo .wm-dev { width: 100%; }
-
-/* ── Giriş ekranı: harfler yazdıkça dolar, girişte vurgu rengi ekranı kaplar ── */
-.afis.kapi .afis-orta { padding-bottom: 14px; }
-.kapi .afis-logo { --boy: min(660px, 84vw, (100svh - 440px) / .815); margin-bottom: calc(var(--boy) * -.08); }   /* yazının altındaki boş kuyruk payını kapatır; ekran tek sayfada kalır */
-.kapi .wm-dev path { transition: fill-opacity .45s ease; }
-/* Teknik çizimde yazı zaten yalnızca çizgidir: dolan harf boyanır */
-html[data-tema="plan"] .kapi .wm-dev path { stroke: var(--p-cizgi) !important; }
-html[data-tema="plan"] .kapi .wm-dev .yanik { fill: var(--p-cizgi) !important; }
+/* ── Giriş formu (Launcher sayfası) ── */
 .kapi-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; width: min(740px, 100%); text-align: left; }
 .kapi-form label { flex: 1 1 200px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 600; color: var(--t-kagit); }
 .kapi-form input { width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 0; background: var(--t-kart); color: var(--text); font: 500 17px var(--font); box-shadow: inset 0 0 0 1px var(--t-cizgi), inset 0 -3px 0 var(--t-vurgu); }
 .kapi-form input:focus { outline: 2px solid var(--t-vurgu); outline-offset: 3px; }
-.kapi-durum { min-height: 26px; margin: 20px 0 0; font-size: 15px; color: var(--t-kagit); }
-.kapi-durum a { color: inherit; font-weight: 600; text-decoration: underline; }
-.kapi-durum.hata { font-weight: 600; color: var(--t-etiket); }
-/* Launcher kartı: basılınca seçilir, girişten sonra indirme sayfası açılır */
-.kapi-launcher { display: flex; align-items: center; gap: 18px; width: min(480px, 100%); height: 96px; margin: 16px 0 0; padding-right: 22px; overflow: hidden; background: var(--t-kart); color: var(--text); text-align: left; box-shadow: inset 0 0 0 2px var(--t-vurgu), 0 12px 28px rgba(0, 0, 0, .4); transition: translate .2s, box-shadow .2s; }
-.kapi-launcher:hover { text-decoration: none; translate: 0 -3px; box-shadow: inset 0 0 0 2px var(--t-vurgu), 0 18px 34px rgba(0, 0, 0, .5); }
-.kapi-launcher:focus-visible, .kapi-launcher.secili { outline: 2px solid var(--t-vurgu); outline-offset: 3px; }
-.kapi-launcher img { flex: none; width: auto; height: 92px; margin-left: 2px; aspect-ratio: 16 / 10; object-fit: cover; }
-.kapi-launcher-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.kapi-launcher .wordmark { width: min(196px, 100%); height: auto; margin: -2px 0 -6px; }
-.kapi-launcher small { font-size: 16px; font-weight: 600; line-height: 1.3; }
-.kapi-launcher > svg:last-child { flex: none; color: var(--t-etiket); }
-html[data-tema="terminal"] .kapi-launcher small { font-size: 11px; letter-spacing: -.04em; }
 .tema-kahraman-sol .kapi-form { margin-top: 16px; }
 .tema-kahraman-sol .kapi-form label { flex-basis: 170px; }
 .tema-kahraman-sol .kapi-form + .t-not { margin-top: 16px; }
 .t-not.hata { font-weight: 600; color: var(--t-etiket); }
-.kapi-perde { position: absolute; z-index: 1; left: 50%; top: 40%; width: 250vmax; height: 250vmax; margin: -125vmax 0 0 -125vmax; background: var(--t-vurgu); rotate: -3deg; scale: 0; pointer-events: none; }
-.kapi.acildi .kapi-perde { scale: 1; }
-.kapi.acildi .kapi-form { visibility: hidden; }
-.kapi.acildi .kapi-durum { font: italic 600 34px/1.2 var(--font-display); color: var(--t-murekkep); }
 .tema-kahraman-sol .btn-altin + .t-not { margin-top: 18px; }
 .t-not:has(+ .btn-altin), .t-not:has(+ .t-dugmeler) { margin-bottom: 18px; }
 .t-link { padding: 0; border: 0; background: none; color: var(--t-etiket); font: inherit; text-decoration: underline; cursor: pointer; }
 button:is(.btn-altin) { border: 0; font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
-    .kapi-perde { transition: scale .85s cubic-bezier(.7, 0, .2, 1); }
-    .kapi :is(.kapi-form, .kapi-durum, .kapi-launcher) { animation: t-giris .7s cubic-bezier(.2, .7, .2, 1) .5s backwards; }
 }
 
 /* ── En alttaki satır ── */
@@ -96,13 +65,6 @@ button:is(.btn-altin) { border: 0; font-family: inherit; cursor: pointer; }
     .sancaklar a.active { height: 100px; padding-top: 16px; }
     .sancaklar .wordmark { width: 44px; }
     .genel .tema-ust { height: 92px; }
-    .afis-orta { padding-top: 100px; }
-    html[data-tema="kar"] .afis.kapi .tema-arka .s4 { display: none; }
-    .kapi .afis-logo { --boy: min(84vw, (100svh - 600px) / .815); }
-    .kapi-launcher { gap: 12px; height: 80px; padding-right: 16px; }
-    .kapi-launcher small { font-size: 15px; }
-    .kapi-launcher img { width: 104px; height: 76px; }
     .kapi-form .btn-altin { flex: 1 1 100%; justify-content: center; }
-    :root:is(:not([data-tema]), [data-tema="serigrafi"]) .kapi .tema-arka :is(.s1, .s2) { height: 27%; }
     .alt-satir { gap: 0 20px; }
 }

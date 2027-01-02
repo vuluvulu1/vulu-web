@@ -59,8 +59,6 @@ html[data-tema="bilet"] {
     .btn-cizgi { -webkit-mask: var(--b-yan-oyuk); mask: var(--b-yan-oyuk); --b-oyuk: 9px; padding: 0 30px; }
 
     /* dev "vulu" sert gölgeli altın */
-    .afis .tema-arka .s1 { left: 11%; top: 60%; }
-    .afis-logo .wm-dev { filter: drop-shadow(8px 8px 0 #000); }
 
     /* şerit: iki kenarı delikli kâğıt şerit */
 

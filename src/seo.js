@@ -54,7 +54,6 @@ function app({ name, url, category, os, image, screenshot, description }) {
 /** Arama motorlarına kapalı uygulama sayfaları için genel başlıklar. */
 const PRIVATE_TITLES = [
     [/^\/giris$/, 'Giriş yap – vulu'],
-    [/^\/kraliyet\/?$/, 'vulu'],
     [/^\/kayit$/, 'Katıl – vulu'],
     [/^\/dogrula$/, 'E-posta doğrulama – vulu'],
     [/^\/hesap\/admin$/, 'Admin – vulu'],

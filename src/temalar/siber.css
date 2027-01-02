@@ -45,7 +45,6 @@ html[data-tema="siber"] {
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s3 { animation: t-siber-yagmur .9s linear infinite; }
-        .afis-logo .wm-dev { animation: t-siber-kay 7s steps(1) 2s infinite; }
     }
     @media (max-width: 760px) { .tema-kahraman .tema-arka .s5 { background: rgba(8, 9, 16, .6); } .tema-arka .s4 { display: none; } .tema-arka :is(.s1, .s2) { transform: scale(.7); transform-origin: 50% 100%; left: -25%; right: -25%; } }
 }

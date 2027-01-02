@@ -23,10 +23,8 @@ html[data-tema="terminal"] {
     .tema-arka .s3::before { content: "vulu@sunucu:~$ ./baslat"; }
     .tema-arka .s3::after { content: "█"; margin-left: 6px; color: var(--t-vurgu); }
 
-    .afis-logo .wm-dev { --wm: var(--t-vurgu); filter: drop-shadow(0 0 6px rgba(77, 255, 124, .8)) drop-shadow(0 0 24px rgba(77, 255, 124, .35)); }
 
     .t-logo .wordmark { --wm: var(--t-vurgu); filter: drop-shadow(0 0 6px rgba(77, 255, 124, .8)) drop-shadow(0 0 24px rgba(77, 255, 124, .35)); }
-    .afis-logo .wm-launcher { --wm: var(--t-etiket); filter: drop-shadow(0 0 6px rgba(180, 255, 198, .6)); }
     .t-giris { color: var(--t-kagit); text-shadow: 0 0 6px rgba(77, 255, 124, .35); }
     .t-giris::before { content: "> "; color: var(--t-vurgu); }
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.04em; color: var(--t-vurgu); text-shadow: 0 0 10px rgba(77, 255, 124, .7); }
@@ -52,7 +50,6 @@ html[data-tema="terminal"] {
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s3::after { animation: t-terminal-imlec 1s steps(1) infinite; }
-        .afis-logo .wm-dev { animation: t-terminal-ac .9s steps(8) .1s backwards; }
     }
 }
 @keyframes t-terminal-imlec { 50% { opacity: 0; } }

@@ -28,11 +28,7 @@ html[data-tema="piksel"] {
     }
 
     /* logo: kalın, basamaklı piksel gölge */
-    .afis .tema-arka .s3 { translate: 0 62%; }
-    .afis .alt-satir { color: var(--t-kagit); }
-    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: drop-shadow(6px 0 0 #0e0b1e) drop-shadow(0 6px 0 #0e0b1e) drop-shadow(6px 6px 0 #e0524a); }
     .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(6px 0 0 #0e0b1e) drop-shadow(0 6px 0 #0e0b1e) drop-shadow(6px 6px 0 #e0524a); }
-    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(4px 4px 0 #0e0b1e); }
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.04em; text-shadow: 6px 6px 0 #0e0b1e; }
     .t-blok > h2 { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: -.02em; }
 
@@ -56,7 +52,6 @@ html[data-tema="piksel"] {
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s1 { animation: t-piksel-bulut 60s steps(60) infinite alternate; }
         .tema-arka .s2 { animation: t-piksel-bulut 80s steps(80) infinite alternate-reverse; }
-        .afis-logo .wm-dev { animation: t-piksel-dus .7s steps(6) .1s backwards; }
     }
 }
 @keyframes t-piksel-bulut { to { translate: 120px 0; } }

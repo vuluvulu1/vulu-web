@@ -54,7 +54,7 @@ export function sahneCiz(tuval, ad, resimYolu) {
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const u = Object.fromEntries(['boyut', 'fare', 't', 'giris', 'isik', 'resimBoy'].map(k => [k, gl.getUniformLocation(program, k)]));
 
-    const hareketsiz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hareketsiz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let kare = 0, olcek = 1, son = 0, yavas = 0, sure = 6 + Math.random() * 20, hazir = !resimYolu, kapali = false;
     const hedef = { giris: 0, isik: 0, x: 0, y: 0 }, simdi = { ...hedef };
 
@@ -82,9 +82,13 @@ export function sahneCiz(tuval, ad, resimYolu) {
         if (gecen < 14) return;
         son = ms;
         const dt = Math.min(gecen, 60) / 1000;
-        // Birkaç saniye üst üste yavaşsa çözünürlük düşer
-        yavas = gecen > 36 && gecen < 400 ? yavas + 1 : Math.max(0, yavas - .5);
-        if (yavas > 20 && olcek > .42) { olcek *= .78; yavas = 0; boyutla(); }
+        // Kareler gecikiyorsa önce çözünürlük düşer; en düşükte bile ağırsa sahne tek kare olarak durur
+        yavas = gecen > 36 && gecen < 2000 ? yavas + (gecen > 120 ? 5 : 1) : Math.max(0, yavas - .5);
+        if (yavas > 20) {
+            yavas = 0;
+            if (olcek > .42) { olcek *= gecen > 120 ? .55 : .78; boyutla(); }
+            else if (gecen > 90) { hareketsiz = true; cancelAnimationFrame(kare); boya(); return; }
+        }
         for (const k in hedef) simdi[k] += (hedef[k] - simdi[k]) * Math.min(1, dt * (k === 'giris' ? 1.8 : 3));
         sure += dt * (1 + simdi.giris * 3.5);   // girişte sahne hızlanır
         boya();

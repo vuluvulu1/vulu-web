@@ -1,11 +1,13 @@
 // Herkese açık sayfaların teması. Her sayfa yüklenişinde temalardan biri rastgele seçilir (bir önceki ziyarettekinden
-// farklı); site içinde gezinirken değişmez. Temalar aynı "afiş" iskeletini (ana sayfadaki Afis, uygulama sayfalarındaki
-// TemaKahraman) farklı basılı işler ve malzemeler gibi giydirir. Serigrafi varsayılandır (sunucuda hazırlanan HTML de
-// onu gösterir); her temanın biçimi src/temalar/<ad>.css'te, ortak iskelet styles.css'te:
-//   serigrafi: turuncu baskı bloğu, bantla yapıştırılmış fotoğraf   gazete: mürekkep logo, çift çizgiler, sütunlar
-//   duvar:     beton duvarda yırtık afişler                          riso:   kaymış iki renk mürekkep, kumlu baskı
-//   bilet:     delikli, koçanlı bilet                                plak:   kapaktan çıkan, dönen plak
-//   pul:       zarf, posta pulu, damga                               varak:  siyah karton üstünde altın yaldız
+// farklı); site içinde gezinirken değişmez. Giriş ekranında temanın hareketli sahnesi oynar (src/sahne, renkleri kapi.css);
+// öteki sayfalarda temalar aynı iskeleti (TemaKahraman, TemaKutu, üye penceresi) farklı malzemeler gibi giydirir. Her
+// temanın biçimi src/temalar/<ad>.css'te, ortak iskelet styles.css'te:
+//   katedral: renkli camlı gotik katedral                            okyanus: derin deniz, denizanaları
+//   lav:      lav ırmaklı mağara                                     firtina: fırtınalı denizde fener
+//   sato:     mum ışıklı şato salonu (bu beşinin ortak biçimi temalar/dunyalar.css'te)
+//   gazete:   mürekkep logo, çift çizgiler, sütunlar                 duvar:   beton duvarda yırtık afişler
+//   bilet:    delikli, koçanlı bilet
+//   pul:      zarf, posta pulu, damga                                varak:   siyah karton üstünde altın yaldız
 //   harita:    eş yükselti çizgileri, rota, iğne                    vhs:    kaset kapağı şeritleri, ekran çizgileri
 //   fanzin:    fotokopi, fosforlu kalem, zımba                       emaye:  vidalı emaye tabela
 //   vitrin:    camda altın varak yazı, yansıma
@@ -14,7 +16,7 @@
 //   terminal:  yeşil fosforlu ekran, tarama çizgileri
 //   uzay:   yıldızlar, halkalı gezegen, gemi ekranı
 //   katman: kat kat kesilmiş kâğıt manzara
-//   marki:     ampullü sinema markisi, kadife perde                 kar:    kış gecesi, yağan kar, karlı pencere
+//   kar:    kış gecesi, yağan kar, karlı pencere
 //   synthwave: dilimli güneş, neon ızgara                           matrix: kod yağmuru
 //   siber:     yağmurlu neon şehir, asit sarısı                     gelecek: hologram halkaları, petek ızgara
 // Bütün temalar koyudur: açık zeminli tema eklenmez (beyaz ekran istenmiyor).
@@ -23,7 +25,7 @@
 // biçimi (renkler dahil) html[data-tema=...] altındadır ve tek CSS paketinde gelir. Böylece sunucunun hazırladığı HTML
 // bile ilk karede doğru temayla görünür. Bu listeyi değiştirirsen index.html'dekini de değiştir.
 // Denemek için: ?tema=gazete
-export const TEMALAR = ['serigrafi', 'gazete', 'duvar', 'riso', 'bilet', 'plak', 'pul', 'varak', 'harita', 'vhs', 'fanzin', 'emaye', 'vitrin', 'neon', 'piksel', 'plan', 'tebesir', 'terminal', 'uzay', 'katman', 'marki', 'kar', 'synthwave', 'matrix', 'siber', 'gelecek'];
+export const TEMALAR = ['katedral', 'okyanus', 'lav', 'firtina', 'sato', 'gazete', 'duvar', 'bilet', 'pul', 'varak', 'harita', 'vhs', 'fanzin', 'emaye', 'vitrin', 'neon', 'piksel', 'plan', 'tebesir', 'terminal', 'uzay', 'katman', 'kar', 'synthwave', 'matrix', 'siber', 'gelecek'];
 const SON = 'vulu.tema.son';
 
 /** index.html'deki betik çalışmadıysa (ör. engellendiyse) seçimi burada yapar. */

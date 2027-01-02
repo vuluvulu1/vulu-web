@@ -1,5 +1,5 @@
 /*
- * Hareketli giriş ekranı (deneme, /kraliyet). Arkadaki sahne src/sahne'den gelir; buradaki renkler günün temasından
+ * Giriş ekranı (pages/Kapi.jsx). Arkadaki sahne src/sahne'den gelir; buradaki renkler günün temasından
  * (--t-*) türer, aşağıda her sahnenin yazı rengi ve kutu çerçevesi ayrıca ayarlanır.
  *   --y1..3  büyük yazının geçişi      --cerceve  kutunun dış çizgisi     --ic  içteki ince çizgi
  *   --zemin  kutunun içi               --kose     köşe yuvarlaklığı       --isima  odaktaki ışıma
@@ -102,7 +102,6 @@
 .kr[data-sahne="bilet"] .kr-kutu::after { inset: 2px; --d: 9px; --dolgu: #1c130d; }
 .kr[data-sahne="bilet"] .kr-kutu:focus-within::before { --dolgu: var(--krem); }
 
-/* Yeni dünyalar: renkleri sitedeki temadan gelmez, hepsi burada */
 .kr[data-sahne="katedral"] { --vurgu: #d9a441; --krem: #f7ead3; --koyu: #140b16; --murekkep: #1b0d10; --y1: #ffc76a; --y2: #fff2d6; --y3: #c9a2ff; --zemin: rgba(22, 11, 24, .88); --kose: 0px; }
 /* Katedral: pencere kurşunu gibi, dört köşesinde baklava */
 .kr[data-sahne="katedral"] .kr-kutu { border-width: 2px; }

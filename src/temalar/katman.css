@@ -25,10 +25,8 @@ html[data-tema="katman"] {
     .tema-arka { --kg: drop-shadow(0 -4px 6px rgba(0, 0, 0, .35)); }
     .tema-arka .s2, .tema-arka .s3, .tema-arka .s4 { filter: var(--kg); }
 
-    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: drop-shadow(0 3px 0 #e0c8b8) drop-shadow(0 6px 0 #c4a898) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
 
     .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(0 3px 0 #e0c8b8) drop-shadow(0 6px 0 #c4a898) drop-shadow(0 16px 18px rgba(0, 0, 0, .4)); }
-    .afis-logo .wm-launcher { --wm: var(--t-etiket); filter: drop-shadow(0 3px 0 #b86a3a) drop-shadow(0 8px 10px rgba(0, 0, 0, .35)); }
     .t-baslik { text-shadow: 0 3px 0 #e0c8b8, 0 6px 0 #c4a898, 0 14px 18px rgba(0, 0, 0, .4); }
 
     /* paspartu: kalın krem kâğıt, kesik kenarlı pencere */

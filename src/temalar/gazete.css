@@ -13,7 +13,6 @@ html[data-tema="gazete"] {
         background: radial-gradient(circle, var(--t-vurgu) 1.4px, transparent 1.8px) 0 0 / 9px 9px; -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%); mask: radial-gradient(circle, #000 20%, transparent 70%); }
     .tema-arka .s3 { display: none; }
     .tema-arka .kagit { opacity: .3; }
-    .afis-logo .wm-launcher { --wm: var(--t-kagit); filter: none; }
 
     .foto { rotate: none; padding: 0 0 clamp(30px, 3vw, 40px); background: none; box-shadow: none; }
     .foto:hover { rotate: none; }

@@ -6,7 +6,6 @@ import { useAuth } from './auth.jsx';
 import Sancak from './Sancak.jsx';
 import { TemaKutu } from './tema.jsx';
 import Kapi from './pages/Kapi.jsx';
-import Kraliyet from './pages/Kraliyet.jsx';
 import Launcher from './pages/Launcher.jsx';
 import Register from './pages/Register.jsx';
 import AccountLayout from './pages/account/Layout.jsx';
@@ -41,7 +40,6 @@ export default function App() {
             <Route path="/" element={<Kapi />} />
             <Route path="/launcher" element={<Launcher />} />
             <Route path="/giris" element={<Kapi />} />
-            <Route path="/kraliyet" element={<Kraliyet />} />
             <Route path="/kayit" element={<Register />} />
             <Route path="/dogrula" element={<Verify />} />
             <Route path="/hesap" element={<AccountLayout />}>
@@ -72,21 +70,18 @@ export default function App() {
     return (
         <div className="genel">
             <a className="skip" href="#main">İçeriğe geç</a>
-            {!KRALIYET.test(pathname) && <Sancak />}
+            {!KAPI.test(pathname) && <Sancak />}
             <main id="main">
                 {/* Her sayfa değişiminde içerik yumuşakça belirir */}
                 <div className="page-enter" key={pageKey(pathname)}>{sayfalar}</div>
             </main>
-            {!KAPI.test(pathname) && !KRALIYET.test(pathname) && <AltSatir />}
+            {!KAPI.test(pathname) && <AltSatir />}
         </div>
     );
 }
 
-/** Giriş ekranı (Kapi.jsx): alt satırı kendi içinde çizer. */
+/** Giriş ekranı (Kapi.jsx): üst menüsü yok, alt satırı kendi içinde çizer. */
 const KAPI = /^\/(giris\/?)?$/;
-
-/** Kraliyet giriş ekranı denemesi: üst menüsü yok, alt satırı kendi içinde. */
-const KRALIYET = /^\/kraliyet\/?$/;
 
 /** Geçiş animasyonu için sayfanın kimliği. Yazışmalar arasında geçerken kişi listesi yeniden kurulmasın diye mesajlar tek sayfa sayılır. */
 const pageKey = pathname => pathname.replace(/^(\/hesap\/mesajlar)\/.*/, '$1').replace(/\/$/, '') || '/';

@@ -28,8 +28,6 @@ html[data-tema="pul"] {
     .tema-arka .kagit { opacity: .35; mix-blend-mode: overlay; }
 
     /* dev "vulu": dolma kalemle krem mürekkep, gölgesiz */
-    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: none; }
-    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: none; }
     .t-logo .wordmark { --wm: var(--t-kagit); filter: none; }
     .t-baslik { text-shadow: none; }
 
@@ -55,7 +53,6 @@ html[data-tema="pul"] {
 
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s3 { animation: t-damga .45s cubic-bezier(.3, 0, .2, 1.4) 1s backwards; }
-        .afis-logo .wm-dev { animation: t-yaz 1.8s cubic-bezier(.6, .1, .3, 1) .1s backwards; }
     }
 }
 @keyframes t-damga { from { opacity: 0; scale: 1.5; } }

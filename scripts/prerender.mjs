@@ -44,9 +44,6 @@ for (const path of Object.keys(PUBLIC_PAGES)) {
 // Giriş gerektiren sayfaların kabuğu: içerik tarayıcıda çizilir, arama motorları dizine eklemez
 write('app.html', page({ meta: { title: 'vulu', index: false } }));
 
-// Kraliyet giriş ekranı denemesi: adresi bilen görür, arama motorları dizine eklemez
-write('kraliyet.html', page({ meta: pageMeta('/kraliyet'), body: render('/kraliyet') }));
-
 // Olmayan adresler: Caddy bunu 404 koduyla verir
 write('404.html', page({ meta: pageMeta('/__yok__'), body: render('/__yok__') }));
 
