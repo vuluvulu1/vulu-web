@@ -29,6 +29,10 @@ function Yazi({ yanan }) {
     );
 }
 
+// Bu temaların sahnesi beğenilmedi; yerlerini yeni dünyalar aldı. Onaylanırsa sitedeki temalar da bu adlara çevrilir.
+const YERINE = { marki: 'katedral', plak: 'okyanus', serigrafi: 'lav', riso: 'firtina' };
+const TEMASIZ = ['sato', ...Object.values(YERINE)];   // sitede henüz teması olmayan sahneler
+
 /** Günün temasının hareketli sahnesi (src/sahne). Ayrı yüklenir; WebGL yoksa temanın düz zemini kalır. */
 function Sahne({ ad, yanan, acildi }) {
     const tuval = useRef(null);
@@ -56,7 +60,7 @@ function Sahne({ ad, yanan, acildi }) {
 /**
  * Hareketli giriş ekranı (deneme, /kraliyet): Kapi.jsx ile aynı yerleşim ve metinler, üst menü yok. Arkada günün
  * temasının sahnesi oynar; yazdıkça harfler dolar ve sahne aydınlanır, giriş olunca sahne hızlanıp içine çeker.
- * ?tema=neon gibi bir temayı, ?tema=sato şato salonunu açar.
+ * ?tema=neon gibi bir temayı, ?tema=sato, katedral, okyanus, lav ve firtina yeni dünyaları açar.
  */
 export default function Kraliyet({ tema }) {
     const navigate = useNavigate();
@@ -70,7 +74,9 @@ export default function Kraliyet({ tema }) {
 
     // Sunucunun hazırladığı HTML temayı bilmez; sahne adı ancak tarayıcıda okunur
     useEffect(() => {
-        setSecilen(new URLSearchParams(window.location.search).get('tema') === 'sato' ? 'sato' : document.documentElement.dataset.tema || 'serigrafi');
+        const istenen = new URLSearchParams(window.location.search).get('tema');
+        const gunun = document.documentElement.dataset.tema || 'serigrafi';
+        setSecilen(TEMASIZ.includes(istenen) ? istenen : YERINE[gunun] || gunun);
     }, []);
     const sahne = tema || secilen;
 

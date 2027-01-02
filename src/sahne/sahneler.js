@@ -148,32 +148,6 @@ vec3 sahne(vec2 p){
     for (int i = 0; i < 6; i++) { float f = float(i), s = 3.5+f*2.2; vec2 q = p*s*.8+vec2(t*.10*(f-2.)+.25*sin(t*.5+p.y*2.+f), t*(.95+.10*f)); vec2 id = floor(q), g = fract(q)-.5; vec2 o = .32*(vec2(h2(id),h2(id+9.))-.5); c += vec3(.9,.95,1.)*smoothstep(.055,.01,length(g-o))*step(.45,h2(id+3.))*(.95-f*.10); }
     return c;
 }`,
-    // Perde dalgalanır, ampuller koşar, iki ışık sahneyi gezer
-    marki: `
-vec3 sahne(vec2 p){
-    float x = p.x*1.0, k = x*14.+.7*sin(x*2.3+t*.25)+.35*sin(p.y*2.+t*.4+x*3.); float f = sin(k), g = cos(k); float al = -.66+.025*f;
-    vec3 c = mix(vec3(.17,.010,.026), vec3(.86,.060,.085), pow(.5+.5*f,1.6)); c += vec3(1.,.42,.30)*.20*pow(max(0.,sin(k+.7)),14.); c *= .45+.55*smoothstep(1.2,-.3,p.y)*(.85+.15*g);
-    float is = 0.; for (int i = 0; i < 2; i++) { float s = i == 0 ? 1. : -1.; vec2 m = vec2(s*.55*sin(t*.33+s), -.05+.18*cos(t*.27+s*2.)); is += smoothstep(.62,.38,length((p-m)*vec2(1.,.9))); vec2 b = vec2(s*en*.95,1.15); vec2 d = normalize(m-b), q = p-b; float u = dot(q,d), v = abs(d.x*q.y-d.y*q.x); c += vec3(1.,.80,.50)*.10*smoothstep(.20*u+.02,.0,v)*step(0.,u)*smoothstep(1.9,.2,u); }
-    c *= .62+1.05*is; c += vec3(.20,.05,.03)*is*.35;
-    if (p.y < al) { float z = .20/(al-p.y+.10); float tah = smoothstep(.03,.0,abs(fract(p.x*z*3.4)-.5)-.47); c = mix(vec3(.16,.055,.025),vec3(.42,.17,.07),gur(vec2(p.x*z*30.,z*2.+floor(p.x*z*3.4)*7.))*.6)*(1.-.5*tah)*(.25+.9*is)+vec3(.5,.04,.05)*.25*(.5+.5*f)*exp(-(al-p.y)*6.); }
-    vec2 q = p; float ust = .84; float fr = ust - .13*pow(abs(sin(q.x*1.9+.0)),.7); if (p.y > fr) { c = mix(vec3(.10,.004,.014),vec3(.55,.03,.05),.5+.5*sin(p.y*58.+cos(q.x*3.8)*6.)); c *= .9; c = mix(c, vec3(1.,.70,.28), smoothstep(.028,.018,p.y-fr)); }
-    float s = .125, X = p.x/s, id = floor(X); vec2 b = vec2((fract(X)-.5)*s, p.y-.945); float on = .35+.65*smoothstep(.25,.9,.5+.5*sin(id*1.05-t*4.)); float d = length(b); c += vec3(1.,.72,.32)*on*(smoothstep(.021,.014,d)*1.3+.0060/(d+.012)); 
-    b = vec2((fract(X)-.5)*s, p.y+.95); d = length(b); on = .35+.65*smoothstep(.25,.9,.5+.5*sin(id*1.05+t*4.)); c += vec3(1.,.72,.32)*on*(smoothstep(.019,.012,d)*1.1+.0045/(d+.014));
-    return c;
-}`,
-    // Dönen dev plak, üstünde gezen ışık
-    plak: `
-vec3 sahne(vec2 p){
-    vec3 c = mix(vec3(.10,.045,.018),vec3(.022,.011,.008),smoothstep(-.3,1.3,length(p-vec2(-.7,.5)))); c += vec3(.9,.38,.08)*.14*exp(-length(p-vec2(-en*.7,.7))*1.5);
-    vec2 q = (p-vec2(0.,-.18))*vec2(1.,1.72); float r = length(q), a = atan(q.y,q.x); float R = 1.48; float yal = .0035*sin(a+t*1.9); r += yal;
-    if (r < R) { float yiv = .5+.5*sin(r*420.); float ara = smoothstep(.010,.004,abs(fract(r*3.1+.2)-.5)*.32); c = vec3(.016,.013,.012)*(.6+.6*yiv);
-        float i1 = pow(abs(cos(a-.9+.10*sin(r*40.+t*1.9))),38.), i2 = pow(abs(cos(a+.75+.06*sin(r*60.-t))),60.), i3 = pow(abs(cos(a-2.2)),16.); c += (vec3(1.,.62,.28)*i1*.62 + vec3(1.,.80,.55)*i2*.34 + vec3(.9,.35,.10)*i3*.12)*(.35+.65*yiv)*(1.-.6*ara)*smoothstep(R,R-.1,r);
-        c += vec3(1.,.6,.25)*.30*smoothstep(.02,0.,abs(r-R+.012));
-        if (r < .46) { float b = a+t*1.9; vec3 e = mix(vec3(.80,.30,.06),vec3(.95,.52,.14),smoothstep(-.2,.2,sin(b)*r*3.)); e = mix(e, vec3(.16,.06,.02), smoothstep(.006,.0,abs(r-.40))+smoothstep(.006,0.,abs(r-.17))); e = mix(e, vec3(.20,.07,.02), step(abs(r-.29),.055)*step(.55,sin(b*9.))*step(.2,cos(b))); c = e*(.34+.5*i1+.3*i2); c = mix(c, vec3(.02), smoothstep(.030,.024,r)); } }
-    else { c *= 1.-.75*exp(-(r-R)*7.); }
-    for (int i = 0; i < 18; i++) { float f = float(i); vec2 o = vec2((h1(f)*2.-1.)*en, fract(h1(f*3.)+t*.012*(1.+h1(f*7.)))*2.-1.); float d = length(p-o); c += vec3(1.,.65,.3)*.0007/(d*d*9.+.004)*.12; }
-    return c;
-}`,
     // Yükseklik eğrileriyle yaşayan bir arazi
     harita: `
 float yuk(vec2 q){ return fbm(q*.55+vec2(0.,t*.02))*1.25+.25*fbm(q*1.7+4.); }
@@ -271,22 +245,6 @@ vec3 sahne(vec2 p){
     for (int i = 0; i < 4; i++) { float fi = float(i); vec2 o = i == 0 ? vec2(-.78*en*.8,.38) : (i == 1 ? vec2(.74*en*.8,.22) : (i == 2 ? vec2(-.55*en*.8,-.52) : vec2(.62*en*.8,-.58))); vec2 q = p-o; float r = length(q*vec2(1.,1.1))+.10*(fbm(q*3.+fi*5.+t*.03)-.5); float s = smoothstep(.46,.06,r)+.30*step(.80-.5*smoothstep(.62,.3,r),h2(floor(p*230.)))*smoothstep(.66,.34,r); float ak = 0.; for (int j = 0; j < 4; j++) { float h = h1(fi*7.+float(j)); float dx = abs(q.x-(h-.5)*.5); float ln = .25+.45*h1(h*91.); float uz = ln*(.75+.25*sin(t*.12+h*6.)); ak = max(ak, smoothstep(.011,.006,dx)*step(-uz-.1,q.y)*step(q.y,0.)); } s = clamp(max(s,ak*.9),0.,1.); vec3 r3 = i == 0 ? vec3(1.,.52,.08) : (i == 1 ? vec3(.90,.13,.12) : (i == 2 ? vec3(.08,.46,.50) : vec3(.96,.74,.22))); c = mix(c, r3*(.35+1.1*y), s*.88); }
     float a = .55+.12*sin(t*.11); vec2 d = vec2(cos(a),sin(a)); float u = dot(p,vec2(-d.y,d.x))+.12*sin(t*.16); float hz = 0.; for (int i = 0; i < 4; i++) hz += smoothstep(.095,.070,abs(u-.60+float(i)*.34)); float ya = smoothstep(.35,.65,fbm(p*2.6+vec2(t*.10,sin(t*.3)*.15))); float is = hz*(.45+.55*ya); c *= mix(vec3(.42,.43,.52), vec3(1.55,1.25,.90), is); return c*.92;
 }`,
-    // Serigrafi: üst üste basılan turuncu şekiller, kayan nokta dokusu
-    serigrafi: `
-float nokta(vec2 p, float a, float v, float s){ vec2 f = fract(don(a)*p*s)-.5; return smoothstep(.02,-.10,length(f)-sqrt(clamp(v,0.,1.))*.72); }
-vec3 sahne(vec2 p){
-    vec3 c = vec3(.070,.046,.028); float doku = .90+.14*gur(p*190.); vec2 o = vec2(.0,.10+.03*sin(t*.3)); float r = length(p-o); float g = smoothstep(-.75,.85,p.y-o.y); float s1 = smoothstep(.80,.794,r); c = mix(c, vec3(.94,.45,.10)*doku, s1*nokta(p,.35,.25+1.1*g,34.));
-    for (int i = 0; i < 3; i++) { float f = float(i); float yon = f == 1. ? -1. : 1.; vec2 q = don(yon*t*(.05+.02*f)+f*2.1)*(p-vec2((f-1.)*en*.66,-.18+.28*f*.5)); float R = .62-.10*f; float yar = smoothstep(R,R-.005,length(q))*smoothstep(-.003,.003,q.y); vec3 k = i == 0 ? vec3(.80,.16,.07) : (i == 1 ? vec3(.96,.86,.66) : vec3(.95,.60,.18)); float al = i == 1 ? .30 : .78; float l = i == 1 ? nokta(p,1.1,q.y/R*.8,46.) : 1.; c = mix(c, mix(k, k*(c*1.6+.25), .55)*doku, yar*al*l); }
-    for (int i = 0; i < 4; i++) { float f = float(i); float y = -.62-f*.085+.05*sin(p.x*2.+t*.5+f*.5); c = mix(c, vec3(.96,.86,.68)*.8*doku, smoothstep(.014,.011,abs(p.y-y))*.75*(1.-f*.16)); }
-    return c*.92;
-}`,
-    // Riso: iki mürekkep, kaymış kalıp, kumlu geçişler
-    riso: `
-vec3 sahne(vec2 p){
-    vec2 k = vec2(.014,-.010); float A = 0., B = 0.; for (int i = 0; i < 5; i++) { float f = float(i); vec2 o = vec2(en*.75*sin(t*.11+f*1.9), .62*sin(t*.09+f*2.6)); A += .15*exp(-dot(p-o,p-o)*3.)*1.7; vec2 u = vec2(en*.75*cos(t*.10+f*2.3+1.), .62*cos(t*.12+f*1.4)); vec2 q = p+k-u; B += .15*exp(-dot(q,q)*3.)*1.7; }
-    A += .55*smoothstep(.50,.495,length(p-vec2(-en*.52,.30+.04*sin(t*.4))))*(.45+.55*smoothstep(-.3,.8,p.y)); float hl = length(p+k-vec2(en*.50,-.12+.04*cos(t*.35))); B += .60*smoothstep(.56,.555,hl)*(.35+.65*smoothstep(.55,-.65,p.y)); B *= 1.-.0*hl; float dg = sin(p.y*13.+sin(p.x*2.2+t*.3)*2.2+t*.25); A += .22*smoothstep(.1,.2,dg)*smoothstep(-.1,-.9,p.y);
-    float h = h2(floor(p*300.)), g = h2(floor(p*300.)+31.); float a = smoothstep(h-.12,h+.12,A*.92), b = smoothstep(g-.12,g+.12,B*.92); vec3 kag = vec3(.085,.062,.055); vec3 c = kag; c = mix(c, vec3(1.,.36,.20), a*.90); c = mix(c, c*vec3(.16,.50,.55)+vec3(.02,.25,.29)*(1.-a*.55), b*.92); return c*.88;
-}`,
     // Gece treni: raylar altından akar, direkler ve ışıklar yanından geçer
     bilet: `
 vec3 sahne(vec2 p){
@@ -317,6 +275,66 @@ vec3 sahne(vec2 p){
     for (int i = 0; i < 6; i++) { float f = float(i); vec2 o = vec2((f-2.5)*.56*min(1.2,en/1.3),1.12); float a = .62*sin(t*(.42+.07*f)+f*1.3); vec2 d = vec2(sin(a),-cos(a)), q = p-o; float u = dot(q,d), v = abs(d.x*q.y-d.y*q.x); float h = smoothstep(.16*u+.03,.05*u,v)*step(0.,u)*exp(-u*.42)*(.65+.5*fbm(p*3.+vec2(t*.2,-t*.3))); g += h*.62; rk += (mod(f,2.) < .5 ? vec3(1.,.50,.10) : vec3(1.,.16,.42))*h; top += h; }
     float kal = -9.; for (int i = 0; i < 3; i++) { float f = float(i), s = .17+.07*f; float x = p.x/s+f*3.3; float id = floor(x); float h = h1(id+f*17.); float zp = .05*abs(sin(t*3.1+h*6.))*(1.+f*.4); vec2 q = vec2((fract(x)-.5-(h-.5)*.3)*s, p.y-(-.56-.15*f+zp+.06*h)); float ks = length(q*vec2(1.,.86))-.055*(1.+f*.42); float om = max(abs(q.x)-.088*(1.+f*.42), q.y+.050+abs(q.x)*.35); float m = min(ks,om); if (m < 0.) { g = .012+.02*f; rk *= 0.; top = 0.; } }
     vec2 f2 = fract(don(.78)*p*58.)-.5; float n = smoothstep(.05,-.10,length(f2)-sqrt(clamp(g*1.15,0.,1.))*.70); float leke = step(.994,h2(floor(p*170.)))*.35; vec3 mr = vec3(.045,.045,.046), bk = vec3(.90,.88,.82); vec3 c = mix(mr, mix(bk, rk/max(top,.05)*1.05, .74*step(.03,top)), n*.90)+leke*.3; c += rk*.10; c *= .92+.10*vur; return c*.86;
+}`,
+    // Gotik katedral: art arda sivri kemerler, dipte dönen gül pencere, yere düşen renkli ışık
+    katedral: `
+vec3 vitray(float h){ return h < .25 ? vec3(.95,.12,.10) : (h < .5 ? vec3(.12,.28,1.) : (h < .75 ? vec3(1.,.62,.14) : vec3(.42,.12,.85))); }
+vec3 gul(vec2 q, float R){ float r = length(q)/R, a = atan(q.y,q.x)+t*.03; if (r > 1.) return vec3(0.); float n = r < .30 ? 8. : (r < .66 ? 16. : 32.); float k = a*n/6.2832, f = abs(fract(k)-.5); float w = (.5-f)/n*6.2832*r; float cer = min(w, min(abs(r-.30), min(abs(r-.66), min(1.-r, abs(r-.10))))); float yap = r < .30 ? 1. : smoothstep(-.01,.02,(r < .66 ? .62 : .96)-r-f*f*.34); vec3 c = vitray(h2(vec2(floor(k)+.5,n)*1.7))*(.75+.5*gur(q*40./R)); c = mix(vec3(1.,.82,.45), c, smoothstep(.06,.16,r)); return c*smoothstep(.006,.022,cer)*mix(.15,1.,yap)*(1.35-.45*r); }
+float kemer(vec2 q, float w, float h){ q.x = abs(q.x); return q.y < h ? q.x-w : length(vec2(q.x+w*.9,q.y-h))-w*1.9; }
+vec3 sahne(vec2 p){
+    vec2 m = vec2(0.,.24); vec3 c = vec3(.030,.018,.045); vec2 g = p-m; float par = .90+.10*sin(t*.5);
+    c += gul(g,.40)*1.25*par + vec3(.55,.24,.50)*.30*exp(-length(g)*2.6);
+    float yer = -.16;
+    if (p.y < yer) { float d = yer-p.y, z = .46/d; float x = p.x*z, zz = z+t*.10; vec2 k = vec2(x*2.2,zz*2.2); float ta = mod(floor(k.x)+floor(k.y),2.); vec2 f = abs(fract(k)-.5); c = mix(vec3(.045,.028,.050),vec3(.095,.060,.075),ta)*(1.-.5*smoothstep(.47,.5,max(f.x,f.y))); vec2 yq = vec2(p.x*1.05, (d-.34)*1.25+.02*sin(p.x*9.+t*.5)); c += gul(yq,.52)*.34*par*(.65+.35*ta)*(.6+.8*gur(p*vec2(9.,26.))); c += vec3(.8,.35,.3)*.07*exp(-abs(p.x)*3.); }
+    for (int i = 4; i >= 0; i--) { float z = .62+float(i)*.62-fract(t*.07)*.62, id = float(i)+floor(t*.07), s = .74/z; if (z < .25) continue; vec2 q = (p-vec2(0.,yer))/s; float ze = -.62; if (q.y < ze) continue;
+        float d = kemer(q,.92,.62); float gor = exp(-z*.18); if (d > 0.) { float x = abs(q.x); vec3 tas = vec3(.20,.135,.155)*(.75+.35*fbm(q*5.+id*3.)); float sut = .5+.5*cos((x-.92)*52.); tas *= x < 1.34 && q.y < .80 ? .45+.75*sut : .72; vec2 tq = abs(fract(vec2(x*3.+.5*mod(floor(q.y*6.),2.),q.y*6.))-.5); tas *= 1.-.28*smoothstep(.45,.5,max(tq.x*.98,tq.y))*step(1.34,x);
+            vec2 pq = vec2(x-1.78,q.y); float pd = kemer(pq,.25,.72); if (pd < 0. && q.y > -.22) { vec2 h = vec2(pq.x*9.,q.y*6.); h.x += .5*mod(floor(h.y),2.); vec2 hf = abs(fract(h)-.5); tas = vitray(h2(floor(h)+id*3.))*(.55+.5*gur(q*14.))*smoothstep(.49,.40,max(hf.x,hf.y))*smoothstep(0.,-.03,pd)*par; }
+            float ken = exp(-d*16.); vec3 is = mix(vec3(1.,.55,.22),vec3(.55,.30,1.),.5+.5*sin(q.y*3.+id)); tas += is*ken*.42*(.4+z*.20) + vec3(1.,.75,.42)*smoothstep(.022,.0,abs(d-.055))*.20; tas *= .55+.45*smoothstep(-.62,.3,q.y); c = mix(c, mix(vec3(.075,.035,.070), tas, gor), smoothstep(3.08,2.6,z)); } }
+    for (int i = 0; i < 5; i++) { float f = float(i); float a = (f-2.)*.30+.05*sin(t*.11+f); vec2 d = vec2(sin(a),-cos(a)), q = p-m; float u = dot(q,d), v = abs(d.x*q.y-d.y*q.x); c += vitray(fract(f*.27+.1))*.11*smoothstep(.16*u+.07,.02,v)*smoothstep(0.,.3,u)*exp(-u*1.1)*(.5+.8*fbm(p*2.5+vec2(t*.06,-t*.04))); }
+    for (int i = 0; i < 22; i++) { float f = float(i); vec2 o = vec2((h1(f*1.7)*2.-1.)*en*.8+.08*sin(t*.2+f*2.), fract(h1(f*3.1)+t*.008*(1.+h1(f*5.)))*2.-1.); c += vec3(1.,.78,.55)*smoothstep(.006,.001,length(p-o))*(.3+.3*sin(t*.8+f*3.)); }
+    return c*1.25;
+}`,
+    // Derin deniz: yüzeyden süzülen ışık, nabız gibi atan denizanaları, salınan yosunlar
+    okyanus: `
+vec3 deniz(vec2 p, vec2 o, float s, float f, vec3 r){ float nb = sin(t*1.3+f*2.1); vec2 q = don(.16*sin(t*.3+f))*(p-o)/s; float gn = 1.+.10*nb; vec2 e = q/vec2(.50*gn,.42*(1.-.10*nb)); float d = length(e); vec3 c = r*.16*exp(-length(q)*2.3);
+    if (q.y > -.03+.03*cos(q.x*26.)) { float ic = smoothstep(1.02,.97,d); c += r*ic*(.13+.85*pow(min(d,1.),5.)) + r*ic*.22*pow(.5+.5*cos(atan(e.x,e.y+.25)*15.),4.) + mix(r,vec3(1.),.6)*ic*.30*exp(-length(q-vec2(0.,.10))*9.); }
+    else { float y = -q.y; for (int j = 0; j < 7; j++) { float g = float(j)-3.; float x = g*.13*gn*(1.-y*.10)+.07*sin(y*5.-t*1.5+g*.9+f)*y*1.3; float uz = 1.5+.5*h1(f*3.+g); float w = (mod(float(j),2.) < .5 ? .008 : .020)+.004*y; c += r*(smoothstep(w*2.2,0.,abs(q.x-x)))*smoothstep(uz,.0,y)*.62; } }
+    return c; }
+vec3 sahne(vec2 p){
+    float y = p.y*.5+.5; vec3 c = mix(vec3(.002,.014,.045),vec3(.008,.155,.235),pow(y,1.6)); vec2 k = vec2(.25*sin(t*.05),1.55); vec2 v = p-k; float a = atan(v.x,-v.y); float is = pow(gur(vec2(a*9.+t*.10,t*.13)),2.)+.6*pow(gur(vec2(a*21.-t*.16,t*.2+5.)),2.); c += vec3(.20,.85,.85)*is*.42*smoothstep(2.7,.3,length(v))*smoothstep(1.25,.2,abs(a));
+    float ca = pow(1.-abs(fbm(vec2(p.x*3.+t*.1,(p.y-1.)*9.-t*.12))*2.-1.),7.); c += vec3(.5,1.,.95)*ca*.55*smoothstep(.62,1.1,p.y);
+    for (int i = 0; i < 4; i++) { float f = float(i); float x = p.x*(1.1-.1*f)+f*3.1; float h = -.50-.14*f+.34*(fbm(vec2(x*1.3,f*7.))-.5)+.22*smoothstep(.5,1.7,abs(p.x))*(1.-.1*f); vec3 m = mix(vec3(.008,.075,.125),vec3(.002,.010,.026),f/3.); float ys = 0.; float yx = x*7.; for (int j = -1; j < 2; j++) { float id = floor(yx)+float(j); float hh = h1(id+f*13.); if (hh < .42) continue; float boy = (.16+.42*h1(id*2.3+f))*smoothstep(.25,1.1,abs(p.x)); float yy = p.y-h; float cx = id+.5+.9*sin(yy*6.-t*.9+id)*yy*2.2; ys = max(ys, smoothstep(.12,.06,abs(yx-cx)-.13*sin(yy*34.+id)*.6)*step(yy,boy)*step(-.05,yy)); } c = mix(c, m, max(ys,smoothstep(.006,-.006,p.y-h))); c += vec3(.15,.75,.75)*.05*smoothstep(.0,-.10,p.y-h)*smoothstep(-.3,0.,p.y-h)*ca*(3.-f); }
+    for (int i = 0; i < 7; i++) { float f = float(i); float s = mix(.13,.42,pow(h1(f*2.7+1.),1.6)); float yan = mod(f,2.) < .5 ? -1. : 1.; vec2 o = vec2(yan*en*(.34+.58*h1(f*5.1))+.10*sin(t*.13+f*2.), mod(h1(f*3.3)*2.9+t*(.022+.02*h1(f))+.03*sin(t*1.3+f*2.1),2.9)-1.45); c += deniz(p,o,s,f,renk3(h1(f*7.7),vec3(.20,.85,1.),vec3(1.,.38,.72),vec3(.55,.45,1.)))*mix(.45,1.,smoothstep(.13,.40,s)); }
+    for (int i = 0; i < 26; i++) { float f = float(i); float s = .004+.012*pow(h1(f*4.1),3.); vec2 o = vec2((h1(f*1.3)*2.-1.)*en+.03*sin(t*1.4+f*3.), fract(h1(f*2.9)+t*.03*(1.+h1(f*6.)))*2.2-1.1); float d = length(p-o); c += vec3(.55,.95,1.)*(smoothstep(s,s*.8,d)*smoothstep(s*.4,s,d)*.5+smoothstep(s*.35,0.,length(p-o-s*.35))*.5); }
+    return c*1.5;
+}`,
+    // Lav mağarası: sarkıtların arasından akan lav ırmağı, dipte lav şelalesi, uçuşan korlar
+    lav: `
+vec3 sicak(float h){ return vec3(1.25,.05,.01)*smoothstep(-.05,.55,h)+vec3(.15,.60,.03)*smoothstep(.22,.95,h)+vec3(0.,.35,.30)*smoothstep(.75,1.25,h); }
+vec3 sahne(vec2 p){
+    float u = -.10; vec3 c = mix(vec3(.30,.065,.018),vec3(.050,.014,.016),smoothstep(.0,.95,length((p-vec2(0.,.05))*vec2(.72,1.)))); c += vec3(.9,.25,.04)*.35*fbm(vec2(p.x*2.,p.y*2.-t*.14))*exp(-length(p-vec2(0.,u))*1.9);
+    float se = .13+.05*smoothstep(.1,-.1,p.y)+.03*(gur(vec2(p.y*7.,2.))-.5); if (p.y > u-.01) { float ak = fbm(vec2(p.x*15.,p.y*2.4+t*.75)); float m = smoothstep(se,se-.05,abs(p.x))*smoothstep(.62,.50,p.y); c = mix(c, sicak(.30+ak*1.25-abs(p.x)*1.8), m); c += vec3(1.,.34,.06)*.30*exp(-max(abs(p.x)-se,0.)*7.)*smoothstep(.8,.2,p.y); }
+    if (p.y < u) { float d = u-p.y, z = .40/(d+.012); float zz = z+t*.30; float x = p.x*z; float kiy = .62+.26*sin(zz*.8)*smoothstep(.5,3.,z)+.22*(gur(vec2(zz*1.7,p.x > 0. ? 3. : 9.))-.5)+.9*smoothstep(1.2,.3,z)*0.; float ab = abs(x); vec2 q = vec2(x*1.5,zz*1.1); float n = fbm(q*1.4+1.6*vec2(fbm(q+t*.05),fbm(q+4.))); float cat = 1.-smoothstep(.0,.10,abs(n-.5)); float ada = smoothstep(.50,.60,fbm(q*1.1+7.)); vec3 l = sicak(.34+.72*cat+.28*(fbm(q*3.-t*.1)-.5)-ada*.34*(1.-cat)); vec3 ka = vec3(.050,.022,.020)*(.5+1.1*fbm(vec2(x*5.,zz*5.))); ka += vec3(1.,.27,.04)*(.60*exp(-(ab-kiy)*5.)*(.4+.6*fbm(vec2(x*9.,zz*9.)))); c = mix(l, ka, smoothstep(-.015,.02,ab-kiy)); float ys = .35+.65*exp(-abs(p.x)*2.6); c = mix(c, vec3(.36,.090,.024)*ys, smoothstep(2.5,13.,z)); c += vec3(1.,.36,.08)*.035*ys*exp(-d*10.); }
+    for (int i = 0; i < 4; i++) { float f = float(i); float s = 1.+f*.45; vec2 q = vec2(p.x/s+f*5.3,p.y); float x = q.x*4.2; float dis = 0.; for (int j = -1; j < 2; j++) { float id = floor(x)+float(j); float h = h1(id*1.3+f*9.); float w = .32+.34*h; float dx = abs(x-id-.5-(h-.5)*.5)/w; dis = max(dis,(1.-smoothstep(0.,1.,pow(dx,.62)))*(.16+.50*h*h)*(1.+f*.16)); } float yan = smoothstep(.45+.10*f,1.75,abs(p.x)); float tav = .90-.09*f-dis*(.42+.75*yan)-.95*yan*yan*(.55+.12*f)-.07*fbm(q*6.)+.10*(3.-f)*.35; float dy = p.y-tav; vec3 k = mix(vec3(.26,.075,.040),vec3(.060,.024,.024),f/3.); k *= .65+.7*fbm(vec2(p.x*9.,p.y*4.)+f*3.); k += vec3(1.,.30,.06)*(.62-.10*f)*exp(-max(dy,0.)*9.)*smoothstep(.9,-.5,p.y); c = mix(c, k, smoothstep(-.003,.004,dy));
+        float yk = -.99+.07*f*0.+(.62+.05*f)*yan*yan+.15*yan*fbm(vec2(p.x*5.+f*4.,f))-(3.-f)*.0; float db = yk-p.y; if (f > 1.5) { vec3 b = vec3(.022,.011,.013)*(.6+.9*fbm(p*9.+f)); b += vec3(1.,.32,.06)*.30*exp(-max(db,0.)*9.); c = mix(c, b, smoothstep(-.003,.004,db)); } }
+    for (int i = 0; i < 34; i++) { float f = float(i); float hz = .05+.09*h1(f*5.); float yy = fract(h1(f*3.7)+t*hz); vec2 o = vec2((h1(f*1.9)*2.-1.)*en*.85+.10*sin(t*.8+f*2.+yy*5.), yy*2.2-1.1); float d = length(p-o), b = .0028+.0045*h1(f*8.); c += vec3(1.,.48,.12)*(smoothstep(b,b*.2,d)*1.3+.00005/(d*d+.0002))*(1.-yy)*(.6+.4*sin(t*7.+f*5.)); }
+    return c;
+}`,
+    // Fırtınalı deniz: kabaran dalgalar, kayalıktaki fenerin dönen ışığı, uzakta yavaş şimşek
+    firtina: `
+float dal(float x, float f){ return .060*sin(x*2.1+t*(.55+.08*f)+f*2.)+.035*sin(x*4.7-t*.8+f*5.)+.045*(gur(vec2(x*3.+t*.5,f*9.))-.5); }
+vec3 sahne(vec2 p){
+    float u = -.14; float ds = floor(t/8.), ft = fract(t/8.)*8.; float cak = (smoothstep(0.,.10,ft)*exp(-ft*2.4))*step(.25,h1(ds*3.1)); float sx = (h1(ds*1.7)*2.-1.)*en*.72;
+    vec2 q = vec2(p.x*.8+t*.022,p.y*1.5-t*.008); float b = fbm(q*1.25+1.3*vec2(fbm(q+t*.02),fbm(q+3.7))); float b2 = fbm(q*2.6+vec2(t*.04,1.)+b*1.5); vec3 c = mix(vec3(.016,.030,.052),vec3(.125,.190,.235),smoothstep(.28,.80,b)); c *= .62+.75*b2; c = mix(c, vec3(.25,.33,.34), .55*exp(-abs(p.y-u)*5.)); c += vec3(.50,.55,.95)*cak*.75*exp(-length((p-vec2(sx,.55))*vec2(.9,1.1))*1.25)*smoothstep(.2,.8,b2+.15);
+    if (cak > .002 && p.y > u) { float yy = p.y; float bx = sx+.16*(gur(vec2(yy*5.,ds))-.5)+.07*(gur(vec2(yy*17.,ds+3.))-.5)+.02*(gur(vec2(yy*50.,ds))-.5); float d = abs(p.x-bx); float kl = sx+(yy-.35)*-.55+.10*(gur(vec2(yy*13.,ds+8.))-.5); c += vec3(.80,.84,1.)*cak*(.0035/(d+.0025)+.0012/(abs(p.x-kl)+.002)*step(yy,.35)*step(.0,yy))*smoothstep(.95,.6,yy); }
+    vec2 fo = vec2(min(en*.66,1.18),-.16); float sc = mix(.62,1.,smoothstep(.5,1.4,en)); vec2 L = fo+vec2(0.,.70*sc); float w = t*.42; float ca = cos(w), sa = sin(w);
+    for (int i = 0; i < 2; i++) { float yn = i == 0 ? 1. : -1.; float cx = ca*yn; vec2 dr = normalize(vec2(cx,-.05-.05*sa*yn)); vec2 v = p-L; float a = dot(v,dr), y = abs(dr.x*v.y-dr.y*v.x); float gn = .020+a*(.10+.20*(1.-abs(cx))); c += vec3(1.,.80,.46)*smoothstep(gn,gn*.15,y)*step(0.,a)*exp(-a*.62)*(.20+.42*abs(cx))*(.55+.8*fbm(p*2.6+vec2(t*.25,t*.1))); }
+    { vec2 v = (p-fo)/sc; float ax = abs(v.x); vec3 k = vec3(0.); float m = 0.; float gov = .075-.030*clamp(v.y/.62,0.,1.); if (v.y > -.1 && v.y < .62 && ax < gov) { m = 1.; float se = step(.5,fract(v.y*4.2+.1)); k = mix(vec3(.30,.055,.045),vec3(.40,.38,.34),se)*(.25+.55*smoothstep(gov,-gov,v.x)); k += vec3(1.,.8,.4)*.5*step(abs(v.x),.008)*step(abs(fract(v.y*4.2+.1)-.25),.09); } if (v.y > .62 && v.y < .645 && ax < .066) { m = 1.; k = vec3(.11,.105,.10); } if (v.y >= .645 && v.y < .75 && ax < .036) { m = 1.; k = vec3(1.,.82,.45)*1.5; k *= step(.006,abs(abs(v.x)-.018)); } if (v.y >= .75 && v.y < .82 && ax < .050*(1.-(v.y-.75)/.075)) { m = 1.; k = vec3(.16,.035,.03); } c = mix(c,k,m);
+      float ky = .07+.20*(fbm(vec2(v.x*4.,3.))-.4)-max(ax-.20,0.)*1.1; vec3 kr = vec3(.030,.034,.040)*(.6+1.3*fbm(v*11.)); kr += vec3(.5,.6,.65)*.10*smoothstep(.03,0.,ky-v.y); c = mix(c,kr,smoothstep(.006,-.006,v.y-ky)); }
+    c += vec3(1.,.80,.46)*(.016/(length(p-L)+.030))*(.55+.45*abs(sa));
+    for (int i = 0; i < 9; i++) { float f = float(i), k = f/8.; float s = mix(.42,2.1,k*k); float yb = mix(u-.02,-1.06,pow(k,1.25)); float h = yb+dal(p.x/s+f*3.7,f)*s*1.15; float d = h-p.y; if (d > 0.) { vec3 m = mix(vec3(.110,.185,.205),vec3(.010,.030,.046),k); float kp = smoothstep(.055*s,.0,d); m += vec3(.10,.28,.28)*kp*.55; m += vec3(.72,.85,.86)*smoothstep(.016*s,.0,d+.022*s*(gur(vec2(p.x/s*16.+t,f))-.35))*(.28+.5*gur(vec2(p.x/s*5.-t*.4,f*3.))); m += vec3(.55,.7,.72)*.16*smoothstep(.62,.80,fbm(vec2(p.x/s*5.,d/s*16.-t*.3)+f*4.)); m += vec3(1.,.72,.36)*.30*exp(-abs(p.x-L.x)*3.2)*gur(vec2(p.x*20./s,d*46./s))*(1.-k*.7)*(.4+.6*abs(sa)); m += vec3(.4,.45,.8)*cak*.22*exp(-abs(p.x-sx)*1.4); c = mix(c,m,smoothstep(0.,.004,d)); } }
+    for (int i = 0; i < 2; i++) { float f = float(i); vec2 r = vec2(p.x*(34.+26.*f)+p.y*(8.+5.*f),p.y*(1.6+.6*f)+t*(3.6-f)); c += vec3(.62,.74,.82)*(.11-.035*f)*step(.90,h1(floor(r.x)+f*50.))*smoothstep(.72,1.,fract(r.y+h1(floor(r.x)*1.9)*9.))*smoothstep(.5,.2,abs(fract(r.x)-.5)); }
+    return c*1.45;
 }`,
     // Şato salonu: hazır görsel yumuşatılır; mumlar titrer, havada toz uçuşur
     sato: `

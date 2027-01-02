@@ -65,9 +65,7 @@
 .kr[data-sahne="sato"] .kr-kutu::after { inset: 2px; --dolgu: linear-gradient(#2a0d08, #3a140b); }
 .kr[data-sahne="sato"] .kr-kutu:focus-within { filter: drop-shadow(0 0 12px rgba(240, 190, 100, .55)); }
 
-.kr[data-sahne="serigrafi"] { --y1: #f6ead2; --y2: #fff6e2; --y3: #ffcf8c; --kose: 2px; }
 .kr[data-sahne="emaye"] { --y1: #fff3d8; --y2: #fffaf0; --y3: #f6d79c; --kose: 29px; --cerceve: #f0dcae; --zemin: rgba(16, 12, 9, .9); }
-.kr[data-sahne="plak"] { --kose: 29px; }
 .kr[data-sahne="neon"] { --y1: #ff7bd0; --y2: #fff0fb; --y3: #4ff3ff; --kose: 16px; }
 .kr[data-sahne="synthwave"] { --y1: #7df3ff; --y2: #ffffff; --y3: #ff8fd0; --kose: 8px; }
 .kr:is([data-sahne="neon"], [data-sahne="synthwave"]) .kr-kutu { box-shadow: 0 0 16px var(--isima), inset 0 0 18px color-mix(in srgb, var(--vurgu) 16%, transparent); }
@@ -92,12 +90,7 @@
 .kr[data-sahne="kar"] { --y1: #a9cdff; --y2: #ffffff; --y3: #8fe8c4; --kose: 14px; --cerceve: #cfe4ff; --ic: rgba(207, 228, 255, .35); }
 .kr[data-sahne="uzay"] { --y1: #9fc2ff; --y3: #ffb37a; --kose: 14px; }
 .kr[data-sahne="katman"] { --y1: #ffe2b0; --y2: #fff6ea; --y3: #ffb08a; --kose: 18px; --zemin: rgba(29, 21, 48, .9); }
-.kr[data-sahne="marki"] { --y1: #ffcf6a; --y2: #fff3dc; --y3: #ffb94a; --kose: 10px; --zemin: rgba(28, 6, 12, .9); }
-.kr[data-sahne="marki"] .kr-kutu { border-width: 2px; }
-.kr[data-sahne="marki"] .kr-kutu::after { inset: 3px; border: 2px dotted rgba(255, 217, 138, .75); }
 .kr[data-sahne="vhs"] { --y1: #ffc873; --y2: #fff3e0; --y3: #58c9c6; --kose: 6px; }
-.kr[data-sahne="riso"] { --y1: #ff8a5c; --y2: #fff2e0; --y3: #58c0bb; --kose: 3px; }
-.kr[data-sahne="riso"] .kr-kutu::after { inset: 4px -6px -6px 4px; z-index: -1; border: 2px solid #3aa39e; }
 .kr[data-sahne="duvar"] { --y1: #fff0d2; --y3: #ffc873; --kose: 2px; --zemin: rgba(20, 19, 18, .88); }
 .kr:is([data-sahne="gazete"], [data-sahne="fanzin"]) { --y1: #fffaf0; --y2: #fffdf6; --kose: 0px; --cerceve: var(--krem); --zemin: rgba(16, 15, 14, .92); }
 .kr:is([data-sahne="gazete"], [data-sahne="fanzin"]) .kr-kutu { border-width: 3px 1px; }
@@ -109,8 +102,21 @@
 .kr[data-sahne="bilet"] .kr-kutu::after { inset: 2px; --d: 9px; --dolgu: #1c130d; }
 .kr[data-sahne="bilet"] .kr-kutu:focus-within::before { --dolgu: var(--krem); }
 
+/* Yeni dünyalar: renkleri sitedeki temadan gelmez, hepsi burada */
+.kr[data-sahne="katedral"] { --vurgu: #d9a441; --krem: #f7ead3; --koyu: #140b16; --murekkep: #1b0d10; --y1: #ffc76a; --y2: #fff2d6; --y3: #c9a2ff; --zemin: rgba(22, 11, 24, .88); --kose: 0px; }
+/* Katedral: pencere kurşunu gibi, dört köşesinde baklava */
+.kr[data-sahne="katedral"] .kr-kutu { border-width: 2px; }
+.kr[data-sahne="katedral"] .kr-kutu::before { content: ""; position: absolute; inset: -7px; pointer-events: none; background: conic-gradient(#d8302a 0 25%, #3b62f0 0 50%, #ffae3a 0 75%, #8a3de0 0) 0 0 / 14px 14px, conic-gradient(#3b62f0 0 25%, #ffae3a 0 50%, #8a3de0 0 75%, #d8302a 0) 100% 0 / 14px 14px, conic-gradient(#ffae3a 0 25%, #8a3de0 0 50%, #d8302a 0 75%, #3b62f0 0) 0 100% / 14px 14px, conic-gradient(#8a3de0 0 25%, #d8302a 0 50%, #3b62f0 0 75%, #ffae3a 0) 100% 100% / 14px 14px; background-repeat: no-repeat; clip-path: polygon(7px 0, 14px 7px, 7px 14px, 0 7px, 7px 0, calc(100% - 7px) 0, 100% 7px, calc(100% - 7px) 14px, calc(100% - 14px) 7px, calc(100% - 7px) 0, calc(100% - 7px) calc(100% - 14px), 100% calc(100% - 7px), calc(100% - 7px) 100%, calc(100% - 14px) calc(100% - 7px), calc(100% - 7px) calc(100% - 14px), calc(100% - 7px) 0, 7px 0, 7px calc(100% - 14px), 14px calc(100% - 7px), 7px 100%, 0 calc(100% - 7px), 7px calc(100% - 14px)); }
+.kr[data-sahne="okyanus"] { --vurgu: #45d6d3; --krem: #e6fbfa; --koyu: #02202f; --murekkep: #01202a; --y1: #7ff0e6; --y2: #f3ffff; --y3: #ff9fd0; --zemin: rgba(2, 28, 42, .84); --kose: 29px; }
+.kr[data-sahne="okyanus"] .kr-kutu { box-shadow: 0 0 20px rgba(69, 214, 211, .26), inset 0 0 20px rgba(69, 214, 211, .16); }
+.kr[data-sahne="lav"] { --vurgu: #ff8126; --krem: #ffeedd; --koyu: #170806; --murekkep: #1d0803; --y1: #ffd27a; --y2: #fff5e2; --y3: #ff9a4a; --zemin: rgba(20, 8, 6, .9); --kose: 3px; }
+/* Lav: alttan kızaran metal */
+.kr[data-sahne="lav"] .kr-kutu { border-color: #b8511a; border-bottom: 3px solid #ffb04a; box-shadow: 0 8px 26px rgba(255, 100, 20, .34), inset 0 -16px 22px -12px rgba(255, 105, 25, .42); }
+.kr[data-sahne="firtina"] { --vurgu: #ffc566; --krem: #eef6f7; --koyu: #0a1a24; --murekkep: #1a1408; --y1: #bfe6ea; --y2: #ffffff; --y3: #ffd68c; --zemin: rgba(8, 24, 34, .88); --kose: 6px; --cerceve: #cfe3e6; --ic: rgba(207, 227, 230, .42); }
+
+.kr[data-sahne="lav"] .kr-kutu:focus-within { border-color: #ffb04a; box-shadow: 0 0 0 1px #ffb04a, 0 0 30px rgba(255, 120, 30, .7), inset 0 -18px 24px -12px rgba(255, 120, 30, .6); }
 /* Işıyan çerçevelerde odak ayrıca belli olsun */
-.kr:is([data-sahne="neon"], [data-sahne="synthwave"], [data-sahne="gelecek"]) .kr-kutu:focus-within { border-color: var(--y3); box-shadow: 0 0 0 1px var(--y3), 0 0 30px var(--y3), inset 0 0 18px var(--isima); }
+.kr:is([data-sahne="neon"], [data-sahne="synthwave"], [data-sahne="gelecek"], [data-sahne="okyanus"]) .kr-kutu:focus-within { border-color: var(--y3); box-shadow: 0 0 0 1px var(--y3), 0 0 30px var(--y3), inset 0 0 18px var(--isima); }
 .kr[data-sahne="siber"] .kr-kutu:focus-within { background: linear-gradient(45deg, var(--krem) 12.5px, transparent 13px), linear-gradient(225deg, var(--krem) 12.5px, transparent 13px), rgba(36, 34, 14, .94); border-color: var(--krem); }
 
 /* Giriş olunca form çekilir, sahne içine çeker */
