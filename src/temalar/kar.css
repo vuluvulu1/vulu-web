@@ -23,12 +23,8 @@ html[data-tema="kar"] {
     .tema-arka .s4::before { content: ""; position: absolute; left: -8px; right: -8px; bottom: 100%; height: 26px; background: #8ea3cf; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
     .afis .tema-arka .s3 { height: 15%; } .afis .tema-arka .s4 { bottom: 8.5%; }
-    .afis .alt-satir, .afis .alt-satir b { color: var(--t-kagit); }
-    .afis-orta { padding-bottom: 56px; }
-    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: drop-shadow(0 4px 0 #b9cdee) drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
 
     .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(0 4px 0 #b9cdee) drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
-    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(0 0 12px rgba(255, 179, 92, .45)); }
     .t-baslik { text-shadow: 0 4px 0 #6f86b8, 0 10px 24px rgba(0, 0, 0, .45); }
 
     /* buğulu pencere, karlı kenar */

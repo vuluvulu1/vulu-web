@@ -37,8 +37,6 @@ html[data-tema="harita"] {
     }
     .tema-arka .kagit { opacity: .3; mix-blend-mode: overlay; }
 
-    .afis-logo .wm-dev { filter: drop-shadow(5px 5px 0 #000); }
-    .afis-logo .wm-launcher { filter: drop-shadow(3px 3px 0 #000); }
 
     /* görüntü: haritanın içine yapıştırılmış bir pafta; kenarında ölçek çentikleri, köşede iğne */
     .foto {

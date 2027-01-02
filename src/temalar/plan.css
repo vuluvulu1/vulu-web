@@ -34,11 +34,8 @@ html[data-tema="plan"] {
     .tema-arka .s2 { display: block; left: 17vw; top: 20%; width: 1px; height: 46vw; background: rgba(220, 236, 255, .25); }
 
     /* logo: içi boş beyaz kontur */
-    .afis-logo .wm-dev { --wm: rgba(220, 236, 255, .06); filter: none; }
     .t-logo .wordmark { --wm: rgba(220, 236, 255, .06); filter: none; }
-    .afis-logo .wm-dev path { stroke: var(--p-cizgi); stroke-width: 5px; stroke-linejoin: round; }
     .t-logo .wordmark path { stroke: var(--p-cizgi); stroke-width: 5px; stroke-linejoin: round; }
-    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: none; }
     .t-baslik { font-family: var(--font-mono); font-style: normal; font-weight: 600; letter-spacing: -.03em; text-shadow: none; color: var(--t-kagit); }
     .t-blok > h2 { font-family: var(--font-mono); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(20px, 2vw, 26px); }
 
@@ -62,8 +59,6 @@ html[data-tema="plan"] {
     .t-adimlar li::before { font-family: var(--font-mono); color: var(--t-vurgu); }
 
     @media (prefers-reduced-motion: no-preference) {
-        .afis-logo .wm-dev path { stroke-dasharray: 2600; animation: t-plan-ciz 2.2s cubic-bezier(.4, 0, .2, 1) .1s backwards; }
-        .afis-logo .wm-dev { animation: none; }
     }
 }
 @keyframes t-plan-ciz { from { stroke-dashoffset: 2600; } to { stroke-dashoffset: 0; } }

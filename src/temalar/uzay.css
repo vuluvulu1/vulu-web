@@ -25,10 +25,8 @@ html[data-tema="uzay"] {
     .tema-arka .s2 { display: block; right: -6vw; top: 8%; width: clamp(260px, 30vw, 460px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffcf9a, #e07a3a 45%, #6a2a14 80%); box-shadow: inset -40px -30px 60px rgba(0, 0, 0, .6), 0 0 80px rgba(255, 140, 60, .18); }
     .tema-arka .s3 { display: block; right: calc(-6vw - clamp(60px, 7vw, 110px)); top: calc(8% + clamp(110px, 12.5vw, 195px)); width: calc(clamp(260px, 30vw, 460px) + 2 * clamp(60px, 7vw, 110px)); height: clamp(40px, 4vw, 64px); border-radius: 50%; border: clamp(6px, .8vw, 12px) solid rgba(255, 220, 180, .45); rotate: -16deg; box-shadow: 0 0 0 3px rgba(255, 220, 180, .12); }
 
-    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: drop-shadow(0 0 18px rgba(159, 194, 255, .45)); }
 
     .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(0 0 18px rgba(159, 194, 255, .45)); }
-    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(0 0 10px rgba(255, 157, 77, .45)); }
     .t-baslik { text-shadow: 0 0 24px rgba(159, 194, 255, .5); }
 
     /* gemi ekranı */

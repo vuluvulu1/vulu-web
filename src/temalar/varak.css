@@ -22,15 +22,9 @@ html[data-tema="varak"] {
     /* yaldızın üstünden geçen ışık */
     .tema-arka .s2 { display: block; z-index: 6; inset: 0; translate: -120% 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 240, 200, .16) 48%, rgba(255, 250, 230, .28) 50%, rgba(255, 240, 200, .16) 52%, transparent 60%); mix-blend-mode: overlay; }
     .tema-arka .kagit { opacity: .08; }
-    .afis .tema-arka .s1 { top: 50px; bottom: 62px; }
-    .afis .tema-arka { z-index: auto; }
-    .afis .tema-arka > i, .afis .tema-arka { pointer-events: none; }
-    .afis .tema-arka .s1, .afis .tema-arka .kagit { z-index: 0; }
 
     /* kabartma: üstte ince ışık, altta karanlık */
-    .afis-logo .wm-dev { filter: drop-shadow(0 -1px 0 rgba(255, 245, 220, .35)) drop-shadow(0 2px 0 #000); }
     .t-logo .wordmark { filter: drop-shadow(0 -1px 0 rgba(255, 245, 220, .35)) drop-shadow(0 2px 0 #000); }
-    .afis-logo .wm-launcher { --wm: var(--t-kagit); filter: drop-shadow(0 1px 0 #000); }
     .t-baslik { color: var(--t-etiket); text-shadow: 0 -1px 0 rgba(255, 245, 220, .3), 0 2px 0 #000; }
     .t-giris { color: #d8ccb6; }
 
@@ -52,7 +46,6 @@ html[data-tema="varak"] {
     @media (prefers-reduced-motion: no-preference) {
         .tema-arka .s2 { animation: t-varak-isik 2.6s cubic-bezier(.4, 0, .2, 1) .5s both; }
         .tema-arka .s1 { animation: t-varak-cerceve 1.2s ease backwards; }
-        .afis-logo .wm-dev { animation: t-belir 1.2s ease .15s backwards; }
     }
 }
 @keyframes t-varak-isik { from { translate: -120% 0; } to { translate: 120% 0; } }

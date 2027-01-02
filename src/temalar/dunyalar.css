@@ -1,0 +1,54 @@
+/* Yeni dünyalar: katedral, okyanus, lav, firtina, sato. Giriş ekranında hareketli sahneleri oynar (src/sahne, kapi.css);
+   öteki sayfalarda arkada o sahnenin durağan bir karesi durur (public/img/sahne). Ortak iskelet styles.css'te. */
+
+html[data-tema="katedral"] {   /* renkli camlı gotik katedral */
+    --t-zemin: #140b16; --t-kart: #1f1322; --t-kenar: inset 0 0 0 1px rgba(240, 205, 150, .18);
+    --t-vurgu: #d9a441; --t-soluk: #c0a9b4; --t-etiket: #ffc76a;
+    --t-kagit: #f7ead3; --t-murekkep: #1b0d10; --t-cizgi: rgba(240, 205, 150, .18);
+    --d-resim: url("/img/sahne/katedral.webp"); --d-cerceve: linear-gradient(135deg, #d9a441, #7a5320 45%, #f0cf86);
+}
+html[data-tema="okyanus"] {   /* derin deniz */
+    --t-zemin: #02202f; --t-kart: #062a3b; --t-kenar: inset 0 0 0 1px rgba(140, 235, 235, .18);
+    --t-vurgu: #45d6d3; --t-soluk: #9cc3c9; --t-etiket: #7ff0e6;
+    --t-kagit: #e6fbfa; --t-murekkep: #01202a; --t-cizgi: rgba(140, 235, 235, .18);
+    --d-resim: url("/img/sahne/okyanus.webp"); --d-cerceve: linear-gradient(135deg, #2aa6ad, #0d4a5c 50%, #7ff0e6);
+}
+html[data-tema="lav"] {   /* lav mağarası */
+    --t-zemin: #170806; --t-kart: #23100b; --t-kenar: inset 0 0 0 1px rgba(255, 170, 110, .18);
+    --t-vurgu: #ff8126; --t-soluk: #c9a394; --t-etiket: #ffb765;
+    --t-kagit: #ffeedd; --t-murekkep: #1d0803; --t-cizgi: rgba(255, 170, 110, .18);
+    --d-resim: url("/img/sahne/lav.webp"); --d-cerceve: linear-gradient(#5a2413, #2c100a 60%, #ff9a3c);
+}
+html[data-tema="firtina"] {   /* fırtınalı deniz ve fener */
+    --t-zemin: #0a1a24; --t-kart: #102531; --t-kenar: inset 0 0 0 1px rgba(207, 227, 230, .18);
+    --t-vurgu: #ffc566; --t-soluk: #a3b8c0; --t-etiket: #ffd68c;
+    --t-kagit: #eef6f7; --t-murekkep: #1a1408; --t-cizgi: rgba(207, 227, 230, .18);
+    --d-resim: url("/img/sahne/firtina.webp"); --d-cerceve: linear-gradient(135deg, #cfe3e6, #51707c 50%, #e9f3f4);
+}
+html[data-tema="sato"] {   /* mum ışıklı şato salonu */
+    --t-zemin: #1d0c06; --t-kart: #2a130b; --t-kenar: inset 0 0 0 1px rgba(240, 205, 124, .2);
+    --t-vurgu: #e0b565; --t-soluk: #ccb18e; --t-etiket: #f0cd7c;
+    --t-kagit: #f8ecd6; --t-murekkep: #2a0d08; --t-cizgi: rgba(240, 205, 124, .2);
+    --d-resim: url("/img/sahne/sato.webp"); --d-cerceve: linear-gradient(135deg, #f3d998, #94622a 45%, #e0b565);
+}
+html[data-tema="okyanus"] { --d-kose: 999px; } html[data-tema="firtina"] { --d-kose: 6px; } html[data-tema="lav"] { --d-kose: 3px; }
+
+html:is([data-tema="katedral"], [data-tema="okyanus"], [data-tema="lav"], [data-tema="firtina"], [data-tema="sato"]) {
+    .tema-arka { background: linear-gradient(color-mix(in srgb, var(--t-zemin) 45%, transparent), color-mix(in srgb, var(--t-zemin) 72%, transparent) 60%, var(--t-zemin)), var(--d-resim) 50% 40% / cover no-repeat var(--t-zemin); }
+    .tema-arka > :where(i) { display: none; }
+
+    .foto { rotate: none; padding: 7px; background: var(--d-cerceve); border-radius: min(var(--d-kose, 0px), 14px); box-shadow: 0 24px 50px rgba(0, 0, 0, .55); }
+    .foto:hover { rotate: none; }
+    .foto::before { display: none; }
+    .foto img { border-radius: min(var(--d-kose, 0px), 8px); box-shadow: 0 0 0 2px var(--t-zemin); }
+    .foto figcaption { position: static; display: block; margin: 7px -7px -7px; padding: 9px 14px; border-radius: 0 0 min(var(--d-kose, 0px), 14px) min(var(--d-kose, 0px), 14px); background: var(--t-zemin); font: 600 18px/1.3 var(--font-display); color: var(--t-kagit); text-align: center; }
+
+    .btn-altin { border-radius: var(--d-kose, 0px); background: var(--t-vurgu); color: var(--t-murekkep); box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+    .btn-altin:hover { color: var(--t-murekkep); translate: 0 -1px; box-shadow: 0 0 26px color-mix(in srgb, var(--t-vurgu) 50%, transparent); }
+    .btn-altin:active { translate: 0 1px; box-shadow: none; }
+
+    .t-logo .wordmark { --wm: var(--t-kagit); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .6)); }
+    .t-baslik { color: var(--t-kagit); text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+    .kapi-form input { border-radius: min(var(--d-kose, 0px), 28px); box-shadow: inset 0 0 0 1.5px var(--t-vurgu), inset 0 0 0 5px var(--t-kart), inset 0 0 0 6px color-mix(in srgb, var(--t-vurgu) 50%, transparent); }
+}
+html[data-tema="sato"] .btn-altin, html[data-tema="sato"] .btn-altin:hover { background: linear-gradient(#8f1c1e, #6b0f13); color: #fbe9c8; }

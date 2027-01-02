@@ -21,10 +21,8 @@ html[data-tema="fanzin"] {
     .tema-arka .kagit { opacity: .4; mix-blend-mode: overlay; }
 
     /* dev "vulu": fotokopi beyazı, kumlu ve biraz eğik */
-    .afis-logo .wm-dev { --wm: var(--t-kagit); filter: none; -webkit-mask: var(--f-toner) 0 0 / 220px; mask: var(--f-toner) 0 0 / 220px; }
     .t-logo .wordmark { --wm: var(--t-kagit); filter: none; rotate: -3deg; -webkit-mask: var(--f-toner) 0 0 / 220px; mask: var(--f-toner) 0 0 / 220px; }
     /* "Launcher": fosforlu kalem altı çizili */
-    .afis-logo .wm-launcher { --wm: var(--t-kagit); filter: none; background: linear-gradient(transparent 52%, var(--f-kalem) 52% 86%, transparent 86%) 0 0 / 100% 100% no-repeat; }
     .t-baslik { text-shadow: none; background: linear-gradient(transparent 55%, var(--f-kalem) 55% 90%, transparent 90%); display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     /* kesilip yapıştırılmış yazı şeridi */
     .t-giris { display: inline; padding: 3px 8px; line-height: 1.9; background: var(--t-kagit); color: var(--t-murekkep); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -51,9 +49,7 @@ html[data-tema="fanzin"] {
     .t-blok > h2 { color: var(--t-kagit); }
 
     @media (prefers-reduced-motion: no-preference) {
-        .afis-logo .wm-launcher { animation: t-fanzin-kalem .7s cubic-bezier(.5, 0, .2, 1) .9s backwards; }
         .foto { animation: t-yapis .7s cubic-bezier(.2, .9, .3, 1.2) .35s backwards; }
-        .afis-logo .wm-dev { animation: t-fanzin-kopya .9s steps(4, end) .1s backwards; }
     }
 }
 @keyframes t-fanzin-kalem { from { background-size: 0 100%; } }
@@ -66,5 +62,4 @@ html[data-tema="fanzin"] {
 
 /* Yerleşim: kolaj. Ortada büyük fotoğraf; logo sol üst köşesine, yazı şeritleri sağ alt köşesine yapıştırılmış */
 html[data-tema="fanzin"] {
-    .afis-logo .wm-dev { filter: drop-shadow(6px 6px 0 #050505); }
 }

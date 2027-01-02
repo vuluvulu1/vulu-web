@@ -70,7 +70,7 @@ export default function App() {
     return (
         <div className="genel">
             <a className="skip" href="#main">İçeriğe geç</a>
-            <Sancak />
+            {!KAPI.test(pathname) && <Sancak />}
             <main id="main">
                 {/* Her sayfa değişiminde içerik yumuşakça belirir */}
                 <div className="page-enter" key={pageKey(pathname)}>{sayfalar}</div>
@@ -80,7 +80,7 @@ export default function App() {
     );
 }
 
-/** Giriş ekranı (Kapi.jsx): alt satırı kendi içinde çizer. */
+/** Giriş ekranı (Kapi.jsx): üst menüsü yok, alt satırı kendi içinde çizer. */
 const KAPI = /^\/(giris\/?)?$/;
 
 /** Geçiş animasyonu için sayfanın kimliği. Yazışmalar arasında geçerken kişi listesi yeniden kurulmasın diye mesajlar tek sayfa sayılır. */

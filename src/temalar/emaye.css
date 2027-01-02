@@ -37,8 +37,6 @@ html[data-tema="emaye"] {
     }
     /* tabela enlemesine, üstte; fotoğraf altında iki zincirle asılı */
     .tema-kahraman-sol::before { position: absolute; z-index: -1; inset: -40px -36px; }
-    .afis-logo .wm-dev { filter: drop-shadow(4px 4px 0 var(--e-koyu)); --wm: var(--t-kagit); }
-    .afis-logo .wm-launcher { --wm: var(--t-vurgu); filter: drop-shadow(3px 3px 0 var(--e-koyu)); }
     .t-giris { color: var(--t-kagit); text-shadow: 0 1px 0 var(--e-koyu); }
     .tema-kahraman-sol .t-meta, .tema-kahraman-sol .t-meta span, .tema-kahraman-sol .t-not, .tema-kahraman-sol .t-etiket { color: var(--t-kagit); }
     .tema-kahraman-sol .t-not a { color: var(--t-murekkep); text-decoration: underline; }
